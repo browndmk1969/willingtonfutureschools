@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior School Reference Form - Willington Prep</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================ */
+        /* WILLINGTON FUTURE SCHOOLS - HERITAGE THEME   */
+        /* ============================================ */
+        :root {
+            --burgundy: #8B0D23;
+            --burgundy-deep: #5E0918;
+            --red: #C8102E;
+            --red-bright: #E6142E;
+            --cream: #FBF8F3;
+            --parchment: #F6EFE6;
+            --ink: #1F1A17;
+            --muted: #5A4F4A;
+            --line: #E6DDD4;
+            --line-strong: #D9CFC6;
+            --blush: #F6E9EB;
+            --gold: #B08D57;
+            --serif: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background: var(--cream);
+        }
+
+        a { color: var(--burgundy); }
+        a:hover { color: var(--red); }
+
+        /* ---------- Navigation ---------- */
+        nav {
+            position: relative;
+            z-index: 1000;
+            background: var(--burgundy);
+            border-bottom: 3px solid var(--red);
+        }
+
+        .topbar {
+            background: var(--burgundy-deep);
+            color: #F3E6E8;
+            font-size: 0.82rem;
+        }
+
+        .topbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.45rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .welcome-text {
+            color: #F3E6E8;
+            font-size: 0.85rem;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            padding: 0.35rem 0.9rem;
+            border-radius: 3px;
+            transition: background 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .mainbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem 1.5rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .brand:hover { color: #fff; }
+
+        .brand-crest {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            border: 2px solid #E8C9CE;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            line-height: 1;
+            color: #fff;
+        }
+
+        .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+        .brand-name {
+            font-family: var(--serif);
+            font-size: 1.35rem;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-sub {
+            font-size: 0.68rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #E8C9CE;
+            margin-top: 0.2rem;
+        }
+
+        .page-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.15rem;
+        }
+
+        .page-links a {
+            display: block;
+            color: #F3E6E8;
+            text-decoration: none;
+            font-size: 0.92rem;
+            padding: 0.6rem 0.85rem;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .page-links a:hover,
+        .page-links a[aria-current="page"] {
+            color: #fff;
+            border-bottom-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .page-links a.nav-cta {
+            background: #fff;
+            color: var(--burgundy-deep);
+            font-weight: 700;
+            border-radius: 3px;
+            border-bottom: none;
+            padding: 0.6rem 1rem;
+            margin-left: 0.5rem;
+        }
+
+        .page-links a.nav-cta:hover,
+        .page-links a.nav-cta[aria-current="page"] {
+            background: var(--blush);
+            color: var(--burgundy-deep);
+        }
+
+        /* ---------- Page header ---------- */
+        header {
+            text-align: center;
+            padding: 3.5rem 1.5rem 1rem;
+            color: var(--ink);
+        }
+
+        header .eyebrow {
+            font-size: 0.78rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--burgundy);
+            font-weight: 700;
+        }
+
+        header h1 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 2.6rem;
+            line-height: 1.15;
+            margin: 0.8rem 0 0.7rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.55;
+        }
+
+        /* ---------- Shared content pieces ---------- */
+        .panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-weight: 400;
+            color: var(--ink);
+            font-size: 1.9rem;
+            line-height: 1.25;
+            padding-bottom: 0.9rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--line-strong);
+        }
+
+        .section-title::before {
+            content: '\2605';
+            color: var(--red);
+            font-size: 0.55em;
+            margin-right: 0.7rem;
+            vertical-align: 0.25em;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--blush);
+            color: var(--burgundy);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 0.25rem 0.6rem;
+            border-radius: 2px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            border: 1px solid var(--red);
+            border-radius: 3px;
+            padding: 0.8rem 1.5rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--burgundy);
+            border-color: var(--burgundy);
+            color: #fff;
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            background: var(--ink);
+            color: #BFB3AC;
+            text-align: center;
+            padding: 2.25rem 1.5rem;
+            margin-top: 3rem;
+            font-size: 0.92rem;
+        }
+
+        footer::before {
+            content: '\2605';
+            display: block;
+            color: var(--red);
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .copyright {
+            margin-top: 0.6rem;
+            font-size: 0.85rem;
+            color: #9C8F88;
+        }
+
+        @media (max-width: 768px) {
+            .topbar-inner { padding: 0.45rem 1rem; }
+            .topbar-label { display: none; }
+            .user-section { width: 100%; justify-content: space-between; }
+
+            .mainbar-inner { padding: 0.8rem 1rem 0.6rem; }
+            .brand-crest { width: 38px; height: 38px; font-size: 1.05rem; }
+            .brand-name { font-size: 1.1rem; }
+            .brand-sub { font-size: 0.6rem; letter-spacing: 2px; }
+
+            .page-links {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.4rem;
+                padding-bottom: 0.4rem;
+            }
+            .page-links a {
+                text-align: center;
+                padding: 0.7rem 0.4rem;
+                font-size: 0.92rem;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-radius: 3px;
+            }
+            .page-links a[aria-current="page"] { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.6); }
+            .page-links a.nav-cta { margin-left: 0; padding: 0.7rem 0.4rem; border: 1px solid #fff; }
+
+            header { padding: 2.25rem 1.25rem 0.5rem; }
+            header h1 { font-size: 1.9rem; }
+            header p { font-size: 1rem; }
+
+            .section-title { font-size: 1.5rem; }
+        }
+
+        /* ---------- Reference form page ---------- */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 1.5rem 2.5rem 1rem;
+        }
+
+        .form-section {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 2.5rem 2.75rem;
+        }
+
+        h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            color: var(--ink);
+            font-size: 1.9rem;
+            line-height: 1.25;
+            padding-bottom: 0.9rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--line-strong);
+        }
+
+        h2::before {
+            content: '\2605';
+            color: var(--red);
+            font-size: 0.55em;
+            margin-right: 0.7rem;
+            vertical-align: 0.25em;
+        }
+
+        .info-text {
+            background: var(--cream);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--red);
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 2rem;
+            border-radius: 3px;
+            line-height: 1.8;
+            color: #3A302C;
+        }
+
+        .info-text p + p { margin-top: 1rem; }
+
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #3A302C;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 0.9rem;
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--ink);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group textarea {
+            min-height: 220px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--burgundy);
+            box-shadow: 0 0 0 3px rgba(139, 13, 35, 0.12);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 1.25rem;
+        }
+
+        .required {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--burgundy);
+        }
+
+        .success-message {
+            display: none;
+            background: #EAF3EC;
+            color: #1E5631;
+            border: 1px solid #C5DECB;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem 1rem 0.5rem; }
+
+            .form-section { padding: 1.5rem 1.25rem; }
+
+            h2 { font-size: 1.5rem; }
+
+            .form-row { grid-template-columns: 1fr; }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                font-size: 16px; /* Prevents iOS zoom */
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="topbar">
+            <div class="topbar-inner">
+                <span class="topbar-label">Willington Prep &middot; Members&#39; area</span>
+                <div class="user-section">
+                    <span class="welcome-text" id="welcomeText"></span>
+                    <button class="logout-btn" onclick="handleLogout()" aria-label="Logout">Log out</button>
+                </div>
+            </div>
+        </div>
+        <div class="mainbar">
+            <div class="mainbar-inner">
+                <a href="main.html" class="brand">
+                    <span class="brand-crest" aria-hidden="true">&#9733;</span>
+                    <span class="brand-text">
+                        <span class="brand-name">Willington Future Schools</span>
+                        <span class="brand-sub">Senior Schools Guide</span>
+                    </span>
+                </a>
+                <ul class="page-links">
+                    <li><a href="main.html">Schools Guide</a></li>
+                    <li><a href="how-to-use.html">How to Use</a></li>
+                    <li><a href="reference-form.html" aria-current="page">Reference Form</a></li>
+                    <li><a href="my-shortlist.html" class="nav-cta">My Shortlist</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <div class="eyebrow">For Willington families</div>
+        <h1>Senior School Reference Form</h1>
+        <p>Supporting Information for Your Child&#39;s Application</p>
+    </header>
+
+    <div class="container">
+        <div class="form-section">
+            <h2>Reference Information Form</h2>
+
+            <div class="info-text">
+                <p><strong>About This Form:</strong> As part of the admissions process, we write an academic reference for each school your child applies to. While we hold much of the required information at Willington, there are often outside interests and achievements that we may not be aware of.</p>
+                <p>Please complete this form to provide us with any additional information that would be relevant for your child&#39;s senior school reference. This helps us write a full and accurate reference that represents your child&#39;s complete profile.</p>
+                <p><em>This form should be completed during the summer of Year 5.</em></p>
+            </div>
+
+            <div id="successMessage" class="success-message">
+                Thank you! Your reference information has been submitted successfully. We will use this information to support your child&#39;s senior school applications.
+            </div>
+
+            <form name="senior-school-reference" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleSubmit(event)">
+                <!-- Hidden fields for Netlify -->
+                <input type="hidden" name="form-name" value="senior-school-reference">
+                <p style="display: none;">
+                    <label>Don't fill this out if you're human: <input name="bot-field"></label>
+                </p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="parent-name">Parent/Guardian Name <span class="required">*</span></label>
+                        <input type="text" id="parent-name" name="parent-name" required placeholder="Your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Contact Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="child-name">Child&#39;s Full Name <span class="required">*</span></label>
+                    <input type="text" id="child-name" name="child-name" required placeholder="Child's full name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date-of-birth">Child&#39;s Date of Birth <span class="required">*</span></label>
+                        <input type="date" id="date-of-birth" name="date-of-birth" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="current-year">Child&#39;s Current Year Group <span class="required">*</span></label>
+                        <select id="current-year" name="current-year" required>
+                            <option value="">Select year...</option>
+                            <option value="Year 5">Year 5</option>
+                            <option value="Year 6">Year 6</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="additional-info">Additional Information for Reference</label>
+                    <textarea id="additional-info" name="additional-info" placeholder="Please share any information about your child's outside interests, achievements, hobbies, awards, community involvement, or other relevant activities that you would like included in their senior school reference.
+
+For example:
+- Musical instruments and grade levels
+- Sports achievements (county level, team positions, etc.)
+- Drama/theatre involvement
+- Art awards or exhibitions
+- Community service or volunteering
+- Leadership positions in clubs or organizations
+- Special achievements or awards
+- Any other relevant information
+
+This helps us write a comprehensive reference that fully represents your child's talents and achievements."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Reference Information</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>Senior School Reference Form - Willington Prep Future Schools</p>
+        <p class="copyright">&copy; Keith Brown 2025</p>
+    </footer>
+
+    <script>
+        // Check if user is logged in on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const session = sessionStorage.getItem('willington_session');
+            if (!session) {
+                // No session found, redirect to login
+                window.location.href = 'index.html';
+            } else {
+                // Display user's name
+                try {
+                    const sessionData = JSON.parse(session);
+                    const welcomeText = document.getElementById('welcomeText');
+                    if (sessionData.name && welcomeText) {
+                        const firstName = sessionData.name.split(' ')[0];
+                        welcomeText.textContent = `Welcome, ${firstName}`;
+                    }
+                } catch (error) {
+                    console.error('Error parsing session data:', error);
+                }
+            }
+        });
+
+        function handleLogout() {
+            // Clear session
+            sessionStorage.removeItem('willington_session');
+            // Redirect to login page
+            window.location.href = 'index.html';
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            // Get form data
+            const form = event.target;
+            const formData = new FormData(form);
+
+            // Submit to Netlify
+            fetch('/', {
+                method: 'POST',
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams(formData).toString()
+            })
+            .then(() => {
+                // Show success message
+                document.getElementById('successMessage').style.display = 'block';
+                // Reset form
+                form.reset();
+                // Scroll to top to show success message
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                // Hide success message after 10 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 10000);
+            })
+            .catch((error) => {
+                alert('There was an error submitting the form. Please try again or contact the school directly.');
+                console.error('Form submission error:', error);
+            });
+        }
+    </script>
+</body>
+</html>

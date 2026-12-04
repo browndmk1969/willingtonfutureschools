@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Willington Prep Future Schools - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================ */
+        /* WILLINGTON FUTURE SCHOOLS - HERITAGE THEME   */
+        /* ============================================ */
+        :root {
+            --burgundy: #8B0D23;
+            --burgundy-deep: #5E0918;
+            --red: #C8102E;
+            --red-bright: #E6142E;
+            --cream: #FBF8F3;
+            --parchment: #F3EEE8;
+            --ink: #1F1A17;
+            --muted: #5A4F4A;
+            --line: #E6DDD4;
+            --line-strong: #CFC4BA;
+            --serif: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', 'Arial', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+
+        .auth-shell {
+            display: flex;
+            flex-wrap: wrap;
+            min-height: 100vh;
+        }
+
+        /* ---------- Brand panel ---------- */
+        .brand-panel {
+            flex: 1 1 480px;
+            background: var(--burgundy);
+            color: #fff;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-panel::after {
+            content: '\2605';
+            position: absolute;
+            right: -60px;
+            bottom: -90px;
+            font-size: 420px;
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.05);
+            pointer-events: none;
+        }
+
+        .brand-mark {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-crest {
+            width: 46px;
+            height: 46px;
+            border: 2px solid #E8C9CE;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+
+        .brand-mark-name {
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        .brand-copy {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #E8C9CE;
+            font-weight: 700;
+        }
+
+        .brand-copy h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 2.75rem;
+            line-height: 1.15;
+            margin: 1rem 0;
+        }
+
+        .brand-copy p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #F3E6E8;
+            max-width: 420px;
+        }
+
+        .brand-foot {
+            font-size: 0.85rem;
+            color: #E8C9CE;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ---------- Form panel ---------- */
+        .form-panel {
+            flex: 1 1 480px;
+            padding: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .logo-section {
+            margin-bottom: 1.75rem;
+        }
+
+        .logo-section h1 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 2rem;
+            color: var(--ink);
+            margin-bottom: 0.35rem;
+        }
+
+        .logo-section p {
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .form-tabs {
+            display: flex;
+            margin-bottom: 1.75rem;
+            border-bottom: 1px solid var(--line-strong);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 0.9rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: #6B5F59;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .tab-button:hover {
+            color: var(--burgundy);
+        }
+
+        .tab-button.active {
+            color: var(--ink);
+            font-weight: 700;
+            border-bottom-color: var(--red);
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #3A302C;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .password-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            cursor: pointer;
+            font-size: 1.15rem;
+            user-select: none;
+            opacity: 0.55;
+            transition: opacity 0.2s ease;
+            z-index: 10;
+        }
+
+        .password-toggle:hover {
+            opacity: 1;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.85rem 0.9rem;
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--ink);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group input[type="password"],
+        .form-group input[type="text"].password-field {
+            padding-right: 45px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--burgundy);
+            box-shadow: 0 0 0 3px rgba(139, 13, 35, 0.12);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.95rem;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            margin-top: 0.75rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--burgundy);
+        }
+
+        .message {
+            padding: 0.9rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.25rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .message.success {
+            background: #EAF3EC;
+            color: #1E5631;
+            border: 1px solid #C5DECB;
+            display: block;
+        }
+
+        .message.error {
+            background: #F6E9EB;
+            color: #7A0C1F;
+            border: 1px solid #E8C9CE;
+            display: block;
+        }
+
+        .password-strength {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: var(--line);
+            border-radius: 2px;
+            margin-top: 0.3rem;
+            overflow: hidden;
+        }
+
+        .strength-bar-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+        }
+
+        .strength-weak { background: #dc3545; width: 33%; }
+        .strength-medium { background: #ffc107; width: 66%; }
+        .strength-strong { background: #28a745; width: 100%; }
+
+        .info-text {
+            text-align: center;
+            margin-top: 1.25rem;
+            color: #6B5F59;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .device-note {
+            background: var(--parchment);
+            border-radius: 4px;
+            padding: 0.85rem 1rem;
+            text-align: left;
+        }
+
+        .device-notice {
+            background: var(--parchment);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--red);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: left;
+            border-radius: 3px;
+        }
+
+        .device-notice strong {
+            color: var(--burgundy);
+        }
+
+        .device-notice p {
+            margin: 0.4rem 0 0 0;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .forgot-password-link {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.88rem;
+            color: var(--red);
+            text-decoration: none;
+            text-align: right;
+        }
+
+        .forgot-password-link:hover {
+            color: var(--burgundy);
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--red);
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: var(--burgundy);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 960px) {
+            .brand-panel {
+                flex-basis: 100%;
+                padding: 2rem 1.5rem 2.25rem;
+                gap: 1.5rem;
+            }
+
+            .brand-copy h2 {
+                font-size: 1.9rem;
+            }
+
+            .brand-copy p {
+                font-size: 0.98rem;
+            }
+
+            .brand-foot {
+                display: none;
+            }
+
+            .brand-panel::after {
+                font-size: 260px;
+                bottom: -70px;
+            }
+
+            .form-panel {
+                flex-basis: 100%;
+                padding: 2.25rem 1.5rem 3rem;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand-copy p {
+                display: none;
+            }
+
+            .logo-section h1 {
+                font-size: 1.6rem;
+            }
+
+            .tab-button {
+                font-size: 0.95rem;
+                padding: 0.8rem;
+            }
+
+            .form-group {
+                margin-bottom: 1rem;
+            }
+
+            .form-group input,
+            .form-group select {
+                font-size: 16px !important; /* Prevents iOS zoom */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-shell">
+        <aside class="brand-panel">
+            <div class="brand-mark">
+                <span class="brand-crest" aria-hidden="true">&#9733;</span>
+                <span class="brand-mark-name">Willington Prep</span>
+            </div>
+            <div class="brand-copy">
+                <div class="brand-eyebrow">Future Schools Portal</div>
+                <h2>The next step,<br>planned together.</h2>
+                <p>A private guide for Willington families: 150+ senior schools, your shortlist, and the Head&#39;s advice in one place.</p>
+            </div>
+            <div class="brand-foot">Childhood at its heart</div>
+        </aside>
+
+        <main class="form-panel">
+    <div class="login-container">
+        <div class="logo-section">
+            <h1>Welcome</h1>
+            <p>Sign in or register to continue to Willington Future Schools.</p>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="form-tabs">
+            <button class="tab-button active" onclick="switchTab('login')">Sign In</button>
+            <button class="tab-button" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <div id="login-form" class="form-section active">
+            <form id="loginForm" onsubmit="handleLogin(event)" autocomplete="off">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required placeholder="your.email@example.com" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="login-password" class="password-field" required placeholder="Enter your password" autocomplete="off">
+                        <span class="password-toggle" onclick="togglePassword('login-password')" title="Show/hide password">&#128065;&#65039;</span>
+                    </div>
+                    <a href="#" onclick="showResetForm(event)" class="forgot-password-link">Forgot password?</a>
+                </div>
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+            <p class="info-text device-note">
+                First time on this device? Registration is per device, so please register here using the same email and password you use elsewhere.
+            </p>
+        </div>
+
+        <div id="register-form" class="form-section">
+            <div class="device-notice">
+                <strong>Multi-device notice</strong>
+                <p>Registration is device-specific. If you plan to access the site on multiple devices (laptop, phone, tablet), you&#39;ll need to register on each device separately. Please use the same email address and password on all devices for consistency.</p>
+            </div>
+            <form id="registerForm" onsubmit="handleRegister(event)" autocomplete="off">
+                <div class="form-group">
+                    <label for="register-name">Parent/Guardian Name</label>
+                    <input type="text" id="register-name" required placeholder="Your full name" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" required placeholder="your.email@example.com" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="register-child-name">Child&#39;s Name</label>
+                    <input type="text" id="register-child-name" required placeholder="Child's first name" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="register-child-year">Child&#39;s Year Group</label>
+                    <select id="register-child-year" required>
+                        <option value="">Select year...</option>
+                        <option value="Year 3">Year 3</option>
+                        <option value="Year 4">Year 4</option>
+                        <option value="Year 5">Year 5</option>
+                        <option value="Year 6">Year 6</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="register-password" class="password-field" required placeholder="Create a strong password" onkeyup="checkPasswordStrength()" autocomplete="new-password">
+                        <span class="password-toggle" onclick="togglePassword('register-password')" title="Show/hide password">&#128065;&#65039;</span>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div id="strength-bar-fill" class="strength-bar-fill"></div>
+                        </div>
+                        <span id="strength-text"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="register-password-confirm">Confirm Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="register-password-confirm" class="password-field" required placeholder="Re-enter your password" autocomplete="new-password">
+                        <span class="password-toggle" onclick="togglePassword('register-password-confirm')" title="Show/hide password">&#128065;&#65039;</span>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Create Account</button>
+            </form>
+            <p class="info-text">Password must be at least 8 characters long</p>
+        </div>
+
+        <div id="reset-form" class="form-section">
+            <form id="resetForm" onsubmit="handlePasswordReset(event)" autocomplete="off">
+                <div class="form-group">
+                    <label for="reset-email">Email Address</label>
+                    <input type="email" id="reset-email" required placeholder="your.email@example.com" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="reset-new-password">New Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="reset-new-password" class="password-field" required placeholder="Enter new password" autocomplete="new-password">
+                        <span class="password-toggle" onclick="togglePassword('reset-new-password')" title="Show/hide password">&#128065;&#65039;</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reset-confirm-password">Confirm New Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="reset-confirm-password" class="password-field" required placeholder="Re-enter new password" autocomplete="new-password">
+                        <span class="password-toggle" onclick="togglePassword('reset-confirm-password')" title="Show/hide password">&#128065;&#65039;</span>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Reset Password</button>
+                <a href="#" onclick="showLoginForm(event)" class="back-link">&larr; Back to Sign In</a>
+            </form>
+            <p class="info-text">Enter your registered email and choose a new password</p>
+        </div>
+
+        <!-- Hidden Netlify Form for form detection -->
+        <form name="willington-registrations" netlify netlify-honeypot="bot-field" hidden>
+            <input type="text" name="parent-name" />
+            <input type="email" name="email" />
+            <input type="text" name="child-name" />
+            <input type="text" name="child-year" />
+            <input type="text" name="registration-date" />
+        </form>
+    </div>
+        </main>
+    </div>
+
+    <script>
+        // Simple client-side authentication using localStorage
+        // For production, use proper backend authentication
+
+        function switchTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update form sections
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(tab + '-form').classList.add('active');
+
+            // Clear all form fields
+            document.getElementById('loginForm').reset();
+            document.getElementById('registerForm').reset();
+            document.getElementById('resetForm').reset();
+
+            // Reset password strength indicator
+            const strengthBar = document.getElementById('strength-bar-fill');
+            const strengthText = document.getElementById('strength-text');
+            strengthBar.className = 'strength-bar-fill';
+            strengthText.textContent = '';
+
+            // Clear message
+            hideMessage();
+        }
+
+        function showResetForm(event) {
+            event.preventDefault();
+
+            // Hide all forms
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show reset form
+            document.getElementById('reset-form').classList.add('active');
+
+            // Hide tab buttons
+            document.querySelector('.form-tabs').style.display = 'none';
+
+            // Clear message
+            hideMessage();
+        }
+
+        function showLoginForm(event) {
+            event.preventDefault();
+
+            // Hide all forms
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show login form
+            document.getElementById('login-form').classList.add('active');
+
+            // Show tab buttons
+            document.querySelector('.form-tabs').style.display = 'flex';
+
+            // Reset forms
+            document.getElementById('resetForm').reset();
+
+            // Clear message
+            hideMessage();
+        }
+
+        function showMessage(text, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.className = 'message ' + type;
+        }
+
+        function hideMessage() {
+            const messageEl = document.getElementById('message');
+            messageEl.style.display = 'none';
+        }
+
+        async function hashPassword(password) {
+            // Simple hash for client-side storage (not cryptographically secure)
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function checkPasswordStrength() {
+            const password = document.getElementById('register-password').value;
+            const strengthBar = document.getElementById('strength-bar-fill');
+            const strengthText = document.getElementById('strength-text');
+
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+            if (password.match(/[0-9]/)) strength++;
+            if (password.match(/[^a-zA-Z0-9]/)) strength++;
+
+            strengthBar.className = 'strength-bar-fill';
+
+            if (strength === 0 || strength === 1) {
+                strengthBar.classList.add('strength-weak');
+                strengthText.textContent = 'Weak password';
+                strengthText.style.color = '#dc3545';
+            } else if (strength === 2 || strength === 3) {
+                strengthBar.classList.add('strength-medium');
+                strengthText.textContent = 'Medium strength';
+                strengthText.style.color = '#ffc107';
+            } else {
+                strengthBar.classList.add('strength-strong');
+                strengthText.textContent = 'Strong password';
+                strengthText.style.color = '#28a745';
+            }
+        }
+
+        function togglePassword(fieldId) {
+            const passwordField = document.getElementById(fieldId);
+            const toggleIcon = event.currentTarget;
+
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleIcon.textContent = '🙈';
+                toggleIcon.title = 'Hide password';
+            } else {
+                passwordField.type = 'password';
+                toggleIcon.textContent = '👁️';
+                toggleIcon.title = 'Show password';
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value.toLowerCase();
+            const childName = document.getElementById('register-child-name').value;
+            const childYear = document.getElementById('register-child-year').value;
+            const password = document.getElementById('register-password').value;
+            const passwordConfirm = document.getElementById('register-password-confirm').value;
+
+            // Validation
+            if (password.length < 8) {
+                showMessage('Password must be at least 8 characters long', 'error');
+                return;
+            }
+
+            if (password !== passwordConfirm) {
+                showMessage('Passwords do not match', 'error');
+                return;
+            }
+
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem('willington_users') || '{}');
+            if (users[email]) {
+                showMessage('An account with this email already exists', 'error');
+                return;
+            }
+
+            // Send registration data to Netlify Forms
+            try {
+                const formData = new FormData();
+                formData.append('form-name', 'willington-registrations');
+                formData.append('parent-name', name);
+                formData.append('email', email);
+                formData.append('child-name', childName);
+                formData.append('child-year', childYear);
+                formData.append('registration-date', new Date().toISOString());
+
+                await fetch('/', {
+                    method: 'POST',
+                    body: formData
+                });
+            } catch (error) {
+                console.log('Form submission tracking failed, but continuing with registration');
+            }
+
+            // Hash password and store user
+            const hashedPassword = await hashPassword(password);
+            users[email] = {
+                name: name,
+                childName: childName,
+                childYear: childYear,
+                password: hashedPassword,
+                registeredAt: new Date().toISOString()
+            };
+
+            localStorage.setItem('willington_users', JSON.stringify(users));
+
+            showMessage('Account created on this device! Remember to register on other devices too. Please sign in below.', 'success');
+
+            // Clear the registration form
+            document.getElementById('registerForm').reset();
+
+            // Reset password strength indicator
+            const strengthBar = document.getElementById('strength-bar-fill');
+            const strengthText = document.getElementById('strength-text');
+            strengthBar.className = 'strength-bar-fill';
+            strengthText.textContent = '';
+
+            // Switch to login tab after 2 seconds
+            setTimeout(() => {
+                document.querySelectorAll('.tab-button')[0].click();
+                document.getElementById('login-email').value = email;
+            }, 2000);
+        }
+
+        async function handlePasswordReset(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('reset-email').value.toLowerCase();
+            const newPassword = document.getElementById('reset-new-password').value;
+            const confirmPassword = document.getElementById('reset-confirm-password').value;
+
+            // Validation
+            if (newPassword.length < 8) {
+                showMessage('Password must be at least 8 characters long', 'error');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                showMessage('Passwords do not match', 'error');
+                return;
+            }
+
+            // Check if user exists
+            const users = JSON.parse(localStorage.getItem('willington_users') || '{}');
+            if (!users[email]) {
+                showMessage('No account found with this email address', 'error');
+                return;
+            }
+
+            // Update password
+            const hashedPassword = await hashPassword(newPassword);
+            users[email].password = hashedPassword;
+            users[email].passwordResetAt = new Date().toISOString();
+
+            localStorage.setItem('willington_users', JSON.stringify(users));
+
+            showMessage('Password reset successfully! Please sign in with your new password.', 'success');
+
+            // Clear the reset form
+            document.getElementById('resetForm').reset();
+
+            // Show tabs again and switch to login after 2 seconds
+            setTimeout(() => {
+                document.querySelector('.form-tabs').style.display = 'flex';
+                document.querySelectorAll('.form-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById('login-form').classList.add('active');
+                document.getElementById('login-email').value = email;
+            }, 2000);
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('login-email').value.toLowerCase();
+            const password = document.getElementById('login-password').value;
+
+            // Get users from localStorage
+            const users = JSON.parse(localStorage.getItem('willington_users') || '{}');
+
+            if (!users[email]) {
+                showMessage('No account found on this device. Please register on each device you use.', 'error');
+                return;
+            }
+
+            // Check password
+            const hashedPassword = await hashPassword(password);
+            if (users[email].password !== hashedPassword) {
+                showMessage('Invalid password. Try "Forgot Password?" if you need to reset it.', 'error');
+                return;
+            }
+
+            // Successful login - store session
+            const session = {
+                email: email,
+                name: users[email].name,
+                loginTime: new Date().toISOString()
+            };
+
+            sessionStorage.setItem('willington_session', JSON.stringify(session));
+
+            // Redirect to main site
+            window.location.href = '/main.html';
+        }
+
+        // Check if already logged in
+        window.addEventListener('load', function() {
+            const session = sessionStorage.getItem('willington_session');
+            if (session) {
+                window.location.href = '/main.html';
+            }
+
+            // Clear all forms on page load for fresh start
+            document.getElementById('loginForm').reset();
+            document.getElementById('registerForm').reset();
+            document.getElementById('resetForm').reset();
+        });
+    </script>
+</body>
+</html>

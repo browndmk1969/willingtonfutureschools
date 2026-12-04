@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Use This Site - Willington Prep Future Schools</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================ */
+        /* WILLINGTON FUTURE SCHOOLS - HERITAGE THEME   */
+        /* ============================================ */
+        :root {
+            --burgundy: #8B0D23;
+            --burgundy-deep: #5E0918;
+            --red: #C8102E;
+            --red-bright: #E6142E;
+            --cream: #FBF8F3;
+            --parchment: #F6EFE6;
+            --ink: #1F1A17;
+            --muted: #5A4F4A;
+            --line: #E6DDD4;
+            --line-strong: #D9CFC6;
+            --blush: #F6E9EB;
+            --gold: #B08D57;
+            --serif: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background: var(--cream);
+        }
+
+        a { color: var(--burgundy); }
+        a:hover { color: var(--red); }
+
+        /* ---------- Navigation ---------- */
+        nav {
+            position: relative;
+            z-index: 1000;
+            background: var(--burgundy);
+            border-bottom: 3px solid var(--red);
+        }
+
+        .topbar {
+            background: var(--burgundy-deep);
+            color: #F3E6E8;
+            font-size: 0.82rem;
+        }
+
+        .topbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.45rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .welcome-text {
+            color: #F3E6E8;
+            font-size: 0.85rem;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            padding: 0.35rem 0.9rem;
+            border-radius: 3px;
+            transition: background 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .mainbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem 1.5rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .brand:hover { color: #fff; }
+
+        .brand-crest {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            border: 2px solid #E8C9CE;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            line-height: 1;
+            color: #fff;
+        }
+
+        .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+        .brand-name {
+            font-family: var(--serif);
+            font-size: 1.35rem;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-sub {
+            font-size: 0.68rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #E8C9CE;
+            margin-top: 0.2rem;
+        }
+
+        .page-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.15rem;
+        }
+
+        .page-links a {
+            display: block;
+            color: #F3E6E8;
+            text-decoration: none;
+            font-size: 0.92rem;
+            padding: 0.6rem 0.85rem;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .page-links a:hover,
+        .page-links a[aria-current="page"] {
+            color: #fff;
+            border-bottom-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .page-links a.nav-cta {
+            background: #fff;
+            color: var(--burgundy-deep);
+            font-weight: 700;
+            border-radius: 3px;
+            border-bottom: none;
+            padding: 0.6rem 1rem;
+            margin-left: 0.5rem;
+        }
+
+        .page-links a.nav-cta:hover,
+        .page-links a.nav-cta[aria-current="page"] {
+            background: var(--blush);
+            color: var(--burgundy-deep);
+        }
+
+        /* ---------- Page header ---------- */
+        header {
+            text-align: center;
+            padding: 3.5rem 1.5rem 1rem;
+            color: var(--ink);
+        }
+
+        header .eyebrow {
+            font-size: 0.78rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--burgundy);
+            font-weight: 700;
+        }
+
+        header h1 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 2.6rem;
+            line-height: 1.15;
+            margin: 0.8rem 0 0.7rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.55;
+        }
+
+        /* ---------- Shared content pieces ---------- */
+        .panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-weight: 400;
+            color: var(--ink);
+            font-size: 1.9rem;
+            line-height: 1.25;
+            padding-bottom: 0.9rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--line-strong);
+        }
+
+        .section-title::before {
+            content: '\2605';
+            color: var(--red);
+            font-size: 0.55em;
+            margin-right: 0.7rem;
+            vertical-align: 0.25em;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--blush);
+            color: var(--burgundy);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 0.25rem 0.6rem;
+            border-radius: 2px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            border: 1px solid var(--red);
+            border-radius: 3px;
+            padding: 0.8rem 1.5rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--burgundy);
+            border-color: var(--burgundy);
+            color: #fff;
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            background: var(--ink);
+            color: #BFB3AC;
+            text-align: center;
+            padding: 2.25rem 1.5rem;
+            margin-top: 3rem;
+            font-size: 0.92rem;
+        }
+
+        footer::before {
+            content: '\2605';
+            display: block;
+            color: var(--red);
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .copyright {
+            margin-top: 0.6rem;
+            font-size: 0.85rem;
+            color: #9C8F88;
+        }
+
+        @media (max-width: 768px) {
+            .topbar-inner { padding: 0.45rem 1rem; }
+            .topbar-label { display: none; }
+            .user-section { width: 100%; justify-content: space-between; }
+
+            .mainbar-inner { padding: 0.8rem 1rem 0.6rem; }
+            .brand-crest { width: 38px; height: 38px; font-size: 1.05rem; }
+            .brand-name { font-size: 1.1rem; }
+            .brand-sub { font-size: 0.6rem; letter-spacing: 2px; }
+
+            .page-links {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.4rem;
+                padding-bottom: 0.4rem;
+            }
+            .page-links a {
+                text-align: center;
+                padding: 0.7rem 0.4rem;
+                font-size: 0.92rem;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-radius: 3px;
+            }
+            .page-links a[aria-current="page"] { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.6); }
+            .page-links a.nav-cta { margin-left: 0; padding: 0.7rem 0.4rem; border: 1px solid #fff; }
+
+            header { padding: 2.25rem 1.25rem 0.5rem; }
+            header h1 { font-size: 1.9rem; }
+            header p { font-size: 1rem; }
+
+            .section-title { font-size: 1.5rem; }
+        }
+
+        /* ---------- How to Use page ---------- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2.5rem 1rem;
+        }
+
+        .intro-section,
+        .guide-section {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 2.5rem 2.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .intro-section h2,
+        .guide-section h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            color: var(--ink);
+            font-size: 1.9rem;
+            line-height: 1.25;
+            padding-bottom: 0.9rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--line-strong);
+        }
+
+        .intro-section h2::before,
+        .guide-section h2::before {
+            content: '\2605';
+            color: var(--red);
+            font-size: 0.55em;
+            margin-right: 0.7rem;
+            vertical-align: 0.25em;
+        }
+
+        .intro-section p,
+        .guide-section > p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: #3A302C;
+        }
+
+        .guide-section h3 {
+            font-family: var(--serif);
+            font-weight: 400;
+            color: var(--ink);
+            margin: 2rem 0 0.9rem;
+            font-size: 1.4rem;
+        }
+
+        .guide-section h2 + h3 { margin-top: 0; }
+
+        .features-heading {
+            text-align: center;
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 2.1rem;
+            color: var(--ink);
+            margin: 3rem 0 0.4rem;
+        }
+
+        .features-sub {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0 2.5rem;
+        }
+
+        .feature-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--red);
+            border-radius: 3px;
+            padding: 1.75rem;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .guide-section .feature-card {
+            background: var(--cream);
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 6px 18px rgba(60, 20, 20, 0.08);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--blush);
+            color: var(--burgundy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .feature-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .feature-card h3 {
+            font-family: var(--serif);
+            font-weight: 400;
+            color: var(--ink);
+            margin: 0 0 0.6rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .step-by-step {
+            background: var(--cream);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 1.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .step {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+            padding-bottom: 1.4rem;
+            margin-bottom: 1.4rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .step-number {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 2px solid var(--burgundy);
+            color: var(--burgundy);
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--serif);
+            font-size: 1.15rem;
+        }
+
+        .step-content h4 {
+            color: var(--ink);
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .step-content p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .visual-demo {
+            background: var(--cream);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 1.5rem;
+            margin: 1.5rem 0 0.5rem;
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .demo-item {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--red);
+            border-radius: 3px;
+            padding: 1.1rem 1.3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .demo-school-name {
+            font-family: var(--serif);
+            color: var(--ink);
+            font-size: 1.12rem;
+        }
+
+        .demo-badges {
+            display: flex;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .demo-star {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1px solid var(--line-strong);
+            background: var(--cream);
+            color: var(--burgundy);
+            font-size: 1.15rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .demo-star:hover {
+            border-color: var(--burgundy);
+            background: #fff;
+        }
+
+        .demo-star.active {
+            color: var(--red);
+            background: var(--blush);
+            border-color: #E8C9CE;
+        }
+
+        .demo-caption {
+            margin-top: 0.75rem;
+            color: #6B5F59;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .tip-box {
+            background: var(--parchment);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--gold);
+            padding: 1.5rem 1.75rem;
+            border-radius: 3px;
+            margin: 1.5rem 0;
+        }
+
+        .tip-box h4 {
+            font-family: var(--serif);
+            font-weight: 400;
+            color: var(--ink);
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .tip-box.important {
+            background: var(--blush);
+            border-left-color: var(--red);
+        }
+
+        .tip-box ul {
+            margin-left: 1.25rem;
+            color: #3A302C;
+        }
+
+        .tip-box li {
+            margin-bottom: 0.45rem;
+            line-height: 1.7;
+        }
+
+        .tip-box li::marker {
+            color: var(--burgundy);
+        }
+
+        .search-demo {
+            margin: 1rem 0;
+        }
+
+        .demo-search-box {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            font-family: inherit;
+            background: #fff;
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(60, 20, 20, 0.06);
+            color: var(--ink);
+        }
+
+        .demo-filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .demo-filter-btn {
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: #fff;
+            color: #3A302C;
+            border: 1px solid var(--line-strong);
+            border-radius: 3px;
+            padding: 0.55rem 1.1rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+        }
+
+        .demo-filter-btn:hover {
+            border-color: var(--burgundy);
+            color: var(--burgundy);
+        }
+
+        .demo-filter-btn.active {
+            background: var(--burgundy);
+            border-color: var(--burgundy);
+            color: #fff;
+        }
+
+        .muted-note {
+            margin-top: 1rem;
+            color: #6B5F59;
+            font-style: italic;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.9rem;
+            margin: 1.5rem 0;
+        }
+
+        .quick-link-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            background: var(--cream);
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            padding: 1rem 1.2rem;
+            text-decoration: none;
+            color: var(--ink);
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .quick-link-card:hover {
+            background: #fff;
+            border-color: var(--burgundy);
+            color: var(--burgundy);
+        }
+
+        .quick-link-card h4 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .quick-link-card span {
+            color: var(--red);
+        }
+
+        .faq-section {
+            margin-top: 0.5rem;
+        }
+
+        .faq-item {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .faq-item:first-child { padding-top: 0; }
+        .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+        .faq-question {
+            font-family: var(--serif);
+            color: var(--burgundy);
+            font-size: 1.15rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .faq-answer {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .cta-panel {
+            background: var(--burgundy);
+            color: #fff;
+            border-radius: 4px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-panel::after {
+            content: '\2605';
+            position: absolute;
+            right: -40px;
+            bottom: -80px;
+            font-size: 260px;
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.05);
+            pointer-events: none;
+        }
+
+        .cta-panel h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 2rem;
+            margin-bottom: 0.6rem;
+            position: relative;
+        }
+
+        .cta-panel p {
+            font-size: 1.08rem;
+            color: #F3E6E8;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .cta-panel a {
+            display: inline-block;
+            background: #fff;
+            color: var(--burgundy-deep);
+            padding: 0.95rem 2.25rem;
+            border-radius: 3px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.02rem;
+            position: relative;
+            transition: background 0.2s ease;
+        }
+
+        .cta-panel a:hover {
+            background: var(--blush);
+            color: var(--burgundy-deep);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem 1rem 0.5rem; }
+
+            .intro-section,
+            .guide-section {
+                padding: 1.5rem 1.25rem;
+            }
+
+            .intro-section h2,
+            .guide-section h2 { font-size: 1.5rem; }
+
+            .features-heading { font-size: 1.7rem; }
+
+            .feature-grid { grid-template-columns: 1fr; }
+
+            .step { gap: 0.9rem; }
+
+            .step-by-step { padding: 1.25rem; }
+
+            .demo-filter-btn {
+                flex: 1 1 calc(50% - 0.25rem);
+            }
+
+            .cta-panel { padding: 2.25rem 1.25rem; }
+            .cta-panel h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="topbar">
+            <div class="topbar-inner">
+                <span class="topbar-label">Willington Prep &middot; Members&#39; area</span>
+                <div class="user-section">
+                    <span class="welcome-text" id="welcomeText"></span>
+                    <button class="logout-btn" onclick="handleLogout()" aria-label="Logout">Log out</button>
+                </div>
+            </div>
+        </div>
+        <div class="mainbar">
+            <div class="mainbar-inner">
+                <a href="main.html" class="brand">
+                    <span class="brand-crest" aria-hidden="true">&#9733;</span>
+                    <span class="brand-text">
+                        <span class="brand-name">Willington Future Schools</span>
+                        <span class="brand-sub">Senior Schools Guide</span>
+                    </span>
+                </a>
+                <ul class="page-links">
+                    <li><a href="main.html">Schools Guide</a></li>
+                    <li><a href="how-to-use.html" aria-current="page">How to Use</a></li>
+                    <li><a href="reference-form.html">Reference Form</a></li>
+                    <li><a href="my-shortlist.html" class="nav-cta">My Shortlist</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <div class="eyebrow">Parent guide</div>
+        <h1>How to Use This Site</h1>
+        <p>Your complete guide to navigating the Future Schools portal</p>
+    </header>
+
+    <div class="container">
+        <div class="intro-section">
+            <h2>Welcome to the Willington Future Schools Website</h2>
+            <p>This comprehensive guide is designed to help you navigate the secondary school selection process with confidence. Whether you&#39;re just starting your research or narrowing down your final choices, this website provides all the tools and information you need.</p>
+
+            <p><strong>What you can do here:</strong> Browse over 120 schools organized by type, search and filter to find the perfect match, bookmark your favorites, add personal notes, and share your research with family members.</p>
+        </div>
+
+        <h2 class="features-heading">Key Features</h2>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></div>
+                <h3>Smart Search</h3>
+                <p>Quickly find schools by name, location, type, or special features. The search works instantly across all 120+ schools.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 8v5l-4 2v-7z"></path></svg></div>
+                <h3>Easy Filtering</h3>
+                <p>Filter schools by category: Co-ed, Boys, Girls, Boarding, Day, Grammar, ISEB, or State schools with one click.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z"></path></svg></div>
+                <h3>Bookmark Schools</h3>
+                <p>Save schools you&#39;re interested in with a simple star click. Organize them into Aspirational, Realistic and Backup categories.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"></path><path d="M15 4v4h4"></path><path d="M8 13h8M8 17h5"></path></svg></div>
+                <h3>Personal Notes</h3>
+                <p>Add private notes to remember key details, impressions from visits, or important reminders for each school.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg></div>
+                <h3>Email &amp; Print</h3>
+                <p>Email your shortlist to yourself or partner, or print it to take to school open days and visits.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></svg></div>
+                <h3>Expert Guidance</h3>
+                <p>Access comprehensive admissions information, timelines, glossary terms, and insider tips throughout the process.</p>
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2>Getting Started - Quick Guide</h2>
+
+            <div class="step-by-step">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Explore the Schools</h4>
+                        <p>Start by browsing different school categories. Use the navigation menu at the top to jump to Co-ed Day, Girls&#39; Day, Boys&#39; Day, Boarding, Grammar, or State schools. Each section is organized alphabetically for easy browsing.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Use Search &amp; Filters</h4>
+                        <p>Type in the search box to find schools by name, location, or keywords like "music", "sports", or "ISEB". Or click the filter buttons below the search to view only specific types of schools.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Bookmark Your Favorites</h4>
+                        <p>Click the &#9734; star next to any school you&#39;re interested in. A menu will appear asking if you want to add it to your Shortlist (definitely interested) or Longlist (maybe interested).</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Visit My Shortlist</h4>
+                        <p>Click "My Shortlist" in the navigation menu to see all your bookmarked schools. Here you can add notes, move schools between lists, or remove schools you&#39;re no longer interested in.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Share Your Research</h4>
+                        <p>Use the email button to send your shortlist to yourself or your partner. Or click print to create a PDF you can take to school visits and open days.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2>How to Search &amp; Filter Schools</h2>
+
+            <h3>Using the Search Box</h3>
+            <p>The search box at the top of the page helps you quickly find specific schools:</p>
+
+            <div class="search-demo">
+                <input type="text" class="demo-search-box" aria-label="Example search box" placeholder="Try typing: 'Hampton', 'girls boarding', 'ISEB', 'Wimbledon'..." readonly>
+            </div>
+
+            <div class="tip-box">
+                <h4>Search Tips</h4>
+                <ul>
+                    <li><strong>School names:</strong> Type "Hampton" or "King&#39;s" to find specific schools</li>
+                    <li><strong>Locations:</strong> Search "Wimbledon", "Dulwich", "Guildford" to find local schools</li>
+                    <li><strong>Keywords:</strong> Try "ISEB", "13+", "boarding", "grammar"</li>
+                    <li><strong>Features:</strong> Search for "music", "sport", "scholarship"</li>
+                    <li><strong>Be specific:</strong> The more specific your search, the better the results</li>
+                </ul>
+            </div>
+
+            <h3>Using Filter Buttons</h3>
+            <p>Click any filter button to instantly show only schools of that type:</p>
+
+            <div class="demo-filter-buttons">
+                <button class="demo-filter-btn">Home</button>
+                <button class="demo-filter-btn active">Co-ed</button>
+                <button class="demo-filter-btn">Boys Only</button>
+                <button class="demo-filter-btn">Girls Only</button>
+                <button class="demo-filter-btn">Boarding</button>
+                <button class="demo-filter-btn">ISEB</button>
+                <button class="demo-filter-btn">Grammar</button>
+                <button class="demo-filter-btn">Scholarships</button>
+            </div>
+
+            <p class="muted-note">Click "Home" to reset and see all schools again.</p>
+        </div>
+
+        <div class="guide-section">
+            <h2>How to Bookmark Schools</h2>
+
+            <h3>Adding Schools to Your Lists</h3>
+            <p>Every school has a star icon (&#9734;) that you can click to bookmark it:</p>
+
+            <div class="visual-demo">
+                <div class="demo-item">
+                    <div>
+                        <div class="demo-school-name">King&#39;s College</div>
+                        <div class="demo-badges">
+                            <span class="badge">Boys</span>
+                            <span class="badge">Day</span>
+                        </div>
+                    </div>
+                    <div class="demo-star" onclick="this.classList.toggle('active')" title="Click to bookmark">&#9734;</div>
+                </div>
+
+                <div class="demo-item">
+                    <div>
+                        <div class="demo-school-name">Hampton School</div>
+                        <div class="demo-badges">
+                            <span class="badge">Boys</span>
+                            <span class="badge">Day</span>
+                        </div>
+                    </div>
+                    <div class="demo-star active" onclick="this.classList.toggle('active')" title="Click to unbookmark">&#9733;</div>
+                </div>
+
+                <div class="demo-item">
+                    <div>
+                        <div class="demo-school-name">Alleyn&#39;s School</div>
+                        <div class="demo-badges">
+                            <span class="badge">Day</span>
+                            <span class="badge">Ages 4-18</span>
+                        </div>
+                    </div>
+                    <div class="demo-star" onclick="this.classList.toggle('active')" title="Click to bookmark">&#9734;</div>
+                </div>
+            </div>
+
+            <p class="demo-caption">Try clicking the stars above to see how bookmarking works!</p>
+
+            <div class="step-by-step" style="margin-top: 2rem;">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Click the Star</h4>
+                        <p>Click the &#9734; star icon next to any school you&#39;re interested in. A dropdown menu will appear.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Choose a List</h4>
+                        <p>Select "Add to Aspirational" for schools you&#39;re seriously considering as a &#39;stretch&#39; school, or "Add to Realistic" for schools you think are more realistic choices, or select "Add to Backup" for schools that you are certain you could get an offer from.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>The Star Fills In</h4>
+                        <p>The star changes from &#9734; to &#9733; to show you&#39;ve bookmarked it. A notification confirms your choice.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>View Your Lists</h4>
+                        <p>Click "My Shortlist" in the navigation menu to see all your bookmarked schools organized into Shortlist and Longlist.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <h4>Bookmark Strategy Tips</h4>
+                <ul>
+                    <li><strong>Start broad:</strong> Add many schools to your Longlist initially - you can always remove them later</li>
+                    <li><strong>Be selective with Shortlist:</strong> Move schools to Shortlist only after visiting or serious research</li>
+                    <li><strong>Use notes:</strong> Add notes immediately after visiting to remember key impressions</li>
+                    <li><strong>Review regularly:</strong> Revisit your lists weekly to keep your thinking current</li>
+                    <li><strong>Don&#39;t overthink:</strong> You can easily move schools between lists or remove them anytime</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2>Managing Your Shortlist</h2>
+
+            <h3>Your Personal Command Center</h3>
+            <p>The "My Shortlist" page is where you manage all your bookmarked schools. Here&#39;s what you can do:</p>
+
+            <div class="feature-grid" style="margin-top: 2rem; margin-bottom: 0;">
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"></path><path d="M15 4v4h4"></path><path d="M8 13h8M8 17h5"></path></svg></div>
+                    <h3>Add Notes</h3>
+                    <p>Click the pencil icon (&#128221;) to add personal notes like "Great music program" or "15 min drive from home".</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"></path></svg></div>
+                    <h3>Move Between Lists</h3>
+                    <p>Use the arrow icon (&#8617;&#65039;) to move schools between lists or vice versa as you narrow down choices.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></div>
+                    <h3>Remove Schools</h3>
+                    <p>Click the trash icon (&#128465;&#65039;) to remove schools you&#39;re no longer interested in from your lists.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg></div>
+                    <h3>Email Your List</h3>
+                    <p>Send your complete shortlist with all notes to yourself or your partner for discussion and planning.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"></path><rect x="3" y="9" width="18" height="8" rx="1.5"></rect><path d="M7 14h10v7H7z"></path></svg></div>
+                    <h3>Print Your List</h3>
+                    <p>Create a clean, formatted printout to take to school visits, open days, or family discussions.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></div>
+                    <h3>Quick Links</h3>
+                    <p>Click any school name to visit their website directly, or access admissions pages in one click.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2>Navigating School Information</h2>
+
+            <h3>Understanding the School Sections</h3>
+            <p>Schools are organized into clear categories to help you find what you&#39;re looking for:</p>
+
+            <div class="quick-links">
+                <a class="quick-link-card" href="main.html#coed-day"><h4>Co-ed Day Schools</h4><span aria-hidden="true">&rarr;</span></a>
+                <a class="quick-link-card" href="main.html#girls-day"><h4>Girls&#39; Day Schools</h4><span aria-hidden="true">&rarr;</span></a>
+                <a class="quick-link-card" href="main.html#boys-day"><h4>Boys&#39; Day Schools</h4><span aria-hidden="true">&rarr;</span></a>
+                <a class="quick-link-card" href="main.html#coed-boarding"><h4>Boarding Schools</h4><span aria-hidden="true">&rarr;</span></a>
+                <a class="quick-link-card" href="main.html#grammar"><h4>Grammar Schools</h4><span aria-hidden="true">&rarr;</span></a>
+                <a class="quick-link-card" href="main.html#state"><h4>State Schools</h4><span aria-hidden="true">&rarr;</span></a>
+                <a class="quick-link-card" href="main.html#scholarships"><h4>Scholarships</h4><span aria-hidden="true">&rarr;</span></a>
+                <a class="quick-link-card" href="main.html#prep-13"><h4>13+ Prep Schools</h4><span aria-hidden="true">&rarr;</span></a>
+            </div>
+
+            <div class="tip-box">
+                <h4>What the Badges Mean</h4>
+                <ul>
+                    <li><strong>Day:</strong> Students attend during the day and return home each evening</li>
+                    <li><strong>Boarding:</strong> Students live at school during term time</li>
+                    <li><strong>Day &amp; Boarding:</strong> School offers both options</li>
+                    <li><strong>ISEB:</strong> Uses Independent Schools Examinations Board standardized tests</li>
+                    <li><strong>Ages 4-18 / 11-18:</strong> The age range the school accepts</li>
+                    <li><strong>13+ only:</strong> Entry only available at age 13 (Year 9)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2>Essential Information Sections</h2>
+
+            <h3>Beyond the School Listings</h3>
+            <p>The website includes comprehensive guidance sections to help you through the admissions process:</p>
+
+            <div class="step-by-step">
+                <div class="step">
+                    <div class="step-number" aria-hidden="true">&#9733;</div>
+                    <div class="step-content">
+                        <h4>Timeline</h4>
+                        <p>Key dates and deadlines for the entire admissions process, from registration in Year 5 through to offers in Year 6.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number" aria-hidden="true">&#9733;</div>
+                    <div class="step-content">
+                        <h4>Glossary</h4>
+                        <p>Explanations of common terms like ISEB, SET, CAF, SIF, bursaries, scholarships, and more to help you understand the jargon.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number" aria-hidden="true">&#9733;</div>
+                    <div class="step-content">
+                        <h4>Admissions Information</h4>
+                        <p>Detailed guidance on visiting schools, registering, interviews, exams, and writing references.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number" aria-hidden="true">&#9733;</div>
+                    <div class="step-content">
+                        <h4>Scholarships</h4>
+                        <p>Comprehensive information about different types of scholarships (academic, music, art, sport) and how to apply.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number" aria-hidden="true">&#9733;</div>
+                    <div class="step-content">
+                        <h4>Admissions Quick Links</h4>
+                        <p>Direct links to every school&#39;s admissions page for quick access to application forms, open day dates, and requirements.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number" aria-hidden="true">&#9733;</div>
+                    <div class="step-content">
+                        <h4>Reference Form</h4>
+                        <p>A form to provide Willington with information about your child&#39;s outside interests and achievements for their school reference.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-section">
+                <div class="faq-item">
+                    <div class="faq-question">Can I access my shortlist on multiple devices?</div>
+                    <div class="faq-answer">Currently, your shortlist is saved on each device separately (like your login). If you need to access your list on another device, use the email function to send it to yourself, or register and recreate your list on the new device.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What happens if I clear my browser data?</div>
+                    <div class="faq-answer">Clearing browser data will remove your saved shortlist and login information. Before clearing, email your shortlist to yourself so you have a copy. You&#39;ll need to register again and rebuild your list.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How many schools can I bookmark?</div>
+                    <div class="faq-answer">There&#39;s no limit! Bookmark as many schools as you like. It&#39;s common to start with 15-20 schools on your Longlist and narrow down to 5-8 schools on your Shortlist.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Can other users see my shortlist?</div>
+                    <div class="faq-answer">No, your shortlist is completely private. Each user has their own separate lists that only they can see. No one else can access your bookmarks or notes.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What&#39;s the difference between Shortlist and Longlist?</div>
+                    <div class="faq-answer">Use Longlist for schools you&#39;re considering but haven&#39;t decided on yet. Use Shortlist for schools you&#39;re seriously interested in and plan to visit or apply to. You can easily move schools between the two lists.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How do I know which schools are ISEB schools?</div>
+                    <div class="faq-answer">Schools using ISEB tests are marked with an "ISEB" badge. You can also click the "ISEB" filter button to see only ISEB schools, or search for "ISEB" in the search box.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Can I print just specific sections?</div>
+                    <div class="faq-answer">Yes! When you print from your browser (Ctrl+P or Cmd+P), the page is optimized for printing. Unnecessary elements like navigation and buttons are hidden automatically.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How often is the school information updated?</div>
+                    <div class="faq-answer">We update the school information regularly. However, always check the school&#39;s official website for the most current details about admissions, open days, and requirements.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2>Tips for Making the Most of This Site</h2>
+
+            <div class="tip-box">
+                <h4>Best Practices for School Research</h4>
+                <ul>
+                    <li><strong>Start early:</strong> Begin browsing in Year 5 to give yourself plenty of time</li>
+                    <li><strong>Bookmark liberally:</strong> It&#39;s easier to remove schools later than to remember which ones you liked</li>
+                    <li><strong>Take notes immediately:</strong> After visiting a school, add notes while impressions are fresh</li>
+                    <li><strong>Use the timeline:</strong> Check key dates regularly to ensure you don&#39;t miss deadlines</li>
+                    <li><strong>Read the glossary:</strong> Understanding terms like "ISEB" and "bursary" will help you navigate the process</li>
+                    <li><strong>Explore scholarships:</strong> Many families qualify for financial support - check the scholarships section</li>
+                    <li><strong>Share with your partner:</strong> Email your shortlist to discuss schools together</li>
+                    <li><strong>Trust the process:</strong> Willington has guided many families through this - you&#39;re in good hands</li>
+                </ul>
+            </div>
+
+            <div class="tip-box important">
+                <h4>Important Reminders</h4>
+                <ul>
+                    <li><strong>Register on each device:</strong> Your login and shortlist are device-specific</li>
+                    <li><strong>Check school websites:</strong> Always verify details on the school&#39;s official site</li>
+                    <li><strong>Attend open days:</strong> Nothing replaces visiting schools in person</li>
+                    <li><strong>Ask questions:</strong> Contact Willington staff if you need guidance</li>
+                    <li><strong>Stay organized:</strong> Use this site to keep all your research in one place</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cta-panel">
+            <h2>Ready to Get Started?</h2>
+            <p>Begin exploring schools and building your shortlist today!</p>
+            <a href="main.html">Go to Schools Guide</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>How to Use This Site - Willington Prep Future Schools</p>
+        <p class="copyright">&copy; Keith Brown 2026</p>
+    </footer>
+
+    <script>
+        // Check authentication
+        window.addEventListener('DOMContentLoaded', function() {
+            const session = sessionStorage.getItem('willington_session');
+            if (!session) {
+                window.location.href = 'index.html';
+            } else {
+                try {
+                    const sessionData = JSON.parse(session);
+                    const welcomeText = document.getElementById('welcomeText');
+                    if (sessionData.name && welcomeText) {
+                        const firstName = sessionData.name.split(' ')[0];
+                        welcomeText.textContent = `Welcome, ${firstName}`;
+                    }
+                } catch (error) {
+                    console.error('Error parsing session data:', error);
+                }
+            }
+        });
+
+        function handleLogout() {
+            sessionStorage.removeItem('willington_session');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
