@@ -130,7 +130,9 @@ export default async (request, context) => {
     const password = Netlify.env.get('FAMILY_PASSWORD');
     const secret = Netlify.env.get('GATE_SECRET');
     if (!password || !secret) {
-        return unlockPage('/', { status: 503, message: 'The site is being set up. Please try again later.' });
+        // Name the missing setting (never its value) so the admin can fix it.
+        const missing = [!password && 'FAMILY_PASSWORD', !secret && 'GATE_SECRET'].filter(Boolean).join(' and ');
+        return unlockPage('/', { status: 503, message: `The site is being set up. Please try again later. (Missing setting: ${missing})` });
     }
     const expected = await hmacHex(secret, 'v1:' + password);
 
