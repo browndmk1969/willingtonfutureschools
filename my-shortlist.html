@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>My School List - Willington Prep Future Schools</title>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
     <style>
@@ -771,9 +772,10 @@
                 margin-top: 0.75rem;
             }
         }
+        .footer-links a { color: #E6DDD4; }
     </style>
     <!-- EmailJS SDK -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
     <script type="text/javascript">
         (function(){
             emailjs.init("nTds_P0AlSGS9L0MK");
@@ -816,7 +818,7 @@
         <p>Track and compare your preferred schools</p>
     </header>
 
-    <div class="container">
+    <main class="container">
         <div class="action-bar">
             <div class="stats">
                 <div class="stat-item">
@@ -860,7 +862,7 @@
             <h2>Backup Schools</h2>
             <div id="backupItems"></div>
         </div>
-    </div>
+    </main>
 
     <!-- Email Modal -->
     <div id="emailModal" class="modal">
@@ -874,11 +876,7 @@
                 Email sent successfully! Check your inbox.
             </div>
 
-            <form name="shortlist-email" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleEmailSubmit(event)">
-                <input type="hidden" name="form-name" value="shortlist-email">
-                <p style="display: none;">
-                    <label>Don't fill this out: <input name="bot-field"></label>
-                </p>
+            <form name="shortlist-email" onsubmit="handleEmailSubmit(event)">
 
                 <div class="form-group">
                     <label for="email-address">Your Email Address</label>
@@ -895,24 +893,16 @@
                     <textarea id="email-message" name="message" placeholder="Add any notes you'd like to include in the email..."></textarea>
                 </div>
 
-                <input type="hidden" id="shortlist-data" name="shortlist-data">
 
                 <button type="submit" class="action-btn" style="width: 100%;">Send Email</button>
             </form>
         </div>
     </div>
 
-    <!-- Hidden Netlify form for detection -->
-    <form name="shortlist-email" netlify netlify-honeypot="bot-field" hidden>
-        <input type="hidden" name="form-name" value="shortlist-email" />
-        <input type="email" name="email-address" />
-        <input type="text" name="subject" />
-        <textarea name="message"></textarea>
-        <textarea name="shortlist-data"></textarea>
-    </form>
 
     <footer>
         <p>My School Shortlist - Willington Prep Future Schools</p>
+        <p class="footer-links"><a href="privacy.html">Privacy notice</a></p>
         <p class="copyright">&copy; Keith Brown 2026</p>
     </footer>
 
@@ -1016,6 +1006,16 @@
             }
         }
 
+        function escapeHtml(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        function safeUrl(value) {
+            return /^https?:\/\//i.test(String(value || '')) ? escapeHtml(value) : '#';
+        }
+
         function renderSchoolList(listType, schools) {
             const container = document.getElementById(listType + 'Items');
             container.innerHTML = '';
@@ -1025,18 +1025,18 @@
                 card.className = 'school-card';
 
                 const badgesHtml = school.badges.map(badge =>
-                    `<span class="badge">${badge}</span>`
+                    `<span class="badge">${escapeHtml(badge)}</span>`
                 ).join('');
 
                 const noteHtml = school.note ?
-                    `<div class="saved-note"><strong>My notes:</strong> ${school.note}</div>` :
+                    `<div class="saved-note"><strong>My notes:</strong> ${escapeHtml(school.note)}</div>` :
                     '';
 
                 card.innerHTML = `
                     <div class="school-header">
                         <div class="school-info">
                             <div class="school-name">
-                                <a href="${school.url}" target="_blank">${school.name}</a>
+                                <a href="${safeUrl(school.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(school.name)}</a>
                             </div>
                             <div class="school-badges">
                                 ${badgesHtml}
@@ -1053,7 +1053,7 @@
                     </div>
                     <div id="note-editor-${listType}-${index}" class="notes-section" style="display: none;">
                         <label class="notes-label">Personal Notes:</label>
-                        <textarea id="note-text-${listType}-${index}" placeholder="Add your thoughts, reminders, or important details about this school...">${school.note || ''}</textarea>
+                        <textarea id="note-text-${listType}-${index}" placeholder="Add your thoughts, reminders, or important details about this school...">${escapeHtml(school.note)}</textarea>
                         <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
                             <button class="action-btn" onclick="saveNote('${listType}', ${index})" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Save Note</button>
                             <button class="action-btn secondary" onclick="toggleNoteEditor('${listType}', ${index})" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Cancel</button>
@@ -1188,10 +1188,10 @@
                 data.aspirational.forEach((school, index) => {
                     html += `<tr>
                         <td>${index + 1}</td>
-                        <td class="school-name">${school.name}</td>
-                        <td class="url">${school.url}</td>
-                        <td class="badges">${school.badges.join(', ')}</td>
-                        <td class="note">${school.note || '-'}</td>
+                        <td class="school-name">${escapeHtml(school.name)}</td>
+                        <td class="url">${escapeHtml(school.url)}</td>
+                        <td class="badges">${escapeHtml(school.badges.join(', '))}</td>
+                        <td class="note">${escapeHtml(school.note || '-')}</td>
                     </tr>`;
                 });
                 html += '</table>';
@@ -1205,10 +1205,10 @@
                 data.realistic.forEach((school, index) => {
                     html += `<tr>
                         <td>${index + 1}</td>
-                        <td class="school-name">${school.name}</td>
-                        <td class="url">${school.url}</td>
-                        <td class="badges">${school.badges.join(', ')}</td>
-                        <td class="note">${school.note || '-'}</td>
+                        <td class="school-name">${escapeHtml(school.name)}</td>
+                        <td class="url">${escapeHtml(school.url)}</td>
+                        <td class="badges">${escapeHtml(school.badges.join(', '))}</td>
+                        <td class="note">${escapeHtml(school.note || '-')}</td>
                     </tr>`;
                 });
                 html += '</table>';
@@ -1222,10 +1222,10 @@
                 data.backup.forEach((school, index) => {
                     html += `<tr>
                         <td>${index + 1}</td>
-                        <td class="school-name">${school.name}</td>
-                        <td class="url">${school.url}</td>
-                        <td class="badges">${school.badges.join(', ')}</td>
-                        <td class="note">${school.note || '-'}</td>
+                        <td class="school-name">${escapeHtml(school.name)}</td>
+                        <td class="url">${escapeHtml(school.url)}</td>
+                        <td class="badges">${escapeHtml(school.badges.join(', '))}</td>
+                        <td class="note">${escapeHtml(school.note || '-')}</td>
                     </tr>`;
                 });
                 html += '</table>';
@@ -1351,15 +1351,7 @@
                 .then(function(response) {
                     console.log('SUCCESS!', response.status, response.text);
 
-                    // Also submit to Netlify Forms for backup tracking
-                    document.getElementById('shortlist-data').value = shortlistText;
-                    const formData = new FormData(form);
 
-                    fetch('/', {
-                        method: 'POST',
-                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                        body: new URLSearchParams(formData).toString()
-                    }).catch(err => console.log('Netlify backup failed:', err));
 
                     // Show success message
                     document.getElementById('emailSuccess').classList.add('active');

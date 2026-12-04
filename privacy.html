@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Notice - Willington Prep Future Schools</title>
+    <meta name="robots" content="noindex">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================ */
+        /* WILLINGTON FUTURE SCHOOLS - HERITAGE THEME   */
+        /* ============================================ */
+        :root {
+            --burgundy: #8B0D23;
+            --burgundy-deep: #5E0918;
+            --red: #C8102E;
+            --red-bright: #E6142E;
+            --cream: #FBF8F3;
+            --parchment: #F6EFE6;
+            --ink: #1F1A17;
+            --muted: #5A4F4A;
+            --line: #E6DDD4;
+            --line-strong: #D9CFC6;
+            --blush: #F6E9EB;
+            --gold: #B08D57;
+            --serif: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background: var(--cream);
+        }
+
+        a { color: var(--burgundy); }
+        a:hover { color: var(--red); }
+
+        /* ---------- Navigation ---------- */
+        nav {
+            position: relative;
+            z-index: 1000;
+            background: var(--burgundy);
+            border-bottom: 3px solid var(--red);
+        }
+
+        .topbar {
+            background: var(--burgundy-deep);
+            color: #F3E6E8;
+            font-size: 0.82rem;
+        }
+
+        .topbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.45rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .welcome-text {
+            color: #F3E6E8;
+            font-size: 0.85rem;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            padding: 0.35rem 0.9rem;
+            border-radius: 3px;
+            transition: background 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .mainbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem 1.5rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .brand:hover { color: #fff; }
+
+        .brand-crest {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            border: 2px solid #E8C9CE;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            line-height: 1;
+            color: #fff;
+        }
+
+        .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+        .brand-name {
+            font-family: var(--serif);
+            font-size: 1.35rem;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-sub {
+            font-size: 0.68rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #E8C9CE;
+            margin-top: 0.2rem;
+        }
+
+        .page-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.15rem;
+        }
+
+        .page-links a {
+            display: block;
+            color: #F3E6E8;
+            text-decoration: none;
+            font-size: 0.92rem;
+            padding: 0.6rem 0.85rem;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .page-links a:hover,
+        .page-links a[aria-current="page"] {
+            color: #fff;
+            border-bottom-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .page-links a.nav-cta {
+            background: #fff;
+            color: var(--burgundy-deep);
+            font-weight: 700;
+            border-radius: 3px;
+            border-bottom: none;
+            padding: 0.6rem 1rem;
+            margin-left: 0.5rem;
+        }
+
+        .page-links a.nav-cta:hover,
+        .page-links a.nav-cta[aria-current="page"] {
+            background: var(--blush);
+            color: var(--burgundy-deep);
+        }
+
+        /* ---------- Page header ---------- */
+        header {
+            text-align: center;
+            padding: 3.5rem 1.5rem 1rem;
+            color: var(--ink);
+        }
+
+        header .eyebrow {
+            font-size: 0.78rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--burgundy);
+            font-weight: 700;
+        }
+
+        header h1 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: 2.6rem;
+            line-height: 1.15;
+            margin: 0.8rem 0 0.7rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.55;
+        }
+
+        /* ---------- Shared content pieces ---------- */
+        .panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-weight: 400;
+            color: var(--ink);
+            font-size: 1.9rem;
+            line-height: 1.25;
+            padding-bottom: 0.9rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--line-strong);
+        }
+
+        .section-title::before {
+            content: '\2605';
+            color: var(--red);
+            font-size: 0.55em;
+            margin-right: 0.7rem;
+            vertical-align: 0.25em;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--blush);
+            color: var(--burgundy);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 0.25rem 0.6rem;
+            border-radius: 2px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            border: 1px solid var(--red);
+            border-radius: 3px;
+            padding: 0.8rem 1.5rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--burgundy);
+            border-color: var(--burgundy);
+            color: #fff;
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            background: var(--ink);
+            color: #BFB3AC;
+            text-align: center;
+            padding: 2.25rem 1.5rem;
+            margin-top: 3rem;
+            font-size: 0.92rem;
+        }
+
+        footer::before {
+            content: '\2605';
+            display: block;
+            color: var(--red);
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .copyright {
+            margin-top: 0.6rem;
+            font-size: 0.85rem;
+            color: #9C8F88;
+        }
+
+        @media (max-width: 768px) {
+            .topbar-inner { padding: 0.45rem 1rem; }
+            .topbar-label { display: none; }
+            .user-section { width: 100%; justify-content: space-between; }
+
+            .mainbar-inner { padding: 0.8rem 1rem 0.6rem; }
+            .brand-crest { width: 38px; height: 38px; font-size: 1.05rem; }
+            .brand-name { font-size: 1.1rem; }
+            .brand-sub { font-size: 0.6rem; letter-spacing: 2px; }
+
+            .page-links {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.4rem;
+                padding-bottom: 0.4rem;
+            }
+            .page-links a {
+                text-align: center;
+                padding: 0.7rem 0.4rem;
+                font-size: 0.92rem;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-radius: 3px;
+            }
+            .page-links a[aria-current="page"] { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.6); }
+            .page-links a.nav-cta { margin-left: 0; padding: 0.7rem 0.4rem; border: 1px solid #fff; }
+
+            header { padding: 2.25rem 1.25rem 0.5rem; }
+            header h1 { font-size: 1.9rem; }
+            header p { font-size: 1rem; }
+
+            .section-title { font-size: 1.5rem; }
+        }
+
+        /* ---------- Reference form page ---------- */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 1.5rem 2.5rem 1rem;
+        }
+
+        .form-section {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 2.5rem 2.75rem;
+        }
+
+        h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            color: var(--ink);
+            font-size: 1.9rem;
+            line-height: 1.25;
+            padding-bottom: 0.9rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--line-strong);
+        }
+
+        h2::before {
+            content: '\2605';
+            color: var(--red);
+            font-size: 0.55em;
+            margin-right: 0.7rem;
+            vertical-align: 0.25em;
+        }
+
+        .info-text {
+            background: var(--cream);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--red);
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 2rem;
+            border-radius: 3px;
+            line-height: 1.8;
+            color: #3A302C;
+        }
+
+        .info-text p + p { margin-top: 1rem; }
+
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #3A302C;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 0.9rem;
+            border: 1px solid var(--line-strong);
+            border-radius: 4px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--ink);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group textarea {
+            min-height: 220px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--burgundy);
+            box-shadow: 0 0 0 3px rgba(139, 13, 35, 0.12);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 1.25rem;
+        }
+
+        .required {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--burgundy);
+        }
+
+        .success-message {
+            display: none;
+            background: #EAF3EC;
+            color: #1E5631;
+            border: 1px solid #C5DECB;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem 1rem 0.5rem; }
+
+            .form-section { padding: 1.5rem 1.25rem; }
+
+            h2 { font-size: 1.5rem; }
+
+            .form-row { grid-template-columns: 1fr; }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                font-size: 16px; /* Prevents iOS zoom */
+            }
+        }
+
+        /* ---------- Structured form additions ---------- */
+        fieldset {
+            border: none;
+            border-top: 1px solid var(--line);
+            padding: 1.75rem 0 0.5rem;
+            margin: 0 0 0.5rem;
+        }
+        fieldset:first-of-type { border-top: none; padding-top: 0; }
+        legend {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            color: var(--burgundy);
+            padding: 0 0 0.5rem;
+        }
+        .fieldset-intro { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+        .hint { display: block; font-weight: 400; color: var(--muted); font-size: 0.88rem; margin-top: 0.15rem; }
+        .form-group textarea.short { min-height: 110px; }
+        .caution {
+            background: #FFF7E6; border: 1px solid #F0D9A8; border-radius: 4px;
+            padding: 0.9rem 1rem; font-size: 0.93rem; color: #5A4300; margin-bottom: 1.4rem;
+        }
+        .consent { display: flex; gap: 0.7rem; align-items: flex-start; margin: 1rem 0 1.25rem; }
+        .consent input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; flex: none; accent-color: var(--burgundy); }
+        .consent label { font-weight: 400; color: #3A302C; }
+        .link-btn {
+            background: none; border: 1px solid var(--line-strong); border-radius: 4px;
+            padding: 0.45rem 0.8rem; font: inherit; font-size: 0.88rem; color: var(--burgundy);
+            cursor: pointer; margin-top: 0.5rem;
+        }
+        .link-btn:hover { border-color: var(--burgundy); }
+        .error-message {
+            display: none; background: #FBEAEA; color: #7A1020; border: 1px solid #EBC3C8;
+            padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem;
+        }
+        .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+        .footer-links a { color: #E6DDD4; }
+        .policy h3 { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; color: var(--burgundy); margin: 2rem 0 0.6rem; }
+        .policy p, .policy li { line-height: 1.75; color: #3A302C; }
+        .policy p + p { margin-top: 0.8rem; }
+        .policy ul { margin: 0.5rem 0 0.5rem 1.4rem; }
+        .policy table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.93rem; }
+        .policy th, .policy td { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: 0.6rem 0.7rem; }
+        .policy th { background: var(--cream); }
+        .table-wrap { overflow-x: auto; }
+        .todo { background: #FFF3C4; padding: 0 0.2rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="mainbar">
+            <div class="mainbar-inner">
+                <a href="index.html" class="brand">
+                    <span class="brand-crest" aria-hidden="true">&#9733;</span>
+                    <span class="brand-text">
+                        <span class="brand-name">Willington Future Schools</span>
+                        <span class="brand-sub">Senior Schools Guide</span>
+                    </span>
+                </a>
+                <ul class="page-links">
+                    <li><a href="main.html">Schools Guide</a></li>
+                    <li><a href="index.html">Sign in</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <div class="eyebrow">Your data</div>
+        <h1>Privacy Notice</h1>
+        <p>How the Future Schools site uses your family&#39;s information</p>
+    </header>
+
+    <main class="container">
+        <div class="form-section policy">
+            <h2>Privacy Notice</h2>
+            <p><strong>Last updated:</strong> <span class="todo">[date of publication]</span></p>
+
+            <h3>Who we are</h3>
+            <p>This site is provided for Willington families by <span class="todo">[Willington School&#39;s legal name]</span>, <span class="todo">[address]</span> (&ldquo;the school&rdquo;, &ldquo;we&rdquo;). The school is the data controller for the information described here. For any question about your data, contact <span class="todo">[data protection contact name and email]</span>.</p>
+
+            <h3>What we collect and why</h3>
+            <div class="table-wrap">
+            <table>
+                <tr><th>When</th><th>What</th><th>Why</th><th>Where it is kept</th></tr>
+                <tr><td>Registering</td><td>Your name and email, your child&#39;s first name and year group</td><td>So the school knows which families are using the guide</td><td>Sent to the school via Netlify Forms; also saved in your own browser</td></tr>
+                <tr><td>Family password</td><td>A cookie (<code>wfs_access</code>) showing this device has entered the family password</td><td>To keep the guide private to Willington families. It is strictly necessary, so no consent banner is needed</td><td>On your device for up to 180 days</td></tr>
+                <tr><td>Your password</td><td>A scrambled (hashed) version of your password</td><td>To sign you in on this device</td><td>Only in your own browser. It is never sent to the school</td></tr>
+                <tr><td>Your shortlist and notes</td><td>Schools you save and any notes you write</td><td>So you can plan and compare schools</td><td>Only in your own browser. The school cannot see it</td></tr>
+                <tr><td>&ldquo;Email to myself&rdquo;</td><td>Your email address and the shortlist you choose to send</td><td>To send the list to your inbox</td><td>Passed to our email service, EmailJS, to deliver the message</td></tr>
+                <tr><td>Reference form</td><td>Your name and email, your child&#39;s name and year group, schools you are applying to, and the interests and achievements you choose to tell us</td><td>To write accurate senior school references for your child</td><td>Sent to the school via Netlify Forms</td></tr>
+            </table>
+            </div>
+            <p>We ask you not to put medical, health or special educational needs information into any form on this site.</p>
+
+            <h3>Our legal basis</h3>
+            <p>We use this information because it is necessary for the school&#39;s <span class="todo">[legitimate interests / contract with parents: to confirm with the school]</span> in supporting your child&#39;s move to senior school. You do not have to use the site or complete the reference form; you can give the same information to the Head in person instead.</p>
+
+            <h3>Who else handles it</h3>
+            <ul>
+                <li><strong>Netlify</strong>: hosts this site and receives form submissions for the school.</li>
+                <li><strong>EmailJS</strong>: sends the &ldquo;Email to myself&rdquo; message.</li>
+                <li><strong>Google Fonts</strong>: supplies the typefaces, which means your browser&#39;s IP address is seen by Google when a page loads.</li>
+            </ul>
+            <p>Some of these providers may store data outside the UK, including in the United States. <span class="todo">[Confirm the safeguards in place, e.g. the providers&#39; data processing terms.]</span> We do not sell your data or use it for marketing.</p>
+
+            <h3>How long we keep it</h3>
+            <p>Reference form answers and registration details are kept until <span class="todo">[e.g. the end of the autumn term after your child leaves Willington]</span>, then deleted. Anything stored in your own browser stays there until you clear it; signing out does not delete it.</p>
+
+            <h3>Shared or public computers</h3>
+            <p>Because your shortlist and sign-in are stored on the device, please only register on devices you trust. To remove everything from a device, clear this site&#39;s data in your browser settings.</p>
+
+            <h3>Your rights</h3>
+            <p>You can ask to see, correct or delete the information the school holds about you or your child, or object to how it is used. Contact <span class="todo">[data protection contact]</span>. If you are unhappy with our response you can complain to the Information Commissioner&#39;s Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">ico.org.uk</a>.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>Willington Prep Future Schools</p>
+        <p class="footer-links"><a href="privacy.html">Privacy notice</a></p>
+        <p class="copyright">&copy; Keith Brown 2026</p>
+    </footer>
+</body>
+</html>

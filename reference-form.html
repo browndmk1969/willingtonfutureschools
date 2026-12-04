@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>Senior School Reference Form - Willington Prep</title>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
     <style>
@@ -480,6 +481,43 @@
                 font-size: 16px; /* Prevents iOS zoom */
             }
         }
+
+        /* ---------- Structured form additions ---------- */
+        fieldset {
+            border: none;
+            border-top: 1px solid var(--line);
+            padding: 1.75rem 0 0.5rem;
+            margin: 0 0 0.5rem;
+        }
+        fieldset:first-of-type { border-top: none; padding-top: 0; }
+        legend {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            color: var(--burgundy);
+            padding: 0 0 0.5rem;
+        }
+        .fieldset-intro { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+        .hint { display: block; font-weight: 400; color: var(--muted); font-size: 0.88rem; margin-top: 0.15rem; }
+        .form-group textarea.short { min-height: 110px; }
+        .caution {
+            background: #FFF7E6; border: 1px solid #F0D9A8; border-radius: 4px;
+            padding: 0.9rem 1rem; font-size: 0.93rem; color: #5A4300; margin-bottom: 1.4rem;
+        }
+        .consent { display: flex; gap: 0.7rem; align-items: flex-start; margin: 1rem 0 1.25rem; }
+        .consent input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; flex: none; accent-color: var(--burgundy); }
+        .consent label { font-weight: 400; color: #3A302C; }
+        .link-btn {
+            background: none; border: 1px solid var(--line-strong); border-radius: 4px;
+            padding: 0.45rem 0.8rem; font: inherit; font-size: 0.88rem; color: var(--burgundy);
+            cursor: pointer; margin-top: 0.5rem;
+        }
+        .link-btn:hover { border-color: var(--burgundy); }
+        .error-message {
+            display: none; background: #FBEAEA; color: #7A1020; border: 1px solid #EBC3C8;
+            padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem;
+        }
+        .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+        .footer-links a { color: #E6DDD4; }
     </style>
 </head>
 <body>
@@ -518,85 +556,119 @@
         <p>Supporting Information for Your Child&#39;s Application</p>
     </header>
 
-    <div class="container">
+    <main class="container">
         <div class="form-section">
             <h2>Reference Information Form</h2>
 
             <div class="info-text">
                 <p><strong>About This Form:</strong> As part of the admissions process, we write an academic reference for each school your child applies to. While we hold much of the required information at Willington, there are often outside interests and achievements that we may not be aware of.</p>
                 <p>Please complete this form to provide us with any additional information that would be relevant for your child&#39;s senior school reference. This helps us write a full and accurate reference that represents your child&#39;s complete profile.</p>
-                <p><em>This form should be completed during the summer of Year 5.</em></p>
+                <p><em>Please complete this form during the summer of Year 5. It takes about 10 minutes.</em></p>
             </div>
 
-            <div id="successMessage" class="success-message">
-                Thank you! Your reference information has been submitted successfully. We will use this information to support your child&#39;s senior school applications.
+            <div id="successMessage" class="success-message" role="status" tabindex="-1">
+                Thank you. Your information has reached the school and will be used only to write your child&#39;s senior school references.
+            </div>
+            <div id="errorMessage" class="error-message" role="alert" tabindex="-1">
+                Sorry, the form could not be sent. Please check your connection and try again, or email the school office directly. Nothing has been lost from the form.
             </div>
 
             <form name="senior-school-reference" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleSubmit(event)">
-                <!-- Hidden fields for Netlify -->
                 <input type="hidden" name="form-name" value="senior-school-reference">
                 <p style="display: none;">
-                    <label>Don't fill this out if you're human: <input name="bot-field"></label>
+                    <label>Don&#39;t fill this out if you&#39;re human: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
                 </p>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="parent-name">Parent/Guardian Name <span class="required">*</span></label>
-                        <input type="text" id="parent-name" name="parent-name" required placeholder="Your full name">
+                <fieldset>
+                    <legend>About you and your child</legend>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parent-name">Parent/Guardian name <span class="required" aria-hidden="true">*</span></label>
+                            <input type="text" id="parent-name" name="parent-name" required maxlength="120" autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Contact email <span class="required" aria-hidden="true">*</span></label>
+                            <input type="email" id="email" name="email" required maxlength="160" autocomplete="email">
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <label for="email">Contact Email <span class="required">*</span></label>
-                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="child-name">Child&#39;s full name <span class="required" aria-hidden="true">*</span></label>
+                            <input type="text" id="child-name" name="child-name" required maxlength="120" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="current-year">Current year group <span class="required" aria-hidden="true">*</span></label>
+                            <select id="current-year" name="current-year" required>
+                                <option value="">Select year...</option>
+                                <option value="Year 5">Year 5</option>
+                                <option value="Year 6">Year 6</option>
+                            </select>
+                        </div>
                     </div>
-                </div>
+                </fieldset>
 
-                <div class="form-group">
-                    <label for="child-name">Child&#39;s Full Name <span class="required">*</span></label>
-                    <input type="text" id="child-name" name="child-name" required placeholder="Child's full name">
-                </div>
-
-                <div class="form-row">
+                <fieldset>
+                    <legend>Schools you are applying to</legend>
                     <div class="form-group">
-                        <label for="date-of-birth">Child&#39;s Date of Birth <span class="required">*</span></label>
-                        <input type="date" id="date-of-birth" name="date-of-birth" required>
+                        <label for="schools-applying">Senior schools<span class="hint">One per line, if you know them yet. You can fill this from your shortlist.</span></label>
+                        <textarea id="schools-applying" name="schools-applying" class="short" maxlength="1500"></textarea>
+                        <button type="button" class="link-btn" onclick="fillFromShortlist()">Fill from my shortlist</button>
+                        <span id="shortlistNote" class="hint" role="status"></span>
                     </div>
+                </fieldset>
 
+                <fieldset>
+                    <legend>Interests and achievements outside school</legend>
+                    <p class="fieldset-intro">Only fill in what applies. Short notes are fine: we will ask if we need more.</p>
+                    <div class="caution">
+                        Please do not include medical, health or special educational needs information here. If something like that should be reflected in a reference, please speak to the Head directly.
+                    </div>
                     <div class="form-group">
-                        <label for="current-year">Child&#39;s Current Year Group <span class="required">*</span></label>
-                        <select id="current-year" name="current-year" required>
-                            <option value="">Select year...</option>
-                            <option value="Year 5">Year 5</option>
-                            <option value="Year 6">Year 6</option>
-                        </select>
+                        <label for="music">Music<span class="hint">Instruments, grades and dates passed, choirs, orchestras</span></label>
+                        <textarea id="music" name="music" class="short" maxlength="1500" placeholder="e.g. Piano Grade 4 (Merit, June 2026); school choir"></textarea>
                     </div>
-                </div>
+                    <div class="form-group">
+                        <label for="sport">Sport<span class="hint">Sports, clubs, teams and the level played (club, county, regional)</span></label>
+                        <textarea id="sport" name="sport" class="short" maxlength="1500" placeholder="e.g. Swimming: county squad; Saturday football club"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="drama">Drama, dance and performing arts<span class="hint">LAMDA grades, productions, dance schools</span></label>
+                        <textarea id="drama" name="drama" class="short" maxlength="1500" placeholder=""></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="art">Art, design and other creative work<span class="hint">Exhibitions, competitions, clubs</span></label>
+                        <textarea id="art" name="art" class="short" maxlength="1500" placeholder=""></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="clubs">Clubs, leadership and volunteering<span class="hint">Scouts/Guides, community projects, roles with responsibility</span></label>
+                        <textarea id="clubs" name="clubs" class="short" maxlength="1500" placeholder=""></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="awards">Awards and other achievements<span class="hint">Anything not covered above</span></label>
+                        <textarea id="awards" name="awards" class="short" maxlength="1500" placeholder=""></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="other-info">Anything else we should know for the reference<span class="hint">For example a particular passion or something your child is proud of</span></label>
+                        <textarea id="other-info" name="other-info" class="short" maxlength="1500" placeholder=""></textarea>
+                    </div>
+                </fieldset>
 
-                <div class="form-group">
-                    <label for="additional-info">Additional Information for Reference</label>
-                    <textarea id="additional-info" name="additional-info" placeholder="Please share any information about your child's outside interests, achievements, hobbies, awards, community involvement, or other relevant activities that you would like included in their senior school reference.
-
-For example:
-- Musical instruments and grade levels
-- Sports achievements (county level, team positions, etc.)
-- Drama/theatre involvement
-- Art awards or exhibitions
-- Community service or volunteering
-- Leadership positions in clubs or organizations
-- Special achievements or awards
-- Any other relevant information
-
-This helps us write a comprehensive reference that fully represents your child's talents and achievements."></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn">Submit Reference Information</button>
+                <fieldset>
+                    <legend>Confirm and send</legend>
+                    <div class="consent">
+                        <input type="checkbox" id="consent" name="consent" value="yes" required>
+                        <label for="consent">I confirm this information is accurate, and I have read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a> explaining how it will be used. <span class="required" aria-hidden="true">*</span></label>
+                    </div>
+                    <button type="submit" class="submit-btn">Send to the school</button>
+                </fieldset>
             </form>
         </div>
-    </div>
+    </main>
 
     <footer>
         <p>Senior School Reference Form - Willington Prep Future Schools</p>
-        <p class="copyright">&copy; Keith Brown 2025</p>
+        <p class="footer-links"><a href="privacy.html">Privacy notice</a></p>
+        <p class="copyright">&copy; Keith Brown 2026</p>
     </footer>
 
     <script>
@@ -628,34 +700,61 @@ This helps us write a comprehensive reference that fully represents your child's
             window.location.href = 'index.html';
         }
 
+        function fillFromShortlist() {
+            const note = document.getElementById('shortlistNote');
+            try {
+                const session = JSON.parse(sessionStorage.getItem('willington_session') || '{}');
+                const all = JSON.parse(localStorage.getItem('willington_shortlists') || '{}');
+                const lists = all[session.email] || {};
+                const names = [];
+                ['aspirational', 'realistic', 'backup'].forEach(function (k) {
+                    (Array.isArray(lists[k]) ? lists[k] : []).forEach(function (s) {
+                        if (s && s.name && names.indexOf(s.name) === -1) names.push(s.name);
+                    });
+                });
+                if (!names.length) {
+                    note.textContent = 'Your shortlist on this device is empty.';
+                    return;
+                }
+                const box = document.getElementById('schools-applying');
+                box.value = (box.value.trim() ? box.value.trim() + '\n' : '') + names.join('\n');
+                note.textContent = 'Added ' + names.length + ' school' + (names.length === 1 ? '' : 's') + '. Remove any you are not applying to.';
+            } catch (e) {
+                note.textContent = 'Could not read your shortlist.';
+            }
+        }
+
         function handleSubmit(event) {
             event.preventDefault();
-
-            // Get form data
             const form = event.target;
-            const formData = new FormData(form);
+            const button = form.querySelector('.submit-btn');
+            const ok = document.getElementById('successMessage');
+            const err = document.getElementById('errorMessage');
+            ok.style.display = 'none';
+            err.style.display = 'none';
+            button.disabled = true;
+            button.textContent = 'Sending...';
 
-            // Submit to Netlify
             fetch('/', {
                 method: 'POST',
-                headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                body: new URLSearchParams(formData).toString()
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(new FormData(form)).toString()
             })
-            .then(() => {
-                // Show success message
-                document.getElementById('successMessage').style.display = 'block';
-                // Reset form
+            .then(function (response) {
+                if (!response.ok) throw new Error('HTTP ' + response.status);
                 form.reset();
-                // Scroll to top to show success message
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                // Hide success message after 10 seconds
-                setTimeout(() => {
-                    document.getElementById('successMessage').style.display = 'none';
-                }, 10000);
+                document.getElementById('shortlistNote').textContent = '';
+                ok.style.display = 'block';
+                ok.focus();
             })
-            .catch((error) => {
-                alert('There was an error submitting the form. Please try again or contact the school directly.');
-                console.error('Form submission error:', error);
+            .catch(function () {
+                // Keep what the parent typed so nothing is lost
+                err.style.display = 'block';
+                err.focus();
+            })
+            .finally(function () {
+                button.disabled = false;
+                button.textContent = 'Send to the school';
             });
         }
     </script>
