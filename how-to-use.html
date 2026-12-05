@@ -820,6 +820,7 @@
         }
         .footer-links a { color: #E6DDD4; }
     </style>
+    <script src="/assets/auth.js" defer></script>
 </head>
 <body>
     <nav>
@@ -1216,7 +1217,7 @@
             <div class="faq-section">
                 <div class="faq-item">
                     <div class="faq-question">Can I access my shortlist on multiple devices?</div>
-                    <div class="faq-answer">Currently, your shortlist is saved on each device separately (like your login). If you need to access your list on another device, use the email function to send it to yourself, or register and recreate your list on the new device.</div>
+                    <div class="faq-answer">Yes. Your shortlist is saved to your account, so sign in with the same email and password on any phone, tablet or computer and your list and notes will be there.</div>
                 </div>
 
                 <div class="faq-item">
@@ -1276,7 +1277,7 @@
             <div class="tip-box important">
                 <h4>Important Reminders</h4>
                 <ul>
-                    <li><strong>Register on each device:</strong> Your login and shortlist are device-specific</li>
+                    <li><strong>One account, every device:</strong> Sign in anywhere and your shortlist follows you. Sign out on shared computers</li>
                     <li><strong>Check school websites:</strong> Always verify details on the school&#39;s official site</li>
                     <li><strong>Attend open days:</strong> Nothing replaces visiting schools in person</li>
                     <li><strong>Ask questions:</strong> Contact Willington staff if you need guidance</li>
@@ -1301,26 +1302,16 @@
     <script>
         // Check authentication
         window.addEventListener('DOMContentLoaded', function() {
-            const session = sessionStorage.getItem('willington_session');
-            if (!session) {
-                window.location.href = 'index.html';
-            } else {
-                try {
-                    const sessionData = JSON.parse(session);
-                    const welcomeText = document.getElementById('welcomeText');
-                    if (sessionData.name && welcomeText) {
-                        const firstName = sessionData.name.split(' ')[0];
-                        welcomeText.textContent = `Welcome, ${firstName}`;
-                    }
-                } catch (error) {
-                    console.error('Error parsing session data:', error);
+            WFSAuth.requireSignIn().then(function (sessionData) {
+                const welcomeText = document.getElementById('welcomeText');
+                if (sessionData.name && welcomeText) {
+                    welcomeText.textContent = 'Welcome, ' + String(sessionData.name).split(' ')[0];
                 }
-            }
+            });
         });
 
         function handleLogout() {
-            sessionStorage.removeItem('willington_session');
-            window.location.href = 'index.html';
+            WFSAuth.logout();
         }
     </script>
 </body>

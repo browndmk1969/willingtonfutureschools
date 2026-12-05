@@ -1,0 +1,10 @@
+{
+  "name": "willington-future-schools",
+  "private": true,
+  "type": "module",
+  "description": "Netlify Functions for parent accounts and synced shortlists. The site itself is plain HTML with no build step.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/identity": "^2.0.1"
+  }
+}

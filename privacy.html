@@ -557,7 +557,7 @@
     <main class="container">
         <div class="form-section policy">
             <h2>Privacy Notice</h2>
-            <p><strong>Last updated:</strong> 4 December 2026</p>
+            <p><strong>Last updated:</strong> 5 December 2026</p>
 
             <h3>Who we are</h3>
             <p>This site is provided for Willington families by Willington School Foundation Limited, Worcester Road, Wimbledon, London SW19 7QQ (&ldquo;the school&rdquo;, &ldquo;we&rdquo;). Company registration number 708188; registered charity number 312733. The school is the data controller for the information described here.</p>
@@ -568,10 +568,11 @@
             <div class="table-wrap">
             <table>
                 <tr><th>When</th><th>What</th><th>Why</th><th>Where it is kept</th></tr>
-                <tr><td>Registering</td><td>Your name and email, your child&#39;s first name and year group</td><td>So the school knows which families are using the guide</td><td>Sent to the school via Netlify Forms; also saved in your own browser</td></tr>
+                <tr><td>Your account</td><td>Your name and email address</td><td>So you can sign in on any device, and so we can send you account emails (confirming your address, resetting your password)</td><td>Netlify Identity, on the school&#39;s Netlify account</td></tr>
                 <tr><td>Family password</td><td>A cookie (<code>wfs_access</code>) showing this device has entered the family password</td><td>To keep the guide private to Willington families. It is strictly necessary, so no consent banner is needed</td><td>On your device for up to 180 days</td></tr>
-                <tr><td>Your password</td><td>A scrambled (hashed) version of your password</td><td>To sign you in on this device</td><td>Only in your own browser. It is never sent to the school</td></tr>
-                <tr><td>Your shortlist and notes</td><td>Schools you save and any notes you write</td><td>So you can plan and compare schools</td><td>Only in your own browser. The school cannot see it</td></tr>
+                <tr><td>Your password</td><td>A scrambled (hashed) version of your password</td><td>To sign you in</td><td>Netlify Identity. Nobody at the school can see your password</td></tr>
+                <tr><td>Signed in</td><td>A sign-in token saved in your browser</td><td>To keep you signed in on that device. It is strictly necessary, so no consent banner is needed</td><td>On your device until you sign out</td></tr>
+                <tr><td>Your shortlist and notes</td><td>Schools you save and any notes you write</td><td>So you can plan and compare schools, and see the same list on all your devices</td><td>Saved with your account on Netlify, and a copy in your browser while you are signed in. It is used only to show the list back to you</td></tr>
                 <tr><td>&ldquo;Email to myself&rdquo;</td><td>Your email address and the shortlist you choose to send</td><td>To send the list to your inbox</td><td>Passed to our email service, EmailJS, to deliver the message</td></tr>
                 <tr><td>Reference form</td><td>Your name and email, your child&#39;s name and year group, schools you are applying to, and the interests and achievements you choose to tell us</td><td>To write accurate senior school references for your child</td><td>Sent to the school via Netlify Forms</td></tr>
             </table>
@@ -583,7 +584,7 @@
 
             <h3>Who else handles it</h3>
             <ul>
-                <li><strong>Netlify</strong>: hosts this site and receives form submissions for the school.</li>
+                <li><strong>Netlify</strong>: hosts this site, receives form submissions for the school, and stores parent accounts and saved shortlists.</li>
                 <li><strong>EmailJS</strong>: sends the &ldquo;Email to myself&rdquo; message.</li>
                 <li><strong>Google Fonts</strong>: supplies the typefaces, which means your browser&#39;s IP address is seen by Google when a page loads.</li>
             </ul>
@@ -591,10 +592,10 @@
             <p>We do not sell your data or use it for marketing.</p>
 
             <h3>How long we keep it</h3>
-            <p>Reference form answers and registration details are kept until the end of the summer term in which your child leaves Willington (the end of Year 6), then deleted. The school&#39;s wider records follow its retention policy, which is based on the ISBA Retention of Records Guidelines. Anything stored in your own browser stays there until you clear it; signing out does not delete it.</p>
+            <p>Reference form answers and registration details are kept until the end of the summer term in which your child leaves Willington (the end of Year 6), then deleted. The school&#39;s wider records follow its retention policy, which is based on the ISBA Retention of Records Guidelines. Your account and saved shortlist are kept until you delete them, or until the end of the summer term in which your child leaves Willington, whichever comes first. You can delete your account at any time with the &ldquo;Delete my account&rdquo; link on the My Shortlist page; this removes your login and saved shortlist straight away.</p>
 
             <h3>Shared or public computers</h3>
-            <p>Because your shortlist and sign-in are stored on the device, please only register on devices you trust. To remove everything from a device, clear this site&#39;s data in your browser settings.</p>
+            <p>Please sign out when you finish on a shared computer. Signing out removes your sign-in and the copy of your shortlist from that device; your shortlist stays safe in your account.</p>
 
             <h3>Your rights</h3>
             <p>You can ask to see, correct or delete the information the school holds about you or your child, or object to how it is used. Please put your request in writing to the Bursar at <a href="mailto:bursar@willingtonschool.co.uk">bursar@willingtonschool.co.uk</a>. If you are unhappy with how your request is handled, please use the school&#39;s complaints procedure first. You can also complain to the Information Commissioner&#39;s Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">ico.org.uk</a>.</p>

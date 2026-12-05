@@ -519,6 +519,7 @@
         .submit-btn:disabled { opacity: 0.6; cursor: wait; }
         .footer-links a { color: #E6DDD4; }
     </style>
+    <script src="/assets/auth.js" defer></script>
 </head>
 <body>
     <nav>
@@ -674,30 +675,16 @@
     <script>
         // Check if user is logged in on page load
         window.addEventListener('DOMContentLoaded', function() {
-            const session = sessionStorage.getItem('willington_session');
-            if (!session) {
-                // No session found, redirect to login
-                window.location.href = 'index.html';
-            } else {
-                // Display user's name
-                try {
-                    const sessionData = JSON.parse(session);
-                    const welcomeText = document.getElementById('welcomeText');
-                    if (sessionData.name && welcomeText) {
-                        const firstName = sessionData.name.split(' ')[0];
-                        welcomeText.textContent = `Welcome, ${firstName}`;
-                    }
-                } catch (error) {
-                    console.error('Error parsing session data:', error);
+            WFSAuth.requireSignIn().then(function (sessionData) {
+                const welcomeText = document.getElementById('welcomeText');
+                if (sessionData.name && welcomeText) {
+                    welcomeText.textContent = 'Welcome, ' + String(sessionData.name).split(' ')[0];
                 }
-            }
+            });
         });
 
         function handleLogout() {
-            // Clear session
-            sessionStorage.removeItem('willington_session');
-            // Redirect to login page
-            window.location.href = 'index.html';
+            WFSAuth.logout();
         }
 
         function fillFromShortlist() {
@@ -713,7 +700,7 @@
                     });
                 });
                 if (!names.length) {
-                    note.textContent = 'Your shortlist on this device is empty.';
+                    note.textContent = 'Your shortlist is empty.';
                     return;
                 }
                 const box = document.getElementById('schools-applying');

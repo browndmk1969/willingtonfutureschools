@@ -112,6 +112,11 @@ function unlockPage(next, { error = false, status = 200, message = '' } = {}) {
   </form>
   <p class="small"><a href="/privacy.html">Privacy notice</a></p>
 </main>
+<script>
+  // Keep account email links (#confirmation_token=..., #recovery_token=...) working
+  // when they are opened on a device that has not entered the family password yet.
+  if (location.hash) { var n = document.querySelector('input[name=next]'); if (n && n.value.indexOf('#') === -1) n.value += location.hash; }
+</script>
 </body>
 </html>`;
     return new Response(html, { status, headers: SECURITY_HEADERS });
@@ -122,6 +127,11 @@ export default async (request, context) => {
     const path = url.pathname;
 
     if (PUBLIC_PATHS.has(path)) return;
+
+    // Netlify's own services (Identity sign-in, functions' internal calls).
+    // Identity checks its own tokens, and the account functions refuse
+    // anyone without a valid parent token, so the family password adds nothing here.
+    if (path.startsWith('/.netlify/')) return;
 
     // Netlify Forms submissions post to "/". Let them through untouched so
     // form handling keeps working (they are protected by the honeypot as before).
