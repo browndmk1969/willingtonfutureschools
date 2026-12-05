@@ -781,6 +781,7 @@
             emailjs.init("nTds_P0AlSGS9L0MK");
         })();
     </script>
+    <script src="/assets/auth.js" defer></script>
 </head>
 <body>
     <nav>
@@ -902,35 +903,27 @@
 
     <footer>
         <p>My School Shortlist - Willington Prep Future Schools</p>
-        <p class="footer-links"><a href="privacy.html">Privacy notice</a></p>
+        <p class="footer-links"><a href="privacy.html">Privacy notice</a> &middot; <a href="#" onclick="deleteMyAccount(event)">Delete my account</a></p>
         <p class="copyright">&copy; Keith Brown 2026</p>
     </footer>
 
     <script>
         // Check authentication
         window.addEventListener('DOMContentLoaded', function() {
-            const session = sessionStorage.getItem('willington_session');
-            if (!session) {
-                window.location.href = 'index.html';
-            } else {
-                try {
-                    const sessionData = JSON.parse(session);
-                    const welcomeText = document.getElementById('welcomeText');
-                    if (sessionData.name && welcomeText) {
-                        const firstName = sessionData.name.split(' ')[0];
-                        welcomeText.textContent = `Welcome, ${firstName}`;
-                    }
-                } catch (error) {
-                    console.error('Error parsing session data:', error);
+            WFSAuth.requireSignIn().then(function (sessionData) {
+                const welcomeText = document.getElementById('welcomeText');
+                if (sessionData.name && welcomeText) {
+                    welcomeText.textContent = 'Welcome, ' + String(sessionData.name).split(' ')[0];
                 }
-            }
-
-            loadShortlists();
+                loadShortlists();
+                WFSAuth.syncShortlist().then(function (changed) {
+                    if (changed) loadShortlists();
+                });
+            });
         });
 
         function handleLogout() {
-            sessionStorage.removeItem('willington_session');
-            window.location.href = 'index.html';
+            WFSAuth.logout();
         }
 
         function getShortlistData() {
@@ -962,6 +955,7 @@
             const allShortlists = JSON.parse(localStorage.getItem('willington_shortlists') || '{}');
             allShortlists[email] = data;
             localStorage.setItem('willington_shortlists', JSON.stringify(allShortlists));
+            if (window.WFSAuth) WFSAuth.shortlistChanged();
         }
 
         function loadShortlists() {
@@ -1100,6 +1094,17 @@
                 saveShortlistData({ aspirational: [], realistic: [], backup: [] });
                 loadShortlists();
             }
+        }
+
+        function deleteMyAccount(event) {
+            event.preventDefault();
+            if (!confirm('Delete your account and your saved shortlist from every device? This cannot be undone.')) return;
+            WFSAuth.deleteAccount().then(function () {
+                alert('Your account and shortlist have been deleted.');
+                window.location.href = 'index.html';
+            }).catch(function (err) {
+                alert(err.message || 'Sorry, we could not delete your account. Please contact the school office.');
+            });
         }
 
         function openPrintableView() {

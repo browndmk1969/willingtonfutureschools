@@ -925,6 +925,7 @@
         }
         .footer-links a { color: #E6DDD4; }
     </style>
+    <script src="/assets/auth.js" defer></script>
 </head>
 <body>
     <nav>
@@ -6579,32 +6580,22 @@
         }
 
         function handleLogout() {
-            // Clear session
-            sessionStorage.removeItem('willington_session');
-            // Redirect to login page
-            window.location.href = 'index.html';
+            WFSAuth.logout();
         }
 
         // Check if user is logged in on page load
         window.addEventListener('DOMContentLoaded', function() {
-            const session = sessionStorage.getItem('willington_session');
-            if (!session) {
-                // No session found, redirect to login
-                window.location.href = 'index.html';
-            } else {
-                // Display user's name
-                try {
-                    const sessionData = JSON.parse(session);
-                    const welcomeText = document.getElementById('welcomeText');
-                    if (sessionData.name && welcomeText) {
-                        // Extract first name if full name provided
-                        const firstName = sessionData.name.split(' ')[0];
-                        welcomeText.textContent = `Welcome, ${firstName}`;
-                    }
-                } catch (error) {
-                    console.error('Error parsing session data:', error);
+            WFSAuth.requireSignIn().then(function (sessionData) {
+                const welcomeText = document.getElementById('welcomeText');
+                if (sessionData.name && welcomeText) {
+                    welcomeText.textContent = 'Welcome, ' + String(sessionData.name).split(' ')[0];
                 }
-            }
+                WFSAuth.syncShortlist().then(function () {
+                    document.querySelectorAll('.bookmark-btn').forEach(function (button) {
+                        updateBookmarkMenuState(button);
+                    });
+                });
+            });
         });
 
         // Handle navigation clicks - ensure target section is visible
@@ -6874,6 +6865,7 @@
             const allShortlists = JSON.parse(localStorage.getItem('willington_shortlists') || '{}');
             allShortlists[email] = data;
             localStorage.setItem('willington_shortlists', JSON.stringify(allShortlists));
+            if (window.WFSAuth) WFSAuth.shortlistChanged();
         }
 
         function toggleBookmarkMenu(event, button) {
