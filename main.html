@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
@@ -6980,7 +6980,7 @@
             
             // Show confirmation
             const listNames = {'aspirational': 'Aspirational', 'realistic': 'Realistic', 'backup': 'Backup'};
-            showNotification(`Added to ${listNames[listType]}!`);
+            showNotification(`Added to ${listNames[listType]}!`, true);
         }
 
         function removeFromLists(event, element) {
@@ -7009,7 +7009,8 @@
             showNotification('Removed from lists');
         }
 
-        function showNotification(message) {
+        function showNotification(message, linkToList) {
+            document.querySelectorAll('.m-toast').forEach(old => old.remove());
             // Create notification element
             const notification = document.createElement('div');
             notification.style.cssText = `
@@ -7027,14 +7028,21 @@
             `;
             notification.className = 'm-toast';
             notification.textContent = message;
+            if (linkToList) {
+                const link = document.createElement('a');
+                link.href = 'my-shortlist.html';
+                link.className = 'm-only';
+                link.textContent = 'View my list';
+                notification.appendChild(link);
+            }
             
             document.body.appendChild(notification);
             
-            // Remove after 3 seconds
+            // Remove after a few seconds (longer when there is a link to tap)
             setTimeout(() => {
                 notification.style.animation = 'slideOut 0.3s ease-in';
                 setTimeout(() => notification.remove(), 300);
-            }, 3000);
+            }, linkToList ? 6000 : 3000);
         }
 
         // Initialize bookmark states on page load

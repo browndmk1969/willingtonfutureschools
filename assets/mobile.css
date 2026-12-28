@@ -5,6 +5,9 @@
 .m-fold { all: unset; }
 
 @media screen and (max-width: 768px) {
+    /* Room for the phone's own navigation strip, with a little always spare. */
+    :root { --m-safe: max(12px, env(safe-area-inset-bottom, 0px)); }
+
     .m-only { display: revert; }
     .d-only { display: none; }
 
@@ -21,8 +24,8 @@
     .m-ready header h1 { font-size: 1.6rem; margin: 0 0 0.4rem; }
     .m-ready header h1 br { display: none; }
 
-    .m-ready body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
-    .m-ready .back-to-top { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .m-ready body { padding-bottom: calc(64px + var(--m-safe)); }
+    .m-ready .back-to-top { bottom: calc(76px + var(--m-safe)); }
 
     /* ---------- Tab bar ---------- */
     .m-ready .m-tabs {
@@ -34,7 +37,7 @@
         background: #fff;
         border: 0;
         border-top: 1px solid var(--line-strong);
-        padding-bottom: env(safe-area-inset-bottom);
+        padding-bottom: var(--m-safe);
     }
     .m-tabs a, .m-tabs button {
         position: relative;
@@ -82,11 +85,13 @@
     .m-ready .m-toast {
         top: auto !important;
         right: 1rem !important;
-        bottom: calc(76px + env(safe-area-inset-bottom));
+        bottom: calc(76px + var(--m-safe));
         left: 1rem;
         padding: 0.8rem 1rem !important;
         text-align: center;
     }
+
+    .m-toast a { margin-left: 0.8rem; color: #fff; text-decoration: underline; }
 
     /* ---------- Bottom sheets ---------- */
     .m-sheet {
@@ -98,7 +103,7 @@
         overflow-y: auto;
         border: 0;
         border-radius: 14px 14px 0 0;
-        padding: 1.25rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
+        padding: 1.25rem 1.25rem calc(1rem + var(--m-safe));
         background: #fff;
         color: var(--ink);
     }
@@ -166,6 +171,10 @@
     .m-ready .m-cats h2 { font-size: 1.15rem; border: 0; padding: 0; margin: 0 0 0.5rem; }
     .m-ready .m-cats h2::before { content: none; }
     .m-cats ul { list-style: none; }
+    .m-cats .m-mylist { align-items: center; gap: 0.6rem; min-height: 50px; padding: 0.5rem 0.9rem; border: 1px solid var(--burgundy); border-radius: 6px; }
+    .m-mylist span { flex: 1; font-weight: 700; color: var(--burgundy); }
+    .m-mylist::before { content: '\2605'; color: var(--red); }
+    .m-mylist::after { content: '\203A'; color: var(--burgundy); font-size: 1.3rem; line-height: 1; }
     .m-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
     .m-cats a { display: flex; color: var(--ink); text-decoration: none; background: #fff; }
     .m-cats small { color: var(--muted); font-size: 0.82rem; }

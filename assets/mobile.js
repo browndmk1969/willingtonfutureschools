@@ -16,6 +16,13 @@
     var phone = window.matchMedia('(max-width: 768px)');
     root.classList.add('m-ready');
 
+    // iPhones need this for the bar to clear the home indicator. On Android it
+    // does the opposite: the page is drawn behind the phone's own navigation
+    // buttons and they cover the bar. So it is only set on iPhone and iPad.
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+        document.querySelector('meta[name="viewport"]').content += ', viewport-fit=cover';
+    }
+
     var GROUPS = [
         ['Day schools', [['coed-day', 'Co-ed'], ['girls-day', 'Girls'], ['boys-day', 'Boys']]],
         ['Boarding schools', [['coed-boarding', 'Co-ed'], ['girls-boarding', 'Girls'], ['boys-boarding', 'Boys']]],
@@ -65,7 +72,7 @@
         var bar = el('<nav class="m-tabs" aria-label="Main">' +
             tab('schools', 'main.html', 'Schools') +
             tab('dates', 'main.html#timeline', 'Key dates') +
-            tab('shortlist', 'my-shortlist.html', 'Shortlist') +
+            tab('shortlist', 'my-shortlist.html', 'My list') +
             '<button type="button" data-tab="more" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS.more + '</svg><span>More</span></button></nav>');
         bar.querySelector('[data-tab="shortlist"]').appendChild(el('<b class="m-count" hidden></b>'));
         document.body.appendChild(bar);
@@ -105,6 +112,8 @@
             });
         } catch (e) { /* no count */ }
         var badge = document.querySelector('.m-count');
+        var row = document.querySelector('.m-mylist small');
+        if (row) row.textContent = n ? n + ' saved' : 'No schools saved yet';
         badge.hidden = n === 0;
         badge.textContent = n;
         badge.setAttribute('aria-label', n + (n === 1 ? ' school saved' : ' schools saved'));
@@ -176,6 +185,7 @@
                 return '<li><a href="#' + c[0] + '"><span>' + c[1] + '</span>' + (n ? '<small>' + n + (tiles ? ' schools' : '') + '</small>' : '') + '</a></li>';
             }).join('') + '</ul></section>'));
         });
+        cats.prepend(el('<a class="m-mylist" href="my-shortlist.html"><span>My list</span><small></small></a>'));
         document.querySelector('.search-container').after(cats);
 
         results = el('<div class="m-results" role="status"><span></span><button type="button">Clear search</button></div>');
@@ -228,11 +238,11 @@
 
     function buildSaveSheet() {
         var target = null;
-        var sheet = makeSheet('m-save', '<p class="m-kicker">Add to my shortlist</p><h2 id="m-save-title"></h2>' +
+        var sheet = makeSheet('m-save', '<p class="m-kicker">Add to my list</p><h2 id="m-save-title"></h2>' +
             '<button type="button" class="m-pick" data-i="0"><strong>Aspirational</strong><span>A stretch, but worth aiming for</span></button>' +
             '<button type="button" class="m-pick" data-i="1"><strong>Realistic</strong><span>A good match</span></button>' +
             '<button type="button" class="m-pick" data-i="2"><strong>Backup</strong><span>A safe option</span></button>' +
-            '<button type="button" class="m-row" data-i="3">Remove from my shortlist</button>' +
+            '<button type="button" class="m-row" data-i="3">Remove from my list</button>' +
             '<button type="button" class="m-cancel" data-close>Cancel</button>');
 
         document.addEventListener('click', function (e) {
@@ -330,7 +340,7 @@
         if (cats) cats.appendChild(add());
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
+    function build() {
         buildTabs();
         if (onGuide) {
             buildGuide();
@@ -348,5 +358,14 @@
         showCount();
         window.addEventListener('wfs:shortlist', showCount);
         root.classList.add('m-built');
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // If anything goes wrong, go back to the original menus so nobody is stuck.
+        try { build(); } catch (e) {
+            console.error('Phone layout failed:', e);
+            root.classList.remove('m-ready');
+            document.querySelectorAll('.m-off').forEach(function (n) { n.classList.remove('m-off'); });
+        }
     });
 })();
