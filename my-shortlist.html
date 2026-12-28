@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+    <meta name="apple-mobile-web-app-title" content="Future Schools">
+    <meta name="theme-color" content="#8B0D23">
     <meta name="robots" content="noindex, nofollow">
     <title>My School List - Willington Prep Future Schools</title>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
@@ -782,6 +787,8 @@
         })();
     </script>
     <script src="/assets/auth.js" defer></script>
+    <link rel="stylesheet" href="/assets/mobile.css">
+    <script src="/assets/mobile.js"></script>
 </head>
 <body>
     <nav>
@@ -836,8 +843,8 @@
                 </div>
             </div>
             <div class="action-buttons">
-                <button class="action-btn secondary" onclick="openPrintableView()">Print View</button>
-                <button class="action-btn" onclick="openEmailModal()">Email to Myself</button>
+                <button class="action-btn secondary" onclick="openPrintableView()">Print<span class="d-only"> View</span></button>
+                <button class="action-btn" onclick="openEmailModal()">Email<span class="d-only"> to Myself</span></button>
                 <button class="action-btn secondary" onclick="clearAllLists()">Clear All</button>
             </div>
         </div>
@@ -968,6 +975,7 @@
             document.getElementById('aspirationalCount').textContent = aspirationalCount;
             document.getElementById('realisticCount').textContent = realisticCount;
             document.getElementById('backupCount').textContent = backupCount;
+            document.querySelector('.action-bar').classList.toggle('is-empty', aspirationalCount + realisticCount + backupCount === 0);
 
             if (aspirationalCount === 0 && realisticCount === 0 && backupCount === 0) {
                 document.getElementById('emptyState').style.display = 'block';
@@ -1038,11 +1046,11 @@
                             ${noteHtml}
                         </div>
                         <div class="school-actions">
-                            <button class="icon-btn" onclick="moveSchool('${listType}', ${index}, 'aspirational')" title="Move to Aspirational" style="${listType === 'aspirational' ? 'display:none' : ''}">→ Asp</button>
-                            <button class="icon-btn" onclick="moveSchool('${listType}', ${index}, 'realistic')" title="Move to Realistic" style="${listType === 'realistic' ? 'display:none' : ''}">→ Real</button>
-                            <button class="icon-btn" onclick="moveSchool('${listType}', ${index}, 'backup')" title="Move to Backup" style="${listType === 'backup' ? 'display:none' : ''}">→ Back</button>
-                            <button class="icon-btn" onclick="toggleNoteEditor('${listType}', ${index})" title="Add/Edit Note">📝</button>
-                            <button class="icon-btn" onclick="removeSchool('${listType}', ${index})" title="Remove">🗑️</button>
+                            <button class="icon-btn" onclick="moveSchool('${listType}', ${index}, 'aspirational')" title="Move to Aspirational" style="${listType === 'aspirational' ? 'display:none' : ''}"><span class="d-only">→ Asp</span><span class="m-only">Move to Aspirational</span></button>
+                            <button class="icon-btn" onclick="moveSchool('${listType}', ${index}, 'realistic')" title="Move to Realistic" style="${listType === 'realistic' ? 'display:none' : ''}"><span class="d-only">→ Real</span><span class="m-only">Move to Realistic</span></button>
+                            <button class="icon-btn" onclick="moveSchool('${listType}', ${index}, 'backup')" title="Move to Backup" style="${listType === 'backup' ? 'display:none' : ''}"><span class="d-only">→ Back</span><span class="m-only">Move to Backup</span></button>
+                            <button class="icon-btn" onclick="toggleNoteEditor('${listType}', ${index})" title="Add/Edit Note"><span class="d-only">📝</span><span class="m-only">${school.note ? 'Edit note' : 'Add note'}</span></button>
+                            <button class="icon-btn" onclick="removeSchool('${listType}', ${index})" title="Remove"><span class="d-only">🗑️</span><span class="m-only">Remove</span></button>
                         </div>
                     </div>
                     <div id="note-editor-${listType}-${index}" class="notes-section" style="display: none;">

@@ -1,0 +1,319 @@
+/* Phone layout. Works with mobile.js; nothing here applies above 768px
+   except hiding the phone-only parts. */
+
+.m-tabs, .m-cats, .m-results, .m-back, .m-readmore, .m-only { display: none; }
+.m-fold { all: unset; }
+
+@media screen and (max-width: 768px) {
+    .m-only { display: revert; }
+    .d-only { display: none; }
+
+    /* ---------- Top of page ---------- */
+    .m-ready .topbar,
+    .m-ready .mobile-menu-toggle,
+    .m-ready #navMenu,
+    .m-ready .page-links { display: none; }
+
+    .m-ready .mainbar-inner { padding: 0.6rem 1rem; }
+    .m-ready .brand-crest { width: 34px; height: 34px; }
+    .m-ready header { padding: 1.5rem 1.25rem 0.25rem; }
+    .m-ready header .eyebrow { display: none; }
+    .m-ready header h1 { font-size: 1.6rem; margin: 0 0 0.4rem; }
+    .m-ready header h1 br { display: none; }
+
+    .m-ready body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+    .m-ready .back-to-top { bottom: calc(76px + env(safe-area-inset-bottom)); }
+
+    /* ---------- Tab bar ---------- */
+    .m-ready .m-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 1000;
+        background: #fff;
+        border: 0;
+        border-top: 1px solid var(--line-strong);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    .m-tabs a, .m-tabs button {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        height: 60px;
+        background: none;
+        border: 0;
+        color: var(--muted);
+        font: inherit;
+        font-size: 0.78rem;
+        line-height: 1.2;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .m-tabs svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .m-tabs [aria-current] { color: var(--burgundy); font-weight: 700; }
+    .m-tabs a[data-tab="shortlist"][aria-current] svg { fill: currentColor; }
+    .m-count {
+        position: absolute;
+        top: 5px;
+        left: calc(50% + 7px);
+        min-width: 18px;
+        padding: 0 5px;
+        border-radius: 9px;
+        background: var(--red);
+        color: #fff;
+        font-size: 0.7rem;
+        line-height: 18px;
+        text-align: center;
+    }
+    .m-count[hidden] { display: none; }
+
+    .m-ready .m-toast {
+        top: auto !important;
+        right: 1rem !important;
+        bottom: calc(76px + env(safe-area-inset-bottom));
+        left: 1rem;
+        padding: 0.8rem 1rem !important;
+        text-align: center;
+    }
+
+    /* ---------- Bottom sheets ---------- */
+    .m-sheet {
+        position: fixed;
+        inset: auto 0 0;
+        width: 100%;
+        max-width: none;
+        max-height: 85vh;
+        overflow-y: auto;
+        border: 0;
+        border-radius: 14px 14px 0 0;
+        padding: 1.25rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
+        background: #fff;
+        color: var(--ink);
+    }
+    .m-sheet::backdrop { background: rgba(31, 26, 23, 0.5); }
+    .m-sheet h2 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; border: 0; padding: 0; margin: 0 0 0.9rem; }
+    .m-kicker { color: var(--muted); font-size: 0.9rem; }
+    .m-sheet ul { list-style: none; }
+    .m-sheet li a, .m-row {
+        display: block;
+        width: 100%;
+        padding: 0.85rem 0;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        background: none;
+        color: var(--ink);
+        font: inherit;
+        text-align: left;
+        text-decoration: none;
+    }
+    .m-row { color: var(--burgundy); border-bottom: 0; }
+    .m-row[hidden] { display: none; }
+    .m-pick {
+        display: block;
+        width: 100%;
+        margin-bottom: 0.6rem;
+        padding: 0.75rem 1rem;
+        background: #fff;
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+        color: var(--ink);
+        font: inherit;
+        text-align: left;
+    }
+    .m-pick strong, .m-pick span { display: block; }
+    .m-pick span { color: var(--muted); font-size: 0.88rem; }
+    .m-pick[aria-pressed="true"] { background: var(--blush); border-color: var(--burgundy); }
+    .m-pick[aria-pressed="true"] strong::after { content: ' \2713'; color: var(--burgundy); }
+    .m-cancel {
+        width: 100%;
+        min-height: 46px;
+        margin-top: 0.4rem;
+        background: var(--parchment);
+        border: 0;
+        border-radius: 6px;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+    }
+
+    /* ---------- Guide: search and categories ---------- */
+    .m-ready .controls { display: none; }
+    .m-ready .search-container {
+        position: sticky;
+        top: 0;
+        z-index: 900;
+        margin-top: 0.75rem;
+        padding: 0.6rem 1rem;
+        background: var(--cream);
+    }
+    .m-ready .search-box { padding: 0.8rem 1rem; box-shadow: none; }
+
+    .m-cats { padding: 0.25rem 1rem 0; }
+    .m-ready .m-cats { display: block; }
+    .m-ready .m-cats section { all: unset; display: block; margin-top: 1.1rem; }
+    .m-ready .m-cats h2 { font-size: 1.15rem; border: 0; padding: 0; margin: 0 0 0.5rem; }
+    .m-ready .m-cats h2::before { content: none; }
+    .m-cats ul { list-style: none; }
+    .m-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .m-cats a { display: flex; color: var(--ink); text-decoration: none; background: #fff; }
+    .m-cats small { color: var(--muted); font-size: 0.82rem; }
+    .m-tiles a {
+        flex-direction: column;
+        padding: 0.8rem 0.8rem 0.7rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+    }
+    .m-tiles span { font-weight: 700; color: var(--burgundy); font-size: 1.05rem; }
+    .m-list { border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
+    .m-list li + li { border-top: 1px solid var(--line); }
+    .m-list a { align-items: center; gap: 0.6rem; min-height: 48px; padding: 0.5rem 0.9rem; }
+    .m-list span { flex: 1; }
+    .m-list a::after { content: '\203A'; color: var(--burgundy); font-size: 1.3rem; line-height: 1; }
+
+    .m-ready body[data-mview="search"] .m-results {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 0.3rem;
+        font-size: 0.92rem;
+        color: var(--muted);
+    }
+    .m-results button { min-height: 40px; border: 0; background: none; color: var(--burgundy); font: inherit; font-weight: 700; }
+
+    .m-ready body[data-mview]:not([data-mview="home"]) header,
+    .m-ready body[data-mview]:not([data-mview="home"]) .m-cats { display: none; }
+    .m-ready body[data-mview]:not([data-mview="home"]) .search-container { margin-top: 0; }
+    .m-ready body[data-mview]:not([data-mview="home"]):not([data-mview="search"]) .m-back {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 44px;
+        padding: 0 1rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+    .m-back span { font-size: 1.5rem; line-height: 1; }
+
+    /* Stops the long page flashing up before mobile.js has picked a category. */
+    .m-ready:not(.m-built) main > section[data-category]:not(#home) { display: none; }
+    .m-off { display: none !important; }
+    .m-ready main > section { scroll-margin-top: 100vh; }
+
+    .m-ready .stats-strip,
+    .m-ready header p { display: none; }
+
+    /* ---------- Guide: school rows ---------- */
+    .m-ready main > section[data-category]:not([data-category="info"]) {
+        margin: 0.5rem 0 1rem;
+        padding: 0;
+        background: none;
+        border: 0;
+    }
+    .m-ready .school-grid { gap: 0.5rem; margin: 0.5rem 0; }
+    .m-ready .school-item { padding: 0.8rem 0.9rem; border-top: 1px solid var(--line); border-radius: 6px; }
+    .m-ready .school-item a { margin: 0; padding: 0.35rem 0; }
+    .m-ready .school-item-header { align-items: center; margin: 0; }
+    .m-ready .school-details { margin-top: 0.25rem; }
+    .m-ready .bookmark-btn {
+        width: auto;
+        height: 44px;
+        padding: 0 0.85rem;
+        border-radius: 22px;
+        background: #fff;
+        white-space: nowrap;
+    }
+    .m-ready .bookmark-btn::after { content: 'Save'; margin-left: 0.35rem; font-family: 'Lato', Arial, sans-serif; font-size: 0.88rem; font-weight: 700; }
+    .m-ready .bookmark-btn.bookmarked { background: var(--blush); }
+    .m-ready .bookmark-btn.bookmarked::after { content: 'Saved'; }
+
+    /* Search results: just the schools, not the guidance text around them. */
+    .m-ready body[data-mview="search"] main > section > :not(h2):not(.school-grid):not(.grammar-section),
+    .m-ready body[data-mview="search"] .grammar-section > :not(.school-grid) { display: none; }
+    .m-ready body[data-mview="search"] main > section { margin: 0.75rem 0; }
+    .m-ready body[data-mview="search"] main > section > h2 { font-size: 1.05rem; border: 0; padding: 0; margin: 0; }
+    .m-ready body[data-mview="search"] .grammar-section,
+    .m-ready body[data-mview="search"] .school-grid { margin: 0.4rem 0; }
+
+    /* ---------- Key dates as a list ---------- */
+    .m-ready .timeline-table { font-size: 1rem; margin: 0; }
+    .m-ready .timeline-table thead { display: none; }
+    .m-ready .timeline-table,
+    .m-ready .timeline-table tbody,
+    .m-ready .timeline-table tr,
+    .m-ready .timeline-table td { display: block; }
+    .m-ready .timeline-table tr { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+    .m-ready .timeline-table tr:last-child { border-bottom: 0; }
+    .m-ready .timeline-table td { border: 0; padding: 0; }
+    .m-ready .timeline-table td:first-child { color: var(--burgundy); font-size: 0.9rem; }
+    .m-ready .timeline-table td:nth-child(2) { font-weight: 700; }
+    .m-ready .timeline-table td:nth-child(3) { color: var(--muted); font-size: 0.95rem; }
+
+    /* ---------- Tap-to-open headings ---------- */
+    .m-ready .m-fold {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 0.7rem;
+        min-height: 48px;
+        cursor: pointer;
+    }
+    .m-ready .m-fold:focus-visible { outline: 2px solid var(--burgundy); }
+    .m-ready .m-fold::after { content: '+'; margin-left: auto; font-family: Arial, sans-serif; font-size: 1.4rem; line-height: 1; color: var(--burgundy); }
+    .m-ready .m-fold[aria-expanded="true"]::after { content: '\2212'; }
+    .m-ready h4.m-fold-head { margin: 0 !important; border-top: 1px solid var(--line-strong); }
+    .m-ready body:not([data-mview="search"]) .m-folded { display: none; }
+    .m-ready .guide-section { padding: 0.4rem 1.1rem; margin: 0.6rem 0; }
+    .m-ready .guide-section > h2 { font-size: 1.15rem; border: 0; padding: 0; margin: 0; }
+    .m-ready .guide-section > h2::before { content: none; }
+
+    .m-ready h3.m-fold-head { margin: 0; border-top: 1px solid var(--line); font-size: 1.1rem; }
+    .m-ready dt.m-fold-head { margin: 0; border-top: 1px solid var(--line); }
+    .m-ready .features-heading { font-size: 1.15rem; margin: 0.6rem 0; padding: 0.4rem 1.1rem; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+    .m-ready .features-heading::before { content: none; }
+    .m-ready #home { padding: 0.4rem 1.1rem; margin: 1rem 0; }
+    .m-ready #home > h2 { font-size: 1.1rem; border: 0; padding: 0; margin: 0; }
+    .m-ready #home > h2::before { content: none; }
+    .m-ready #timeline > .info-text { display: none; }
+    .m-ready .glossary { padding: 0; margin: 0; border: 0; background: none; }
+    .m-ready .glossary h4 { display: none; }
+
+    .m-ready .m-short:not(.m-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+    .m-ready .m-readmore { display: block; min-height: 40px; padding: 0; border: 0; background: none; color: var(--burgundy); font: inherit; font-weight: 700; }
+
+    /* ---------- Add to home screen ---------- */
+    .m-cats .m-add { margin-top: 1rem; padding: 0.75rem; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; font-weight: 700; text-align: center; }
+    .m-sheet ol { margin: 0.8rem 0 1rem 1.2rem; }
+    .m-sheet ol li { padding: 0.3rem 0; }
+
+    /* ---------- My Shortlist ---------- */
+    .m-ready .action-bar.is-empty .action-buttons { display: none; }
+    .m-ready .action-buttons { flex-direction: row; flex-wrap: nowrap; gap: 0.5rem; padding: 0.7rem; }
+    .m-ready .action-buttons .action-btn { flex: 1; min-height: 44px; padding: 0.4rem; }
+    .m-ready .action-bar { margin-bottom: 1rem; }
+    .m-ready .stat-item { padding: 0.7rem 0.9rem; }
+    .m-ready .list-section { padding: 0; border: 0; background: none; }
+    .m-ready .list-section h2 { font-size: 1.25rem; border: 0; padding: 0; margin-bottom: 0.6rem; }
+    .m-ready .school-card { padding: 0.9rem 1rem; border-top-width: 1px; border-top-color: var(--line); border-radius: 6px; }
+    .m-ready .school-header { gap: 0; }
+    .m-ready .school-info, .m-ready .school-actions { width: 100%; }
+    .m-ready .school-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .m-ready .icon-btn { min-height: 44px; padding: 0.3rem; }
+    .m-ready .notes-section textarea { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .m-sheet[open] { animation: m-up 0.2s ease-out; }
+    @keyframes m-up { from { transform: translateY(40%); } }
+}

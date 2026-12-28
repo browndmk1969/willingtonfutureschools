@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+    <meta name="apple-mobile-web-app-title" content="Future Schools">
+    <meta name="theme-color" content="#8B0D23">
     <meta name="robots" content="noindex, nofollow">
     <title>How to Use This Site - Willington Prep Future Schools</title>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
@@ -821,6 +826,8 @@
         .footer-links a { color: #E6DDD4; }
     </style>
     <script src="/assets/auth.js" defer></script>
+    <link rel="stylesheet" href="/assets/mobile.css">
+    <script src="/assets/mobile.js"></script>
 </head>
 <body>
     <nav>
@@ -859,11 +866,18 @@
     </header>
 
     <div class="container">
-        <div class="intro-section">
+        <div class="intro-section d-only">
             <h2>Welcome to the Willington Future Schools Website</h2>
             <p>This comprehensive guide is designed to help you navigate the secondary school selection process with confidence. Whether you&#39;re just starting your research or narrowing down your final choices, this website provides all the tools and information you need.</p>
 
             <p><strong>What you can do here:</strong> Browse over 120 schools organized by type, search and filter to find the perfect match, bookmark your favorites, add personal notes, and share your research with family members.</p>
+        </div>
+
+        <div class="intro-section m-only">
+            <h2>On your phone</h2>
+            <p><strong>Schools:</strong> pick a category or search, then tap <strong>Save</strong> next to a school to add it to your shortlist.</p>
+            <p><strong>Key dates</strong> and <strong>Shortlist</strong> are always at the bottom of the screen. Everything else, including the reference form and logging out, is under <strong>More</strong>.</p>
+            <p><strong>Use it like an app:</strong> tap <strong>More</strong>, then <strong>Add to home screen</strong>.</p>
         </div>
 
         <h2 class="features-heading">Key Features</h2>

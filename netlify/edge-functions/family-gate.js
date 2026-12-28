@@ -18,6 +18,11 @@ const MAX_AGE_DAYS = 180;
 
 const PUBLIC_PATHS = new Set([
     '/privacy', '/privacy.html', '/robots.txt', '/favicon.ico', '/favicon.svg',
+    // Needed to add the site to a phone's home screen. Phones fetch these without
+    // the gate cookie, and they hold only the site's name and icon.
+    '/manifest.webmanifest',
+    '/assets/icons/icon-192.png', '/assets/icons/icon-512.png',
+    '/assets/icons/icon-maskable-512.png', '/assets/icons/apple-touch-icon.png',
 ]);
 
 const enc = new TextEncoder();
@@ -73,7 +78,12 @@ function unlockPage(next, { error = false, status = 200, message = '' } = {}) {
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Future Schools">
+<meta name="theme-color" content="#8B0D23">
 <meta name="robots" content="noindex">
 <title>Family access - Willington Future Schools</title>
 <style>

@@ -124,6 +124,7 @@
             var name = (user.user_metadata && user.user_metadata.full_name) || user.email;
             var session = { email: String(user.email).toLowerCase(), name: name, id: user.id };
             sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+            window.dispatchEvent(new Event('wfs:shortlist'));
             return session;
         });
     }
@@ -183,6 +184,7 @@
         var session = readSession();
         if (!session) return;
         localStorage.setItem(PENDING_KEY, session.email);
+        window.dispatchEvent(new Event('wfs:shortlist'));
         clearTimeout(pushTimer);
         pushTimer = setTimeout(pushNow, 600);
     }
@@ -204,6 +206,7 @@
             }
             if (JSON.stringify(res.shortlist) === JSON.stringify(local)) return false;
             setLocalList(session.email, res.shortlist);
+            window.dispatchEvent(new Event('wfs:shortlist'));
             return true;
         }).catch(function (err) {
             console.warn('Could not load your saved shortlist:', err.message);

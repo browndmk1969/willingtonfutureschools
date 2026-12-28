@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+    <meta name="apple-mobile-web-app-title" content="Future Schools">
+    <meta name="theme-color" content="#8B0D23">
     <meta name="robots" content="noindex, nofollow">
     <title>London & South East Secondary Schools Guide</title>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
@@ -926,6 +931,8 @@
         .footer-links a { color: #E6DDD4; }
     </style>
     <script src="/assets/auth.js" defer></script>
+    <link rel="stylesheet" href="/assets/mobile.css">
+    <script src="/assets/mobile.js"></script>
 </head>
 <body>
     <nav>
@@ -985,7 +992,7 @@
 
     <header>
         <div class="eyebrow">London &amp; South East Senior Schools Guide</div>
-        <h1>Finding the right senior school<br>for your child</h1>
+        <h1>Finding the right senior school <br>for your child</h1>
         <p>Your comprehensive guide to independent and state secondary school options</p>
     </header>
 
@@ -994,7 +1001,7 @@
                class="search-box" 
                id="schoolSearch" aria-label="Search schools" 
                placeholder="Search for schools by name, location, or type..." 
-               onkeyup="searchSchools()">
+               oninput="searchSchools()">
     </div>
 
     <div class="controls">
@@ -6740,6 +6747,8 @@
             });
             
             if (searchTerm === '') {
+                const oldMessage = document.getElementById('no-results');
+                if (oldMessage) oldMessage.style.display = 'none';
                 // Show all if search is empty
                 sections.forEach(section => {
                     section.style.display = 'block';
@@ -6941,6 +6950,9 @@
             
             const data = getShortlistData();
             
+            // Keep any note the parent has written if they are only changing list
+            const existing = [...data.aspirational, ...data.realistic, ...data.backup].find(s => s.name === schoolName);
+            
             // Remove from all lists first
             data.aspirational = data.aspirational.filter(s => s.name !== schoolName);
             data.realistic = data.realistic.filter(s => s.name !== schoolName);
@@ -6951,7 +6963,7 @@
                 name: schoolName,
                 url: schoolUrl,
                 badges: schoolBadges,
-                note: '',
+                note: (existing && existing.note) || '',
                 addedAt: new Date().toISOString()
             };
             
@@ -7013,6 +7025,7 @@
                 font-weight: 600;
                 animation: slideIn 0.3s ease-out;
             `;
+            notification.className = 'm-toast';
             notification.textContent = message;
             
             document.body.appendChild(notification);
