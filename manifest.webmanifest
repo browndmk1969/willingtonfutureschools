@@ -1,0 +1,17 @@
+{
+  "id": "/main.html",
+  "name": "Willington Future Schools",
+  "short_name": "Future Schools",
+  "description": "Senior schools guide for Willington families",
+  "lang": "en-GB",
+  "start_url": "/main.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF8F3",
+  "theme_color": "#8B0D23",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

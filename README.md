@@ -15,7 +15,7 @@ Site configuration > Environment variables and add:
 Then redeploy. If either is missing, every page shows "The site is being set
 up". Changing either value makes every device enter the password again.
 
-`privacy.html` and `robots.txt` stay public.
+`privacy.html`, `robots.txt`, the app icons and `manifest.webmanifest` stay public.
 
 ## Parent accounts (Netlify Identity + Netlify Blobs)
 
@@ -61,3 +61,12 @@ Netlify Blobs needs no setup; the store is called `shortlists`.
 - `netlify/functions/shortlist.mjs`: `GET`/`PUT /api/shortlist`.
 - `netlify/functions/account.mjs`: `DELETE /api/account` (self-service deletion).
 - `netlify/lib/auth.mjs`: checks the parent's sign-in token with Identity.
+
+## Phone layout
+
+`assets/mobile.css` and `assets/mobile.js` give phones (768px and below) a bottom tab
+bar, one category at a time and tap-to-open guidance. They work from the same HTML as
+the desktop site, so school edits in `main.html` show up in both. A new *section* in
+`main.html` also needs a line in `GROUPS` at the top of `mobile.js`.
+
+`manifest.webmanifest` lets parents add the site to their home screen.
