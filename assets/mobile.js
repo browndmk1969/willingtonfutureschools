@@ -25,7 +25,7 @@
 
     var GROUPS = [
         ['Day schools', [['coed-day', 'Co-ed'], ['girls-day', 'Girls'], ['boys-day', 'Boys']]],
-        ['Boarding schools', [['coed-boarding', 'Co-ed'], ['girls-boarding', 'Girls'], ['boys-boarding', 'Boys']]],
+        ['Day & boarding schools', [['coed-boarding', 'Co-ed'], ['girls-boarding', 'Girls'], ['boys-boarding', 'Boys']]],
         ['Other routes', [['grammar', 'Grammar'], ['state', 'State'], ['prep-13', '13+ prep'], ['iseb', 'Schools using the ISEB test']]],
         ['Applying', [['timeline', 'Key dates'], ['admissions-info', 'How admissions work'], ['admissions-links', 'Admissions pages by school'], ['scholarships', 'Scholarships and bursaries'], ['glossary', 'Glossary']]]
     ];
