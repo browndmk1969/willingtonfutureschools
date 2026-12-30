@@ -52,8 +52,9 @@ sends it with EmailJS. Supabase's own email settings and templates are not used.
 
 1. **EmailJS:** a template with To Email `{{to_email}}`, subject `Your sign-in code`
    and a body containing `{{code}}`. No links: the site only accepts the code. Under
-   Account > Security, allow non-browser applications and require the private key.
-   Without the second setting, anyone could send with the public key in this repo.
+   Account > Security, set the API to **Server-side**, which needs the private key for
+   every request. On the other settings, anyone could send with the public key in this
+   repo. (Until this version is live, use Hybrid: the old site sends from the browser.)
 2. **Netlify:** environment variables `EMAILJS_PRIVATE_KEY`, `EMAILJS_TEMPLATE_ID` and
    `SEND_EMAIL_HOOK_SECRET`. Redeploy after changing them.
 3. **Supabase:** Authentication > Hooks > Send Email, type HTTPS, address
