@@ -317,7 +317,7 @@
             '<p>It opens full screen from its own icon, like an app.</p><ol>' + (ios ?
                 '<li>Tap your browser\u2019s <strong>Share</strong> button. It may be inside the <strong>\u2022\u2022\u2022</strong> menu.</li><li>Choose <strong>Add to Home Screen</strong>.</li>' :
                 '<li>Open your browser\u2019s menu.</li><li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>') +
-            '<li>Open it from the new icon. If your list is not there, open <strong>My list</strong> and enter your family code once.</li></ol>' +
+            '<li>Open it from the new icon. If your list is not there, open <strong>My list</strong> and sign in with a code once.</li></ol>' +
             '<button type="button" class="m-cancel" data-close>Close</button>');
         var add = function () {
             var btn = el('<button type="button" class="m-row m-add">Add to home screen</button>');

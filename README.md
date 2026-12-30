@@ -4,14 +4,14 @@ Online school directory for Willington families.
 ## How it works
 
 Plain HTML pages on Netlify, with a Supabase database (project
-`willington-future-schools`, London). There is no build step, no sign-in and no
-password. Search engines are asked not to list the site, but anyone with the
+`willington-future-schools`, London). There is no build step. The
+guide needs no password; parents can sign in to keep their shortlist. Search engines are asked not to list the site, but anyone with the
 address can open it.
 
 | Part | Where |
 | --- | --- |
 | School listings | Supabase table `schools`, put into `main.html` by `netlify/edge-functions/guide.js` |
-| Family shortlists | Supabase tables `family_lists` and `family_schools`, through `netlify/functions/family.mjs` |
+| Parent logins and shortlists | Supabase Auth, and tables `parents` and `shortlist_schools`, through `netlify/functions/account.mjs` |
 | Shortlist in the browser | `assets/shortlist.js` |
 | Reference form | Netlify Forms (`senior-school-reference`) |
 
@@ -31,17 +31,36 @@ Russell has two rows because it is listed under two sections.)
 `netlify/data/schools-fallback.json` is a copy used only if Supabase cannot be
 reached. Refresh it now and then by exporting the table.
 
-## Family shortlists
+## Parent logins
 
-A list is created when a family saves its first school. It has a random
-16-character code, kept in a cookie on each device. Sharing the family link
-(`/my-shortlist.html#family=CODE`) lets both parents use the same list.
+Parents type their email address and get a code. There is no password, and they
+stay signed in until they sign out. Anyone can save schools without signing in;
+the list is added to their account when they do.
 
-- The database holds no name, email or password, and only a hash of the code. A
-  lost code cannot be recovered by anyone unless another device still has the list.
-- The list tables are closed to the public API. The only way in is the four
-  `family_...` functions, which need the code.
-- Lists nobody has opened for 18 months are deleted each night by a `pg_cron` job.
+- Supabase holds the email address and the shortlist. Nothing else is asked for.
+- The shortlist tables are closed to the public API. The only way in is the
+  functions `my_shortlist`, `change_my_shortlist` and `delete_my_account`, which
+  work only on the signed-in parent's own data.
+- Accounts not used for 18 months are deleted each night by a `pg_cron` job.
+- To remove a parent, delete them in Supabase under Authentication > Users. Their
+  shortlist goes too.
+
+### One-time setup in Supabase
+
+1. **Email service:** Authentication > Emails > SMTP Settings. Supabase's built-in
+   email only reaches members of the Supabase team, 2 an hour, so parents cannot
+   sign in until this is set. Then raise the hourly limit under Rate Limits.
+2. **Email wording:** Authentication > Emails > Templates. In both **Confirm sign
+   up** and **Magic link or OTP**, set the subject to `Your sign-in code` and the
+   body to:
+
+   ```html
+   <p>Your Willington Future Schools sign-in code is:</p>
+   <p style="font-size:28px;font-weight:bold;letter-spacing:4px">{{ .Token }}</p>
+   <p>Type it into the page where you asked for it. If you did not ask for a code, ignore this email.</p>
+   ```
+
+   The body must not contain a link: the site only accepts the code.
 
 The key in `netlify/lib/supabase.mjs` is Supabase's *publishable* key, which is
 designed to be public. Never commit a secret or `service_role` key.

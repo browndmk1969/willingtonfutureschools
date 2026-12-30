@@ -1880,10 +1880,18 @@
             notification.className = 'm-toast';
             notification.textContent = message;
             if (linkToList) {
+                if (!WFSList.email()) {
+                    const keep = document.createElement('a');
+                    keep.href = 'my-shortlist.html';
+                    keep.className = 'd-only';
+                    keep.style.cssText = 'color: #fff; margin-left: 0.8rem;';
+                    keep.textContent = 'Sign in to keep your list';
+                    notification.appendChild(keep);
+                }
                 const link = document.createElement('a');
                 link.href = 'my-shortlist.html';
                 link.className = 'm-only';
-                link.textContent = 'View my list';
+                link.textContent = WFSList.email() ? 'View my list' : 'Sign in to keep it';
                 notification.appendChild(link);
             }
             

@@ -1,16 +1,14 @@
 /*
- * The family shortlist.
+ * The shortlist.
  *
- * Schools are saved on this device at once and copied to the family's list on the
- * server (/api/family), which both parents' devices share. Only the schools that
- * changed are sent, so two parents editing at the same time do not undo each other.
- *
- * There is no sign-in. The server remembers the family's private code in a cookie.
+ * Schools are saved on this device at once. For a signed-in parent they are also
+ * copied to their account (/api/account), so the list is the same on every device.
+ * Only the schools that changed are sent, so two devices do not undo each other.
  */
 (function () {
     'use strict';
 
-    var KEY = 'wfs_list'; // { code, lists, pending: { school name: change } }
+    var KEY = 'wfs_list'; // { email, lists, pending: { school name: change } }
     var LISTS = ['aspirational', 'realistic', 'backup'];
 
     function empty() { return { aspirational: [], realistic: [], backup: [] }; }
@@ -34,7 +32,7 @@
     function read() {
         var s = null;
         try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { /* start again */ }
-        return { code: (s && s.code) || null, lists: tidy(s && s.lists), pending: (s && s.pending) || {} };
+        return { email: (s && s.email) || null, lists: tidy(s && s.lists), pending: (s && s.pending) || {} };
     }
 
     function write(state) {
@@ -63,7 +61,10 @@
         Object.keys(after).forEach(function (n) {
             if (JSON.stringify(after[n]) !== JSON.stringify(before[n])) state.pending[n] = after[n];
         });
-        Object.keys(before).forEach(function (n) { if (!after[n]) state.pending[n] = { name: n, list: null }; });
+        Object.keys(before).forEach(function (n) {
+            if (after[n]) return;
+            if (state.email) state.pending[n] = { name: n, list: null }; else delete state.pending[n];
+        });
         state.lists = tidy(lists);
         write(state);
         clearTimeout(timer);
@@ -89,7 +90,7 @@
     // ---- server -----------------------------------------------------------
 
     function call(method, path, body, keepalive) {
-        return fetch('/api/family' + path, {
+        return fetch('/api/account' + path, {
             method: method,
             keepalive: !!keepalive,
             headers: body ? { 'Content-Type': 'application/json' } : {},
@@ -110,37 +111,36 @@
 
     function accept(answer, sent) {
         var state = read();
+        if (!answer.email) {
+            // Signed out, or never signed in. Keep the list on this device, ready to be
+            // added to an account at the next sign-in.
+            if (state.email) write({ email: null, lists: state.lists, pending: byName(state.lists) });
+            return;
+        }
+        if (state.email !== answer.email) {
+            // Just signed in: bring this device's schools along. If the account already
+            // has a school, its own entry and note win.
+            var theirs = byName(tidy(answer.lists));
+            Object.keys(state.pending).forEach(function (n) { if (theirs[n] || !state.pending[n].list) delete state.pending[n]; });
+        }
         Object.keys(sent || {}).forEach(function (n) {
             if (JSON.stringify(state.pending[n]) === JSON.stringify(sent[n])) delete state.pending[n];
         });
-        write({ code: answer.code, lists: overlay(answer.lists, state.pending), pending: state.pending });
+        write({ email: answer.email, lists: overlay(answer.lists, state.pending), pending: state.pending });
     }
 
-    function openList() {
-        return call('GET', '').then(function (answer) {
-            var state = read();
-            if (answer.code) return accept(answer);
-            if (!state.code) return;
-            // The cookie has gone but this device still knows its code.
-            return call('POST', '/join', { code: state.code }).then(function (a) { accept(a); }, function (err) {
-                if (err.status !== 404) throw err;
-                // The family deleted the list on another device.
-                state = read();
-                write({ code: null, lists: overlay(empty(), state.pending), pending: state.pending });
-            });
-        });
-    }
+    function openList() { return call('GET', '').then(function (a) { accept(a); }); }
 
     // Send what has changed here and fetch what has changed elsewhere.
     function sync() {
         clearTimeout(timer);
         timer = null;
         return inTurn(function () {
-            var sent;
             return (checked ? Promise.resolve() : openList().then(function () { checked = true; })).then(function () {
-                sent = read().pending;
+                var state = read(), sent = state.pending;
+                if (!state.email) return;
                 if (Object.keys(sent).length) return call('POST', '', { changes: changesIn(sent) }).then(function (a) { accept(a, sent); });
-                if (Date.now() - lastSync > 5000 && lastSync) return openList();
+                if (lastSync && Date.now() - lastSync > 5000) return openList();
             }).then(function () { lastSync = Date.now(); problem = null; }, function (err) {
                 problem = err.message;
                 console.warn('Shortlist kept on this device for now:', err.message);
@@ -148,30 +148,27 @@
         });
     }
 
-    // Use another family list on this device, bringing this device's schools along.
-    function join(code) {
-        clearTimeout(timer);
+    function sendCode(email) { return call('POST', '/code', { email: email }); }
+
+    function signIn(email, code) {
         return inTurn(function () {
-            return call('POST', '/join', { code: code }).then(function (answer) {
-                var mine = byName(read().lists), theirs = byName(tidy(answer.lists)), pending = {};
-                Object.keys(mine).forEach(function (n) { if (!theirs[n]) pending[n] = mine[n]; });
-                write({ code: answer.code, lists: overlay(answer.lists, pending), pending: pending });
-                checked = true;
-            });
-        }).then(sync);
+            return call('POST', '/verify', { email: email, code: code }).then(openList).then(function () { checked = true; });
+        }).then(function () { return sync(); });
     }
 
     function leave(method, path) {
-        clearTimeout(timer);
-        return inTurn(function () {
-            return call(method, path).then(function () { write({ code: null, lists: empty(), pending: {} }); });
+        // Send anything still waiting before the list is cleared from this device.
+        return (method === 'POST' ? sync() : Promise.resolve()).then(function () {
+            return inTurn(function () {
+                return call(method, path).then(function () { write({ email: null, lists: empty(), pending: {} }); });
+            });
         });
     }
 
     window.addEventListener('pagehide', function () {
         // Anything unsent stays "pending" and is sent again next time, which does no harm.
         var state = read();
-        if (timer && Object.keys(state.pending).length) call('POST', '', { changes: changesIn(state.pending) }, true).catch(function () {});
+        if (timer && state.email && Object.keys(state.pending).length) call('POST', '', { changes: changesIn(state.pending) }, true).catch(function () {});
     });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) sync(); });
     window.addEventListener('online', sync);
@@ -179,13 +176,14 @@
     window.WFSList = {
         get: function () { return read().lists; },
         save: save,
-        code: function () { return read().code; },
+        email: function () { return read().email; },
         count: function () { var l = read().lists; return LISTS.reduce(function (n, k) { return n + l[k].length; }, 0); },
-        unsent: function () { return Object.keys(read().pending).length > 0; },
+        unsent: function () { var s = read(); return !!s.email && Object.keys(s.pending).length > 0; },
         problem: function () { return problem; },
         sync: sync,
-        join: join,
-        forget: function () { return leave('POST', '/forget'); },
+        sendCode: sendCode,
+        signIn: signIn,
+        signOut: function () { return leave('POST', '/logout'); },
         remove: function () { return leave('DELETE', ''); }
     };
 

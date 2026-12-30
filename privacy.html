@@ -542,8 +542,9 @@
             <div class="table-wrap">
             <table>
                 <tr><th>When</th><th>What</th><th>Why</th><th>Where it is kept</th></tr>
-                <tr><td>Your shortlist and notes</td><td>Schools you save and any notes you write. We do not ask for your name, email address or a password, and we do not know which family a list belongs to</td><td>So you can plan and compare schools, and share one list between parents and devices</td><td>In our database, run by Supabase in London, with a copy in your browser</td></tr>
-                <tr><td>Your family code</td><td>A random code that opens your list. Our database holds only a scrambled (hashed) version</td><td>To open the right list. Anyone who has your family link or code can see and change the list, so please share it only within your family</td><td>In a cookie (<code>wfs_family</code>) and your browser&#39;s storage, for up to 400 days after your last visit. They are strictly necessary, so no consent banner is needed</td></tr>
+                <tr><td>Your account, if you choose to sign in</td><td>Your email address. We do not ask for your name or a password</td><td>To send you a sign-in code and show your list on all your devices</td><td>In our database, run by Supabase in London</td></tr>
+                <tr><td>Your shortlist and notes</td><td>Schools you save and any notes you write</td><td>So you can plan and compare schools. We use it only to show the list back to you</td><td>In your browser and, if you sign in, in the same database</td></tr>
+                <tr><td>Staying signed in</td><td>Two cookies (<code>wfs_token</code> and <code>wfs_refresh</code>)</td><td>To keep you signed in on that device. They are strictly necessary, so no consent banner is needed</td><td>On your device until you sign out, or for up to 400 days after your last visit</td></tr>
                 <tr><td>Reference form</td><td>Your name and email, your child&#39;s name and year group, schools you are applying to, and the interests and achievements you choose to tell us</td><td>To write accurate senior school references for your child</td><td>Sent to the school via Netlify Forms</td></tr>
             </table>
             </div>
@@ -555,21 +556,22 @@
             <h3>Who else handles it</h3>
             <ul>
                 <li><strong>Netlify</strong>: hosts this site, receives form submissions for the school. It also handles each request to the site, so its logs include visitors&#39; IP addresses.</li>
-                <li><strong>Supabase</strong>: stores the school listings and family shortlists, in London.</li>
+                <li><strong>Supabase</strong>: stores the school listings, parents&#39; email addresses and saved shortlists, in London.</li>
+                <li><span class="todo"><strong>[Email service to be confirmed]</strong></span>: delivers the sign-in codes to your email address.</li>
                 <li><strong>Google Fonts</strong>: supplies the typefaces, which means your browser&#39;s IP address is seen by Google when a page loads.</li>
             </ul>
-            <p>Netlify processes data only on our instructions, under its published data processing agreement. It may store it in the United States, where it is based. These transfers are protected by the European Commission&#39;s Standard Contractual Clauses together with the UK International Data Transfer Addendum, and Netlify is also certified under the EU&ndash;US Data Privacy Framework. You can read the <a href="https://www.netlify.com/pdf/netlify-dpa.pdf" target="_blank" rel="noopener noreferrer">Netlify data processing agreement</a>. Supabase stores the shortlists in London, under its own <a href="https://supabase.com/legal/dpa" target="_blank" rel="noopener noreferrer">data processing agreement</a>.</p>
+            <p>Netlify processes data only on our instructions, under its published data processing agreement. It may store it in the United States, where it is based. These transfers are protected by the European Commission&#39;s Standard Contractual Clauses together with the UK International Data Transfer Addendum, and Netlify is also certified under the EU&ndash;US Data Privacy Framework. You can read the <a href="https://www.netlify.com/pdf/netlify-dpa.pdf" target="_blank" rel="noopener noreferrer">Netlify data processing agreement</a>. Supabase stores accounts and shortlists in London, under its own <a href="https://supabase.com/legal/dpa" target="_blank" rel="noopener noreferrer">data processing agreement</a>.</p>
             <p>If you use the Email button on your shortlist, it opens your own email app. The message does not pass through us.</p>
             <p>We do not sell your data or use it for marketing.</p>
 
             <h3>How long we keep it</h3>
-            <p>Reference form answers are kept until the end of the summer term in which your child leaves Willington (the end of Year 6), then deleted. The school&#39;s wider records follow its retention policy, which is based on the ISBA Retention of Records Guidelines. A family shortlist is deleted once nobody has opened it for 18 months. You can delete it sooner at any time under &ldquo;Remove this list&rdquo; on the My Shortlist page.</p>
+            <p>Reference form answers are kept until the end of the summer term in which your child leaves Willington (the end of Year 6), then deleted. The school&#39;s wider records follow its retention policy, which is based on the ISBA Retention of Records Guidelines. Your account and saved shortlist are deleted if you have not used them for 18 months. You can delete them sooner at any time with &ldquo;Delete my account&rdquo; on the My Shortlist page. An email address that is typed in but never confirmed with a code is deleted within three days.</p>
 
             <h3>Shared or public computers</h3>
-            <p>On a shared computer, choose &ldquo;Remove from this device&rdquo; on the My Shortlist page when you finish. Your list stays safe for your other devices.</p>
+            <p>On a shared computer, choose &ldquo;Sign out&rdquo; on the My Shortlist page when you finish. This clears your list from that computer; it stays safe in your account.</p>
 
             <h3>Your rights</h3>
-            <p>You can ask to see, correct or delete the information the school holds about you or your child, or object to how it is used. Please put your request in writing to the Bursar at <a href="mailto:bursar@willingtonschool.co.uk">bursar@willingtonschool.co.uk</a>. If you are unhappy with how your request is handled, please use the school&#39;s complaints procedure first. You can also complain to the Information Commissioner&#39;s Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">ico.org.uk</a>. Because lists carry no name or email, we can only find yours if you give us your family code.</p>
+            <p>You can ask to see, correct or delete the information the school holds about you or your child, or object to how it is used. Please put your request in writing to the Bursar at <a href="mailto:bursar@willingtonschool.co.uk">bursar@willingtonschool.co.uk</a>. If you are unhappy with how your request is handled, please use the school&#39;s complaints procedure first. You can also complain to the Information Commissioner&#39;s Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">ico.org.uk</a>.</p>
         </div>
     </main>
 

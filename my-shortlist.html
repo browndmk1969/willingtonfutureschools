@@ -587,7 +587,7 @@
 
         .saved-note strong { color: var(--burgundy); }
 
-        .family-card {
+        .account-card {
             background: #fff;
             border: 1px solid var(--line);
             border-top: 3px solid var(--gold);
@@ -596,7 +596,7 @@
             margin: 2rem 0;
         }
 
-        .family-card h2 {
+        .account-card h2 {
             font-family: var(--serif);
             font-weight: 400;
             font-size: 1.5rem;
@@ -604,15 +604,15 @@
             margin-bottom: 0.5rem;
         }
 
-        .family-card p { line-height: 1.6; margin-bottom: 1rem; max-width: 44rem; }
-        .family-code { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; }
-        .family-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1rem; }
-        .family-row input { flex: 1 1 15rem; min-width: 0; font-size: 16px; font-family: inherit; padding: 0.7rem; border: 1px solid #CFC4BA; border-radius: 3px; }
-        .family-card details { border-top: 1px solid var(--line); padding: 0.9rem 0; }
-        .family-card details p { margin-top: 0.7rem; }
-        .family-card summary { cursor: pointer; font-weight: 700; color: var(--burgundy); }
-        .family-status { font-weight: 700; color: var(--burgundy); }
-        .family-status:empty { display: none; }
+        .account-card p { line-height: 1.6; margin-bottom: 1rem; max-width: 44rem; }
+        .account-card label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+        .account-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1rem; max-width: 34rem; }
+        .account-row input { flex: 1 1 14rem; min-width: 0; font-size: 16px; font-family: inherit; padding: 0.7rem; border: 1px solid #CFC4BA; border-radius: 3px; }
+        .account-card .account-small { font-size: 0.88rem; color: #5A4F4A; margin-bottom: 0; }
+        .text-btn { background: none; border: 0; padding: 0.5rem 0; font: inherit; color: var(--burgundy); text-decoration: underline; cursor: pointer; }
+        .account-status { font-weight: 700; color: var(--burgundy); }
+        .account-card .account-status { margin: 1rem 0 0; }
+        .account-status:empty { display: none; }
         [hidden] { display: none !important; }
 
         .form-group {
@@ -797,45 +797,37 @@
             <div id="backupItems"></div>
         </div>
 
-        <p id="listStatus" class="family-status" role="status"></p>
+        <p id="listStatus" class="account-status" role="status"></p>
 
-        <section id="invite" class="family-card" hidden>
-            <h2>Combine two lists?</h2>
-            <p>You have opened a family link, but this device already has <span id="inviteCount"></span>. If you combine them, your schools are added to the family list and everyone with the link will see them.</p>
-            <div class="family-row">
-                <button type="button" class="action-btn" id="inviteYes">Combine the lists</button>
-                <button type="button" class="action-btn secondary" id="inviteNo">Keep my own list</button>
-            </div>
-        </section>
-
-        <section class="family-card" aria-labelledby="familyTitle">
-            <h2 id="familyTitle">Share with your family</h2>
-            <div id="hasFamily" hidden>
-                <p>Send this link to your partner, or to your other devices. Everyone who opens it sees and edits the same list. Keep it within your family: anyone who has it can change your list.</p>
-                <div class="family-row">
-                    <button type="button" class="action-btn" id="shareLink">Share our link</button>
-                    <button type="button" class="action-btn secondary" id="copyLink">Copy link</button>
-                </div>
-                <p>Your family code: <span id="familyCode" class="family-code"></span><br>Keep a copy. We do not hold your name or email, so we cannot find your list for you if every device loses it.</p>
-            </div>
-            <p id="noFamily">Save your first school and you will get a private link here to share with your partner.</p>
-            <details id="enterCode">
-                <summary>I already have a family link or code</summary>
-                <p>Paste the link, or type the 16-character code.</p>
-                <form id="codeForm" class="family-row">
-                    <input type="text" id="codeInput" aria-label="Family link or code" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-                    <button type="submit" class="action-btn">Open the list</button>
+        <section class="account-card" aria-labelledby="accountTitle">
+            <h2 id="accountTitle">Keep your list</h2>
+            <div id="signedOut">
+                <p>Sign in to see your list on your phone, tablet and computer. There is no password: we email you a code, and you stay signed in on this device.</p>
+                <form id="emailForm">
+                    <label for="signInEmail">Your email address</label>
+                    <div class="account-row">
+                        <input type="email" id="signInEmail" autocomplete="email" required maxlength="200">
+                        <button type="submit" class="action-btn">Email me a code</button>
+                    </div>
                 </form>
-            </details>
-            <details id="removeList" hidden>
-                <summary>Remove this list</summary>
-                <p>Take the list off this device only, for example on a shared computer, or delete it for the whole family.</p>
-                <div class="family-row">
-                    <button type="button" class="action-btn secondary" id="forgetList">Remove from this device</button>
-                    <button type="button" class="action-btn secondary" id="deleteList">Delete for everyone</button>
+                <form id="codeForm" hidden>
+                    <label for="signInCode">Code from the email to <span id="codeSentTo"></span></label>
+                    <div class="account-row">
+                        <input type="text" id="signInCode" inputmode="numeric" autocomplete="one-time-code" required maxlength="20">
+                        <button type="submit" class="action-btn">Sign in</button>
+                    </div>
+                    <p><button type="button" class="text-btn" id="startAgain">Use a different address or send a new code</button></p>
+                </form>
+                <p class="account-small">We keep only your email address and your list. See our <a href="privacy.html">privacy notice</a>.</p>
+            </div>
+            <div id="signedIn" hidden>
+                <p>You are signed in as <strong id="accountEmail"></strong>. Your list is saved to your account. To share it, use <strong>Email</strong> at the top of this page.</p>
+                <div class="account-row">
+                    <button type="button" class="action-btn secondary" id="signOut">Sign out</button>
+                    <button type="button" class="text-btn" id="deleteAccount">Delete my account</button>
                 </div>
-            </details>
-            <p id="familyStatus" class="family-status" role="status"></p>
+            </div>
+            <p id="accountStatus" class="account-status" role="status"></p>
         </section>
     </main>
 
@@ -939,7 +931,7 @@
                         </div>
                     </div>
                     <div id="note-editor-${listType}-${index}" class="notes-section" style="display: none;">
-                        <label class="notes-label">Notes (anyone with your family link can see these):</label>
+                        <label class="notes-label">Personal Notes:</label>
                         <textarea id="note-text-${listType}-${index}" placeholder="Add your thoughts, reminders, or important details about this school...">${escapeHtml(school.note)}</textarea>
                         <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
                             <button class="action-btn" onclick="saveNote('${listType}', ${index})" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Save Note</button>
@@ -953,7 +945,7 @@
         }
 
         // Buttons know a school by its place in the list as last drawn. Look it up by name,
-        // in case the other parent has changed the list since.
+        // in case the list has changed on another device since.
         var drawn = { aspirational: [], realistic: [], backup: [] };
 
         function find(data, listType, index) {
@@ -1183,88 +1175,81 @@
         }
 
         // ============================================
-        // FAMILY LINK
+        // SIGNING IN
         // ============================================
 
         const $ = id => document.getElementById(id);
         const say = (id, text) => { $(id).textContent = text; };
-        const showCode = code => code.replace(/(.{4})(?=.)/g, '$1-');
-        const familyLink = () => location.origin + '/my-shortlist.html#family=' + showCode(WFSList.code());
+        let codeEmail = '';
 
         function copy(text) {
             return navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject(new Error('no clipboard'));
         }
 
-        function showFamily() {
-            const code = WFSList.code();
-            $('hasFamily').hidden = $('removeList').hidden = !code;
-            $('noFamily').hidden = !!code || WFSList.count() > 0;
-            if (code) say('familyCode', showCode(code));
-            say('listStatus', WFSList.unsent() && WFSList.problem() ? 'Your latest changes are saved on this device but not shared yet. We will keep trying.' : '');
+        function showAccount() {
+            const email = WFSList.email();
+            $('signedIn').hidden = !email;
+            $('signedOut').hidden = !!email;
+            say('accountTitle', email ? 'Your account' : 'Keep your list');
+            say('accountEmail', email || '');
+            say('listStatus', WFSList.unsent() && WFSList.problem() ? 'Your latest changes are saved on this device but not in your account yet. We will keep trying.' : '');
         }
 
-        function openFamily(code) {
-            say('familyStatus', 'Opening the list...');
-            return WFSList.join(code).then(() => {
-                say('familyStatus', 'Done. This device now shows your family list.');
-                $('codeForm').reset();
-                $('enterCode').open = false;
-            }, err => say('familyStatus', err.message));
+        function showCodeForm(on) {
+            $('emailForm').hidden = on;
+            $('codeForm').hidden = !on;
+            $('codeForm').reset();
+            $(on ? 'signInCode' : 'signInEmail').focus();
         }
 
-        // Ask first if this device has schools of its own.
-        function offerFamily(value) {
-            const code = String(value).split('family=').pop().toUpperCase().replace(/[^0-9A-Z]/g, '');
-            if (code === WFSList.code()) return say('familyStatus', 'This device is already using that list.');
-            const n = WFSList.count();
-            if (!n) return openFamily(code);
-            say('inviteCount', n + (n === 1 ? ' saved school' : ' saved schools'));
-            $('invite').hidden = false;
-            $('invite').scrollIntoView({ block: 'center' });
-            $('inviteYes').onclick = () => { $('invite').hidden = true; openFamily(code); };
-            $('inviteNo').onclick = () => { $('invite').hidden = true; say('familyStatus', 'You kept your own list.'); };
+        // Runs one request with its button switched off, and shows any problem.
+        function during(button, work) {
+            button.disabled = true;
+            say('accountStatus', 'Please wait...');
+            return work().then(text => say('accountStatus', text), err => say('accountStatus', err.message))
+                .then(() => { button.disabled = false; });
         }
 
-        $('codeForm').addEventListener('submit', event => { event.preventDefault(); offerFamily($('codeInput').value); });
-
-        $('copyLink').addEventListener('click', () => copy(familyLink()).then(
-            () => say('familyStatus', 'Link copied.'),
-            () => prompt('Copy your family link:', familyLink())));
-
-        $('shareLink').addEventListener('click', () => {
-            if (!navigator.share) return $('copyLink').click();
-            navigator.share({ title: 'Our school shortlist', text: 'Our school shortlist', url: familyLink() }).catch(() => {});
+        $('emailForm').addEventListener('submit', event => {
+            event.preventDefault();
+            codeEmail = $('signInEmail').value.trim();
+            during(event.submitter || event.target.querySelector('button'), () => WFSList.sendCode(codeEmail).then(() => {
+                say('codeSentTo', codeEmail);
+                showCodeForm(true);
+                return 'We have sent you a code. It can take a minute to arrive. Check your spam folder if you cannot see it.';
+            }));
         });
 
-        $('forgetList').addEventListener('click', () => {
-            if (!confirm('Take this list off this device? You will need your family link or code to open it here again.')) return;
-            WFSList.forget().then(() => say('familyStatus', 'The list is no longer on this device.'), err => say('familyStatus', err.message));
+        $('codeForm').addEventListener('submit', event => {
+            event.preventDefault();
+            during(event.submitter || event.target.querySelector('button'), () => WFSList.signIn(codeEmail, $('signInCode').value).then(() => {
+                showCodeForm(false);
+                return 'You are signed in, and will stay signed in on this device.';
+            }));
         });
 
-        $('deleteList').addEventListener('click', () => {
-            if (!confirm('Delete this list for everyone in your family? This cannot be undone.')) return;
-            WFSList.remove().then(() => say('familyStatus', 'Your family list has been deleted.'), err => say('familyStatus', err.message));
+        $('startAgain').addEventListener('click', () => { say('accountStatus', ''); showCodeForm(false); });
+
+        $('signOut').addEventListener('click', event => {
+            if (WFSList.unsent() && !confirm('Some changes are not in your account yet and will be lost. Sign out anyway?')) return;
+            during(event.target, () => WFSList.signOut().then(() => 'You are signed out. Your list is safe in your account.'));
+        });
+
+        $('deleteAccount').addEventListener('click', event => {
+            if (!confirm('Delete your account and your shortlist? This cannot be undone.')) return;
+            during(event.target, () => WFSList.remove().then(() => 'Your account and shortlist have been deleted.'));
         });
 
         function refresh() {
-            showFamily();
+            showAccount();
             // Do not redraw while someone is typing a note.
             const typing = Array.from(document.querySelectorAll('.notes-section')).some(n => n.style.display !== 'none');
             if (!typing) loadShortlists();
         }
         window.addEventListener('wfs:shortlist', refresh);
-        window.addEventListener('wfs:shortlist-synced', showFamily);
+        window.addEventListener('wfs:shortlist-synced', showAccount);
         refresh();
 
-        // The code sits after the # so that it is never sent in a page request or kept in server logs.
-        function readFamilyLink() {
-            const m = location.hash.match(/^#family=(.+)$/);
-            if (!m) return;
-            history.replaceState(null, '', location.pathname);
-            WFSList.sync().then(() => offerFamily(decodeURIComponent(m[1])));
-        }
-        readFamilyLink();
-        window.addEventListener('hashchange', readFamilyLink);
     </script>
 </body>
 </html>
