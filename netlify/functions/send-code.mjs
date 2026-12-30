@@ -65,7 +65,8 @@ export default async (req) => {
 
     try {
         const signal = AbortSignal.timeout(4000); // Supabase gives up after 5 seconds
-        const params = { to_email: user.email, code: data.token };
+        // "email" and "passcode" are the names in EmailJS's own One-Time Password template.
+        const params = { to_email: user.email, code: data.token, email: user.email, passcode: data.token };
         let sent = await send(params, signal);
         if (sent.status === 429) { // EmailJS accepts one email a second
             await wait(1100);
