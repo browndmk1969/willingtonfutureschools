@@ -1,2 +1,17 @@
+# One address for everyone. Pages are listed one by one, not as /*, so that Supabase can
+# still reach /api/send-code on the netlify.app address. Add a line for any new page.
+https://willingtonfutureschools.netlify.app/  https://willingtonfutureschools.co.uk/main.html  301!
+https://willingtonfutureschools.netlify.app/index.html  https://willingtonfutureschools.co.uk/main.html  301!
+https://willingtonfutureschools.netlify.app/main.html  https://willingtonfutureschools.co.uk/main.html  301!
+https://willingtonfutureschools.netlify.app/main  https://willingtonfutureschools.co.uk/main.html  301!
+https://willingtonfutureschools.netlify.app/my-shortlist.html  https://willingtonfutureschools.co.uk/my-shortlist.html  301!
+https://willingtonfutureschools.netlify.app/my-shortlist  https://willingtonfutureschools.co.uk/my-shortlist.html  301!
+https://willingtonfutureschools.netlify.app/how-to-use.html  https://willingtonfutureschools.co.uk/how-to-use.html  301!
+https://willingtonfutureschools.netlify.app/how-to-use  https://willingtonfutureschools.co.uk/how-to-use.html  301!
+https://willingtonfutureschools.netlify.app/reference-form.html  https://willingtonfutureschools.co.uk/reference-form.html  301!
+https://willingtonfutureschools.netlify.app/reference-form  https://willingtonfutureschools.co.uk/reference-form.html  301!
+https://willingtonfutureschools.netlify.app/privacy.html  https://willingtonfutureschools.co.uk/privacy.html  301!
+https://willingtonfutureschools.netlify.app/privacy  https://willingtonfutureschools.co.uk/privacy.html  301!
+
 /            /main.html  302
 /index.html  /main.html  302
