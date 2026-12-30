@@ -610,6 +610,8 @@
         .account-row input { flex: 1 1 14rem; min-width: 0; font-size: 16px; font-family: inherit; padding: 0.7rem; border: 1px solid #CFC4BA; border-radius: 3px; }
         .account-card .account-small { font-size: 0.88rem; color: #5A4F4A; margin-bottom: 0; }
         .text-btn { background: none; border: 0; padding: 0.5rem 0; font: inherit; color: var(--burgundy); text-decoration: underline; cursor: pointer; }
+        .sign-in-prompt { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 4px; padding: 0.9rem 1.1rem; margin-bottom: 1rem; }
+        .sign-in-prompt a { font-weight: 700; color: var(--burgundy); }
         .account-status { font-weight: 700; color: var(--burgundy); }
         .account-card .account-status { margin: 1rem 0 0; }
         .account-status:empty { display: none; }
@@ -753,6 +755,7 @@
     </header>
 
     <main class="container">
+        <p id="signInPrompt" class="sign-in-prompt" hidden><a href="#accountTitle">Sign in</a> to keep your list on all your devices.</p>
         <div class="action-bar">
             <div class="stats">
                 <div class="stat-item">
@@ -1189,7 +1192,7 @@
         function showAccount() {
             const email = WFSList.email();
             $('signedIn').hidden = !email;
-            $('signedOut').hidden = !!email;
+            $('signedOut').hidden = $('signInPrompt').hidden = !!email;
             say('accountTitle', email ? 'Your account' : 'Keep your list');
             say('accountEmail', email || '');
             say('listStatus', WFSList.unsent() && WFSList.problem() ? 'Your latest changes are saved on this device but not in your account yet. We will keep trying.' : '');
@@ -1228,6 +1231,12 @@
             }));
         });
 
+        $('signInPrompt').querySelector('a').addEventListener('click', event => {
+            event.preventDefault();
+            const box = $($('codeForm').hidden ? 'signInEmail' : 'signInCode');
+            box.scrollIntoView({ block: 'center' });
+            box.focus({ preventScroll: true });
+        });
         $('startAgain').addEventListener('click', () => { say('accountStatus', ''); showCodeForm(false); });
 
         $('signOut').addEventListener('click', event => {
