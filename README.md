@@ -45,22 +45,23 @@ the list is added to their account when they do.
 - To remove a parent, delete them in Supabase under Authentication > Users. Their
   shortlist goes too.
 
-### One-time setup in Supabase
+### How the codes are sent
 
-1. **Email service:** Authentication > Emails > SMTP Settings. Supabase's built-in
-   email only reaches members of the Supabase team, 2 an hour, so parents cannot
-   sign in until this is set. Then raise the hourly limit under Rate Limits.
-2. **Email wording:** Authentication > Emails > Templates. In both **Confirm sign
-   up** and **Magic link or OTP**, set the subject to `Your sign-in code` and the
-   body to:
+Supabase makes the code and passes it to `netlify/functions/send-code.mjs`, which
+sends it with EmailJS. Supabase's own email settings and templates are not used.
 
-   ```html
-   <p>Your Willington Future Schools sign-in code is:</p>
-   <p style="font-size:28px;font-weight:bold;letter-spacing:4px">{{ .Token }}</p>
-   <p>Type it into the page where you asked for it. If you did not ask for a code, ignore this email.</p>
-   ```
+1. **EmailJS:** a template with To Email `{{to_email}}`, subject `Your sign-in code`
+   and a body containing `{{code}}`. No links: the site only accepts the code. Under
+   Account > Security, allow non-browser applications and require the private key.
+   Without the second setting, anyone could send with the public key in this repo.
+2. **Netlify:** environment variables `EMAILJS_PRIVATE_KEY`, `EMAILJS_TEMPLATE_ID` and
+   `SEND_EMAIL_HOOK_SECRET`. Redeploy after changing them.
+3. **Supabase:** Authentication > Hooks > Send Email, type HTTPS, address
+   `https://<the site>/api/send-code`. Its secret is `SEND_EMAIL_HOOK_SECRET`. Then
+   raise the hourly email limit under Authentication > Rate Limits.
 
-   The body must not contain a link: the site only accepts the code.
+EmailJS's free plan sends 200 emails a month. After that nobody can sign in until the
+next month, though parents already signed in are not affected.
 
 The key in `netlify/lib/supabase.mjs` is Supabase's *publishable* key, which is
 designed to be public. Never commit a secret or `service_role` key.
