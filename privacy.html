@@ -75,35 +75,6 @@
             gap: 1rem;
         }
 
-        .user-section {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .welcome-text {
-            color: #F3E6E8;
-            font-size: 0.85rem;
-        }
-
-        .logout-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            color: #fff;
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            cursor: pointer;
-            padding: 0.35rem 0.9rem;
-            border-radius: 3px;
-            transition: background 0.2s ease;
-        }
-
-        .logout-btn:hover {
-            background: rgba(255, 255, 255, 0.12);
-        }
-
         .mainbar-inner {
             max-width: 1200px;
             margin: 0 auto;
@@ -313,9 +284,7 @@
         @media (max-width: 768px) {
             .topbar-inner { padding: 0.45rem 1rem; }
             .topbar-label { display: none; }
-            .user-section { width: 100%; justify-content: space-between; }
-
-            .mainbar-inner { padding: 0.8rem 1rem 0.6rem; }
+                .mainbar-inner { padding: 0.8rem 1rem 0.6rem; }
             .brand-crest { width: 38px; height: 38px; font-size: 1.05rem; }
             .brand-name { font-size: 1.1rem; }
             .brand-sub { font-size: 0.6rem; letter-spacing: 2px; }
@@ -538,7 +507,7 @@
     <nav>
         <div class="mainbar">
             <div class="mainbar-inner">
-                <a href="index.html" class="brand">
+                <a href="main.html" class="brand">
                     <span class="brand-crest" aria-hidden="true">&#9733;</span>
                     <span class="brand-text">
                         <span class="brand-name">Willington Future Schools</span>
@@ -547,7 +516,7 @@
                 </a>
                 <ul class="page-links">
                     <li><a href="main.html">Schools Guide</a></li>
-                    <li><a href="index.html">Sign in</a></li>
+                    <li><a href="my-shortlist.html">My Shortlist</a></li>
                 </ul>
             </div>
         </div>
@@ -562,7 +531,7 @@
     <main class="container">
         <div class="form-section policy">
             <h2>Privacy Notice</h2>
-            <p><strong>Last updated:</strong> 5 December 2026</p>
+            <p><strong>Last updated:</strong> 30 December 2026</p>
 
             <h3>Who we are</h3>
             <p>This site is provided for Willington families by Willington School Foundation Limited, Worcester Road, Wimbledon, London SW19 7QQ (&ldquo;the school&rdquo;, &ldquo;we&rdquo;). Company registration number 708188; registered charity number 312733. The school is the data controller for the information described here.</p>
@@ -573,34 +542,34 @@
             <div class="table-wrap">
             <table>
                 <tr><th>When</th><th>What</th><th>Why</th><th>Where it is kept</th></tr>
-                <tr><td>Your account</td><td>Your name and email address</td><td>So you can sign in on any device, and so we can send you account emails (confirming your address, resetting your password)</td><td>Netlify Identity, on the school&#39;s Netlify account</td></tr>
-                <tr><td>Family password</td><td>A cookie (<code>wfs_access</code>) showing this device has entered the family password</td><td>To keep the guide private to Willington families. It is strictly necessary, so no consent banner is needed</td><td>On your device for up to 180 days</td></tr>
-                <tr><td>Your password</td><td>A scrambled (hashed) version of your password</td><td>To sign you in</td><td>Netlify Identity. Nobody at the school can see your password</td></tr>
-                <tr><td>Signed in</td><td>A sign-in token saved in your browser</td><td>To keep you signed in on that device. It is strictly necessary, so no consent banner is needed</td><td>On your device until you sign out</td></tr>
-                <tr><td>Your shortlist and notes</td><td>Schools you save and any notes you write</td><td>So you can plan and compare schools, and see the same list on all your devices</td><td>Saved with your account on Netlify, and a copy in your browser while you are signed in. It is used only to show the list back to you</td></tr>
-                <tr><td>&ldquo;Email to myself&rdquo;</td><td>Your email address and the shortlist you choose to send</td><td>To send the list to your inbox</td><td>Passed to our email service, EmailJS, to deliver the message</td></tr>
+                <tr><td>Your account, if you choose to sign in</td><td>Your email address. We do not ask for your name or a password</td><td>To send you a sign-in code and show your list on all your devices</td><td>In our database, run by Supabase in London</td></tr>
+                <tr><td>Your shortlist and notes</td><td>Schools you save and any notes you write</td><td>So you can plan and compare schools. We use it only to show the list back to you</td><td>In your browser and, if you sign in, in the same database</td></tr>
+                <tr><td>Staying signed in</td><td>Two cookies (<code>wfs_token</code> and <code>wfs_refresh</code>)</td><td>To keep you signed in on that device. They are strictly necessary, so no consent banner is needed</td><td>On your device until you sign out, or for up to 400 days after your last visit</td></tr>
                 <tr><td>Reference form</td><td>Your name and email, your child&#39;s name and year group, schools you are applying to, and the interests and achievements you choose to tell us</td><td>To write accurate senior school references for your child</td><td>Sent to the school via Netlify Forms</td></tr>
             </table>
             </div>
-            <p>We ask you not to put medical, health or special educational needs information into any form on this site.</p>
+            <p>We ask you not to put medical, health or special educational needs information into any form on this site, and to leave names out of your shortlist notes.</p>
 
             <h3>Our legal basis</h3>
             <p>We use this information because it is necessary for the school&#39;s legitimate interests in supporting your child&#39;s move to senior school, including writing accurate references, as described in the school&#39;s main Privacy Notice. Ticking the box on the reference form confirms you have read this notice; it is not the legal basis we rely on. You do not have to use the site or complete the reference form; you can give the same information to the Head in person instead.</p>
 
             <h3>Who else handles it</h3>
             <ul>
-                <li><strong>Netlify</strong>: hosts this site, receives form submissions for the school, and stores parent accounts and saved shortlists.</li>
-                <li><strong>EmailJS</strong>: sends the &ldquo;Email to myself&rdquo; message.</li>
+                <li><strong>Netlify</strong>: hosts this site, receives form submissions for the school. It also handles each request to the site, so its logs include visitors&#39; IP addresses.</li>
+                <li><strong>Supabase</strong>: stores the school listings, parents&#39; email addresses and saved shortlists, in London.</li>
+                <li><strong>EmailJS</strong>: sends the sign-in codes, so it handles your email address and the code. It may keep a record of each of these emails for up to 30 days, on servers in the United States. It works under its own <a href="https://www.emailjs.com/legal/data-protection-agreement/" target="_blank" rel="noopener noreferrer">data processing agreement</a>.</li>
+                <li><strong>The school&#39;s email system</strong>: the codes are sent from a Willington School mailbox, which may keep a copy of each email sent.</li>
                 <li><strong>Google Fonts</strong>: supplies the typefaces, which means your browser&#39;s IP address is seen by Google when a page loads.</li>
             </ul>
-            <p>Netlify and EmailJS process data only on our instructions, under their published data processing agreements. Both may store it in the United States: Netlify is based there, and EmailJS (EmailJS Pte. Ltd., Singapore) runs its servers there. These transfers are protected by the European Commission&#39;s Standard Contractual Clauses together with the UK International Data Transfer Addendum. Netlify is also certified under the EU&ndash;US Data Privacy Framework. You can read their terms: <a href="https://www.netlify.com/pdf/netlify-dpa.pdf" target="_blank" rel="noopener noreferrer">Netlify data processing agreement</a>, <a href="https://www.emailjs.com/legal/data-protection-agreement/" target="_blank" rel="noopener noreferrer">EmailJS data protection agreement</a>.</p>
+            <p>Netlify processes data only on our instructions, under its published data processing agreement. It may store it in the United States, where it is based. These transfers are protected by the European Commission&#39;s Standard Contractual Clauses together with the UK International Data Transfer Addendum, and Netlify is also certified under the EU&ndash;US Data Privacy Framework. You can read the <a href="https://www.netlify.com/pdf/netlify-dpa.pdf" target="_blank" rel="noopener noreferrer">Netlify data processing agreement</a>. Supabase stores accounts and shortlists in London, under its own <a href="https://supabase.com/legal/dpa" target="_blank" rel="noopener noreferrer">data processing agreement</a>.</p>
+            <p>If you use the Email button on your shortlist, it opens your own email app. The message does not pass through us.</p>
             <p>We do not sell your data or use it for marketing.</p>
 
             <h3>How long we keep it</h3>
-            <p>Reference form answers and registration details are kept until the end of the summer term in which your child leaves Willington (the end of Year 6), then deleted. The school&#39;s wider records follow its retention policy, which is based on the ISBA Retention of Records Guidelines. Your account and saved shortlist are kept until you delete them, or until the end of the summer term in which your child leaves Willington, whichever comes first. You can delete your account at any time with the &ldquo;Delete my account&rdquo; link on the My Shortlist page; this removes your login and saved shortlist straight away.</p>
+            <p>Reference form answers are kept until the end of the summer term in which your child leaves Willington (the end of Year 6), then deleted. The school&#39;s wider records follow its retention policy, which is based on the ISBA Retention of Records Guidelines. Your account and saved shortlist are deleted if you have not used them for 18 months. You can delete them sooner at any time with &ldquo;Delete my account&rdquo; on the My Shortlist page. An email address that is typed in but never confirmed with a code is deleted within three days.</p>
 
             <h3>Shared or public computers</h3>
-            <p>Please sign out when you finish on a shared computer. Signing out removes your sign-in and the copy of your shortlist from that device; your shortlist stays safe in your account.</p>
+            <p>On a shared computer, choose &ldquo;Sign out&rdquo; on the My Shortlist page when you finish. This clears your list from that computer; it stays safe in your account.</p>
 
             <h3>Your rights</h3>
             <p>You can ask to see, correct or delete the information the school holds about you or your child, or object to how it is used. Please put your request in writing to the Bursar at <a href="mailto:bursar@willingtonschool.co.uk">bursar@willingtonschool.co.uk</a>. If you are unhappy with how your request is handled, please use the school&#39;s complaints procedure first. You can also complain to the Information Commissioner&#39;s Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">ico.org.uk</a>.</p>

@@ -75,35 +75,6 @@
             gap: 1rem;
         }
 
-        .user-section {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .welcome-text {
-            color: #F3E6E8;
-            font-size: 0.85rem;
-        }
-
-        .logout-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            color: #fff;
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            cursor: pointer;
-            padding: 0.35rem 0.9rem;
-            border-radius: 3px;
-            transition: background 0.2s ease;
-        }
-
-        .logout-btn:hover {
-            background: rgba(255, 255, 255, 0.12);
-        }
-
         .mainbar-inner {
             max-width: 1200px;
             margin: 0 auto;
@@ -313,9 +284,7 @@
         @media (max-width: 768px) {
             .topbar-inner { padding: 0.45rem 1rem; }
             .topbar-label { display: none; }
-            .user-section { width: 100%; justify-content: space-between; }
-
-            .mainbar-inner { padding: 0.8rem 1rem 0.6rem; }
+                .mainbar-inner { padding: 0.8rem 1rem 0.6rem; }
             .brand-crest { width: 38px; height: 38px; font-size: 1.05rem; }
             .brand-name { font-size: 1.1rem; }
             .brand-sub { font-size: 0.6rem; letter-spacing: 2px; }
@@ -825,7 +794,7 @@
         }
         .footer-links a { color: #E6DDD4; }
     </style>
-    <script src="/assets/auth.js" defer></script>
+    <script src="/assets/shortlist.js"></script>
     <link rel="stylesheet" href="/assets/mobile.css">
     <script src="/assets/mobile.js"></script>
 </head>
@@ -833,11 +802,7 @@
     <nav>
         <div class="topbar">
             <div class="topbar-inner">
-                <span class="topbar-label">Willington Prep &middot; Members&#39; area</span>
-                <div class="user-section">
-                    <span class="welcome-text" id="welcomeText"></span>
-                    <button class="logout-btn" onclick="handleLogout()" aria-label="Logout">Log out</button>
-                </div>
+                <span class="topbar-label">Willington Prep &middot; For Willington families</span>
             </div>
         </div>
         <div class="mainbar">
@@ -1231,12 +1196,17 @@
             <div class="faq-section">
                 <div class="faq-item">
                     <div class="faq-question">Can I access my shortlist on multiple devices?</div>
-                    <div class="faq-answer">Yes. Your shortlist is saved to your account, so sign in with the same email and password on any phone, tablet or computer and your list and notes will be there.</div>
+                    <div class="faq-answer">Yes. Open My Shortlist on each device and sign in with the same email address. There is no password: we email you a code, and you stay signed in.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How do I share my list with my partner?</div>
+                    <div class="faq-answer">Use the Email button on My Shortlist to send your list and notes to your partner. They do not need to sign in to read it. If you both want to change the list, sign in with the same email address on both phones; whoever has that inbox will need to pass on the code.</div>
                 </div>
 
                 <div class="faq-item">
                     <div class="faq-question">What happens if I clear my browser data?</div>
-                    <div class="faq-answer">Your shortlist is saved to your account, so you won&#39;t lose it. You will need to enter the family password and sign in again.</div>
+                    <div class="faq-answer">If you have signed in, your list is safe in your account: sign in again and it will be there. If you have not signed in, your list is only in that browser and will be lost.</div>
                 </div>
 
                 <div class="faq-item">
@@ -1291,7 +1261,7 @@
             <div class="tip-box important">
                 <h4>Important Reminders</h4>
                 <ul>
-                    <li><strong>One account, every device:</strong> Sign in anywhere and your shortlist follows you. Sign out on shared computers</li>
+                    <li><strong>One login, every device:</strong> Sign in with your email address and your shortlist follows you. Sign out on shared computers</li>
                     <li><strong>Check school websites:</strong> Always verify details on the school&#39;s official site</li>
                     <li><strong>Attend open days:</strong> Nothing replaces visiting schools in person</li>
                     <li><strong>Ask questions:</strong> Contact Willington staff if you need guidance</li>
@@ -1313,20 +1283,5 @@
         <p class="copyright">&copy; Keith Brown 2026</p>
     </footer>
 
-    <script>
-        // Check authentication
-        window.addEventListener('DOMContentLoaded', function() {
-            WFSAuth.requireSignIn().then(function (sessionData) {
-                const welcomeText = document.getElementById('welcomeText');
-                if (sessionData.name && welcomeText) {
-                    welcomeText.textContent = 'Welcome, ' + String(sessionData.name).split(' ')[0];
-                }
-            });
-        });
-
-        function handleLogout() {
-            WFSAuth.logout();
-        }
-    </script>
 </body>
 </html>

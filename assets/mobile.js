@@ -85,9 +85,8 @@
             ['how-to-use.html', 'How to use this site'],
             ['privacy.html', 'Privacy notice']
         ].map(function (l) { return '<li><a href="' + l[0] + '" data-close>' + l[1] + '</a></li>'; }).join('') +
-            '</ul><button type="button" class="m-row" data-logout>Log out</button>' +
+            '</ul>' +
             '<button type="button" class="m-cancel" data-close>Close</button>');
-        moreSheet.querySelector('[data-logout]').addEventListener('click', function () { window.WFSAuth.logout(); });
         bar.querySelector('[data-tab="more"]').addEventListener('click', function () { moreSheet.showModal(); });
     }
 
@@ -103,14 +102,7 @@
     }
 
     function showCount() {
-        var n = 0;
-        try {
-            var session = JSON.parse(sessionStorage.getItem('willington_session') || 'null');
-            var list = session && JSON.parse(localStorage.getItem('willington_shortlists') || '{}')[session.email];
-            ['aspirational', 'realistic', 'backup'].forEach(function (k) {
-                if (list && Array.isArray(list[k])) n += list[k].length;
-            });
-        } catch (e) { /* no count */ }
+        var n = window.WFSList.count();
         var badge = document.querySelector('.m-count');
         var row = document.querySelector('.m-mylist small');
         if (row) row.textContent = n ? n + ' saved' : 'No schools saved yet';
@@ -325,7 +317,7 @@
             '<p>It opens full screen from its own icon, like an app.</p><ol>' + (ios ?
                 '<li>Tap your browser\u2019s <strong>Share</strong> button. It may be inside the <strong>\u2022\u2022\u2022</strong> menu.</li><li>Choose <strong>Add to Home Screen</strong>.</li>' :
                 '<li>Open your browser\u2019s menu.</li><li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>') +
-            '<li>Open it from the new icon. You may need to enter the family password and sign in once more.</li></ol>' +
+            '<li>Open it from the new icon. If your list is not there, open <strong>My list</strong> and sign in with a code once.</li></ol>' +
             '<button type="button" class="m-cancel" data-close>Close</button>');
         var add = function () {
             var btn = el('<button type="button" class="m-row m-add">Add to home screen</button>');

@@ -75,35 +75,6 @@
             gap: 1rem;
         }
 
-        .user-section {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .welcome-text {
-            color: #F3E6E8;
-            font-size: 0.85rem;
-        }
-
-        .logout-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            color: #fff;
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            cursor: pointer;
-            padding: 0.35rem 0.9rem;
-            border-radius: 3px;
-            transition: background 0.2s ease;
-        }
-
-        .logout-btn:hover {
-            background: rgba(255, 255, 255, 0.12);
-        }
-
         .mainbar-inner {
             max-width: 1200px;
             margin: 0 auto;
@@ -313,9 +284,7 @@
         @media (max-width: 768px) {
             .topbar-inner { padding: 0.45rem 1rem; }
             .topbar-label { display: none; }
-            .user-section { width: 100%; justify-content: space-between; }
-
-            .mainbar-inner { padding: 0.8rem 1rem 0.6rem; }
+                .mainbar-inner { padding: 0.8rem 1rem 0.6rem; }
             .brand-crest { width: 38px; height: 38px; font-size: 1.05rem; }
             .brand-name { font-size: 1.1rem; }
             .brand-sub { font-size: 0.6rem; letter-spacing: 2px; }
@@ -618,65 +587,35 @@
 
         .saved-note strong { color: var(--burgundy); }
 
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(31, 26, 23, 0.55);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
+        .account-card {
             background: #fff;
-            border-top: 3px solid var(--red);
-            padding: 2rem;
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--gold);
             border-radius: 4px;
-            max-width: 560px;
-            width: 90%;
-            max-height: 85vh;
-            overflow-y: auto;
-            box-shadow: 0 20px 60px rgba(31, 26, 23, 0.3);
+            padding: 1.5rem;
+            margin: 2rem 0;
         }
 
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .modal-header h3 {
+        .account-card h2 {
             font-family: var(--serif);
             font-weight: 400;
-            color: var(--ink);
-            font-size: 1.6rem;
-        }
-
-        .close-modal {
-            width: 40px;
-            height: 40px;
-            background: transparent;
-            border: 1px solid var(--line-strong);
-            border-radius: 50%;
             font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--muted);
-            line-height: 1;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
         }
 
-        .close-modal:hover {
-            color: var(--burgundy);
-            border-color: var(--burgundy);
-        }
+        .account-card p { line-height: 1.6; margin-bottom: 1rem; max-width: 44rem; }
+        .account-card label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+        .account-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1rem; max-width: 34rem; }
+        .account-row input { flex: 1 1 14rem; min-width: 0; font-size: 16px; font-family: inherit; padding: 0.7rem; border: 1px solid #CFC4BA; border-radius: 3px; }
+        .account-card .account-small { font-size: 0.88rem; color: #5A4F4A; margin-bottom: 0; }
+        .text-btn { background: none; border: 0; padding: 0.5rem 0; font: inherit; color: var(--burgundy); text-decoration: underline; cursor: pointer; }
+        .sign-in-prompt { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 4px; padding: 0.9rem 1.1rem; margin-bottom: 1rem; }
+        .sign-in-prompt a { font-weight: 700; color: var(--burgundy); }
+        .account-status { font-weight: 700; color: var(--burgundy); }
+        .account-card .account-status { margin: 1rem 0 0; }
+        .account-status:empty { display: none; }
+        [hidden] { display: none !important; }
 
         .form-group {
             margin-bottom: 1.25rem;
@@ -779,14 +718,7 @@
         }
         .footer-links a { color: #E6DDD4; }
     </style>
-    <!-- EmailJS SDK -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
-    <script type="text/javascript">
-        (function(){
-            emailjs.init("nTds_P0AlSGS9L0MK");
-        })();
-    </script>
-    <script src="/assets/auth.js" defer></script>
+    <script src="/assets/shortlist.js"></script>
     <link rel="stylesheet" href="/assets/mobile.css">
     <script src="/assets/mobile.js"></script>
 </head>
@@ -794,11 +726,7 @@
     <nav>
         <div class="topbar">
             <div class="topbar-inner">
-                <span class="topbar-label">Willington Prep &middot; Members&#39; area</span>
-                <div class="user-section">
-                    <span class="welcome-text" id="welcomeText"></span>
-                    <button class="logout-btn" onclick="handleLogout()" aria-label="Logout">Log out</button>
-                </div>
+                <span class="topbar-label">Willington Prep &middot; For Willington families</span>
             </div>
         </div>
         <div class="mainbar">
@@ -827,6 +755,7 @@
     </header>
 
     <main class="container">
+        <p id="signInPrompt" class="sign-in-prompt" hidden><a href="#accountTitle">Sign in</a> to keep your list on all your devices.</p>
         <div class="action-bar">
             <div class="stats">
                 <div class="stat-item">
@@ -844,7 +773,7 @@
             </div>
             <div class="action-buttons">
                 <button class="action-btn secondary" onclick="openPrintableView()">Print<span class="d-only"> View</span></button>
-                <button class="action-btn" onclick="openEmailModal()">Email<span class="d-only"> to Myself</span></button>
+                <button class="action-btn" onclick="emailList()">Email<span class="d-only"> My List</span></button>
                 <button class="action-btn secondary" onclick="clearAllLists()">Clear All</button>
             </div>
         </div>
@@ -870,103 +799,54 @@
             <h2>Backup Schools</h2>
             <div id="backupItems"></div>
         </div>
+
+        <p id="listStatus" class="account-status" role="status"></p>
+
+        <section class="account-card" aria-labelledby="accountTitle">
+            <h2 id="accountTitle">Keep your list</h2>
+            <div id="signedOut">
+                <p>Sign in to see your list on your phone, tablet and computer. There is no password: we email you a code, and you stay signed in on this device.</p>
+                <form id="emailForm">
+                    <label for="signInEmail">Your email address</label>
+                    <div class="account-row">
+                        <input type="email" id="signInEmail" autocomplete="email" required maxlength="200">
+                        <button type="submit" class="action-btn">Email me a code</button>
+                    </div>
+                </form>
+                <form id="codeForm" hidden>
+                    <label for="signInCode">Code from the email to <span id="codeSentTo"></span></label>
+                    <div class="account-row">
+                        <input type="text" id="signInCode" inputmode="numeric" autocomplete="one-time-code" required maxlength="20">
+                        <button type="submit" class="action-btn">Sign in</button>
+                    </div>
+                    <p><button type="button" class="text-btn" id="startAgain">Use a different address or send a new code</button></p>
+                </form>
+                <p class="account-small">We keep only your email address and your list. See our <a href="privacy.html">privacy notice</a>.</p>
+            </div>
+            <div id="signedIn" hidden>
+                <p>You are signed in as <strong id="accountEmail"></strong>. Your list is saved to your account. To share it, use <strong>Email</strong> at the top of this page.</p>
+                <div class="account-row">
+                    <button type="button" class="action-btn secondary" id="signOut">Sign out</button>
+                    <button type="button" class="text-btn" id="deleteAccount">Delete my account</button>
+                </div>
+            </div>
+            <p id="accountStatus" class="account-status" role="status"></p>
+        </section>
     </main>
-
-    <!-- Email Modal -->
-    <div id="emailModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Email My List</h3>
-                <button class="close-modal" onclick="closeEmailModal()" aria-label="Close">&times;</button>
-            </div>
-
-            <div id="emailSuccess" class="success-message">
-                Email sent successfully! Check your inbox.
-            </div>
-
-            <form name="shortlist-email" onsubmit="handleEmailSubmit(event)">
-
-                <div class="form-group">
-                    <label for="email-address">Your Email Address</label>
-                    <input type="email" id="email-address" name="email-address" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="email-subject">Subject</label>
-                    <input type="text" id="email-subject" name="subject" value="My School Shortlist" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="email-message">Additional Notes (Optional)</label>
-                    <textarea id="email-message" name="message" placeholder="Add any notes you'd like to include in the email..."></textarea>
-                </div>
-
-
-                <button type="submit" class="action-btn" style="width: 100%;">Send Email</button>
-            </form>
-        </div>
-    </div>
-
 
     <footer>
         <p>My School Shortlist - Willington Prep Future Schools</p>
-        <p class="footer-links"><a href="privacy.html">Privacy notice</a> &middot; <a href="#" onclick="deleteMyAccount(event)">Delete my account</a></p>
+        <p class="footer-links"><a href="privacy.html">Privacy notice</a></p>
         <p class="copyright">&copy; Keith Brown 2026</p>
     </footer>
 
     <script>
-        // Check authentication
-        window.addEventListener('DOMContentLoaded', function() {
-            WFSAuth.requireSignIn().then(function (sessionData) {
-                const welcomeText = document.getElementById('welcomeText');
-                if (sessionData.name && welcomeText) {
-                    welcomeText.textContent = 'Welcome, ' + String(sessionData.name).split(' ')[0];
-                }
-                loadShortlists();
-                WFSAuth.syncShortlist().then(function (changed) {
-                    if (changed) loadShortlists();
-                });
-            });
-        });
-
-        function handleLogout() {
-            WFSAuth.logout();
-        }
-
-        function getShortlistData() {
-            const session = sessionStorage.getItem('willington_session');
-            if (!session) return { aspirational: [], realistic: [], backup: [] };
-
-            const sessionData = JSON.parse(session);
-            const email = sessionData.email;
-
-            const allShortlists = JSON.parse(localStorage.getItem('willington_shortlists') || '{}');
-            const raw = allShortlists[email] || {};
-            // Defensive: coerce whatever shape is already stored (legacy/corrupt data)
-            // into the well-formed shape every caller expects, so a bad value on one
-            // field can never crash .some()/.filter()/.length elsewhere.
-            return {
-                aspirational: Array.isArray(raw.aspirational) ? raw.aspirational : [],
-                realistic: Array.isArray(raw.realistic) ? raw.realistic : [],
-                backup: Array.isArray(raw.backup) ? raw.backup : []
-            };
-        }
-
-        function saveShortlistData(data) {
-            const session = sessionStorage.getItem('willington_session');
-            if (!session) return;
-
-            const sessionData = JSON.parse(session);
-            const email = sessionData.email;
-
-            const allShortlists = JSON.parse(localStorage.getItem('willington_shortlists') || '{}');
-            allShortlists[email] = data;
-            localStorage.setItem('willington_shortlists', JSON.stringify(allShortlists));
-            if (window.WFSAuth) WFSAuth.shortlistChanged();
-        }
+        function getShortlistData() { return WFSList.get(); }
+        function saveShortlistData(data) { WFSList.save(data); }
 
         function loadShortlists() {
             const data = getShortlistData();
+            drawn = data;
 
             const aspirationalCount = data.aspirational.length;
             const realisticCount = data.realistic.length;
@@ -1067,10 +947,26 @@
             });
         }
 
+        // Buttons know a school by its place in the list as last drawn. Look it up by name,
+        // in case the list has changed on another device since.
+        var drawn = { aspirational: [], realistic: [], backup: [] };
+
+        function find(data, listType, index) {
+            const name = drawn[listType][index].name;
+            for (const list of ['aspirational', 'realistic', 'backup']) {
+                const i = data[list].findIndex(s => s.name === name);
+                if (i !== -1) return { list: list, index: i };
+            }
+            alert('This school is no longer on your list.');
+            loadShortlists();
+            return null;
+        }
+
         function moveSchool(fromList, index, toList) {
             const data = getShortlistData();
-            const school = data[fromList].splice(index, 1)[0];
-            data[toList].push(school);
+            const at = find(data, fromList, index);
+            if (!at) return;
+            data[toList].push(data[at.list].splice(at.index, 1)[0]);
             saveShortlistData(data);
             loadShortlists();
         }
@@ -1078,7 +974,9 @@
         function removeSchool(listType, index) {
             if (confirm('Are you sure you want to remove this school from your list?')) {
                 const data = getShortlistData();
-                data[listType].splice(index, 1);
+                const at = find(data, listType, index);
+                if (!at) return;
+                data[at.list].splice(at.index, 1);
                 saveShortlistData(data);
                 loadShortlists();
             }
@@ -1087,12 +985,16 @@
         function toggleNoteEditor(listType, index) {
             const editor = document.getElementById(`note-editor-${listType}-${index}`);
             editor.style.display = editor.style.display === 'none' ? 'block' : 'none';
+            if (editor.style.display === 'none') loadShortlists();
         }
 
         function saveNote(listType, index) {
             const noteText = document.getElementById(`note-text-${listType}-${index}`).value;
             const data = getShortlistData();
-            data[listType][index].note = noteText;
+            const at = find(data, listType, index);
+            if (!at) return;
+            data[at.list][at.index].note = noteText;
+            document.getElementById(`note-editor-${listType}-${index}`).style.display = 'none';
             saveShortlistData(data);
             loadShortlists();
         }
@@ -1102,17 +1004,6 @@
                 saveShortlistData({ aspirational: [], realistic: [], backup: [] });
                 loadShortlists();
             }
-        }
-
-        function deleteMyAccount(event) {
-            event.preventDefault();
-            if (!confirm('Delete your account and your saved shortlist from every device? This cannot be undone.')) return;
-            WFSAuth.deleteAccount().then(function () {
-                alert('Your account and shortlist have been deleted.');
-                window.location.href = 'index.html';
-            }).catch(function (err) {
-                alert(err.message || 'Sorry, we could not delete your account. Please contact the school office.');
-            });
         }
 
         function openPrintableView() {
@@ -1256,155 +1147,118 @@
             }, 250);
         }
 
-        function openEmailModal() {
+        function shortlistText() {
             const data = getShortlistData();
-            if (data.aspirational.length === 0 && data.realistic.length === 0 && data.backup.length === 0) {
+            let text = 'MY SCHOOL SHORTLIST\n';
+            [['aspirational', 'Aspirational schools'], ['realistic', 'Realistic schools'], ['backup', 'Backup schools']].forEach(([key, title]) => {
+                if (!data[key].length) return;
+                text += '\n' + title.toUpperCase() + '\n';
+                data[key].forEach((school, i) => {
+                    text += `${i + 1}. ${school.name}\n   ${school.url}\n`;
+                    if (school.note) text += `   Notes: ${school.note}\n`;
+                });
+            });
+            return text;
+        }
+
+        // Opens the parent's own email app, so the list does not pass through any other service.
+        function emailList() {
+            if (!WFSList.count()) {
                 alert('Your list is empty. Add some schools first!');
                 return;
             }
-
-            // Pre-fill email from session
-            const session = sessionStorage.getItem('willington_session');
-            if (session) {
-                const sessionData = JSON.parse(session);
-                document.getElementById('email-address').value = sessionData.email || '';
-            }
-
-            document.getElementById('emailModal').classList.add('active');
+            const text = shortlistText();
+            const mail = body => { location.href = 'mailto:?subject=' + encodeURIComponent('My School Shortlist') + '&body=' + encodeURIComponent(body); };
+            // Some email apps cut off a message this long, so put the list on the clipboard instead.
+            if (encodeURIComponent(text).length < 1800) return mail(text);
+            copy(text).then(() => {
+                say('listStatus', 'Your list is copied. Paste it into the email that opens.');
+                mail('(Paste your list here)');
+            }, () => mail(text));
         }
 
-        function closeEmailModal() {
-            document.getElementById('emailModal').classList.remove('active');
-            document.getElementById('emailSuccess').classList.remove('active');
+        // ============================================
+        // SIGNING IN
+        // ============================================
+
+        const $ = id => document.getElementById(id);
+        const say = (id, text) => { $(id).textContent = text; };
+        let codeEmail = '';
+
+        function copy(text) {
+            return navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject(new Error('no clipboard'));
         }
 
-        function handleEmailSubmit(event) {
+        function showAccount() {
+            const email = WFSList.email();
+            $('signedIn').hidden = !email;
+            $('signedOut').hidden = $('signInPrompt').hidden = !!email;
+            say('accountTitle', email ? 'Your account' : 'Keep your list');
+            say('accountEmail', email || '');
+            say('listStatus', WFSList.unsent() && WFSList.problem() ? 'Your latest changes are saved on this device but not in your account yet. We will keep trying.' : '');
+        }
+
+        function showCodeForm(on) {
+            $('emailForm').hidden = on;
+            $('codeForm').hidden = !on;
+            $('codeForm').reset();
+            $(on ? 'signInCode' : 'signInEmail').focus();
+        }
+
+        // Runs one request with its button switched off, and shows any problem.
+        function during(button, work) {
+            button.disabled = true;
+            say('accountStatus', 'Please wait...');
+            return work().then(text => say('accountStatus', text), err => say('accountStatus', err.message))
+                .then(() => { button.disabled = false; });
+        }
+
+        $('emailForm').addEventListener('submit', event => {
             event.preventDefault();
+            codeEmail = $('signInEmail').value.trim();
+            during(event.submitter || event.target.querySelector('button'), () => WFSList.sendCode(codeEmail).then(() => {
+                say('codeSentTo', codeEmail);
+                showCodeForm(true);
+                return 'We have sent you a code. It can take a minute to arrive. Check your spam folder if you cannot see it.';
+            }));
+        });
 
-            const data = getShortlistData();
+        $('codeForm').addEventListener('submit', event => {
+            event.preventDefault();
+            during(event.submitter || event.target.querySelector('button'), () => WFSList.signIn(codeEmail, $('signInCode').value).then(() => {
+                showCodeForm(false);
+                return 'You are signed in, and will stay signed in on this device.';
+            }));
+        });
 
-            // Check if there are any schools
-            if (data.aspirational.length === 0 && data.realistic.length === 0 && data.backup.length === 0) {
-                alert('Your list is empty. Please add some schools first.');
-                return;
-            }
+        $('signInPrompt').querySelector('a').addEventListener('click', event => {
+            event.preventDefault();
+            const box = $($('codeForm').hidden ? 'signInEmail' : 'signInCode');
+            box.scrollIntoView({ block: 'center' });
+            box.focus({ preventScroll: true });
+        });
+        $('startAgain').addEventListener('click', () => { say('accountStatus', ''); showCodeForm(false); });
 
-            // Get form values
-            const form = event.target;
-            const userEmail = document.getElementById('email-address').value;
-            const subject = document.getElementById('email-subject').value;
-            const additionalMessage = document.getElementById('email-message').value;
+        $('signOut').addEventListener('click', event => {
+            if (WFSList.unsent() && !confirm('Some changes are not in your account yet and will be lost. Sign out anyway?')) return;
+            during(event.target, () => WFSList.signOut().then(() => 'You are signed out. Your list is safe in your account.'));
+        });
 
-            // Format the shortlist data as readable text
-            let shortlistText = '\n\n=== MY SCHOOL SHORTLIST ===\n\n';
+        $('deleteAccount').addEventListener('click', event => {
+            if (!confirm('Delete your account and your shortlist? This cannot be undone.')) return;
+            during(event.target, () => WFSList.remove().then(() => 'Your account and shortlist have been deleted.'));
+        });
 
-            if (data.aspirational.length > 0) {
-                shortlistText += '--- ASPIRATIONAL SCHOOLS ---\n\n';
-                data.aspirational.forEach((school, i) => {
-                    shortlistText += `${i + 1}. ${school.name}\n`;
-                    shortlistText += `   URL: ${school.url}\n`;
-                    shortlistText += `   Categories: ${school.badges.join(', ')}\n`;
-                    if (school.note) {
-                        shortlistText += `   Notes: ${school.note}\n`;
-                    }
-                    shortlistText += '\n';
-                });
-            }
-
-            if (data.realistic.length > 0) {
-                shortlistText += '\n--- REALISTIC SCHOOLS ---\n\n';
-                data.realistic.forEach((school, i) => {
-                    shortlistText += `${i + 1}. ${school.name}\n`;
-                    shortlistText += `   URL: ${school.url}\n`;
-                    shortlistText += `   Categories: ${school.badges.join(', ')}\n`;
-                    if (school.note) {
-                        shortlistText += `   Notes: ${school.note}\n`;
-                    }
-                    shortlistText += '\n';
-                });
-            }
-
-            if (data.backup.length > 0) {
-                shortlistText += '\n--- BACKUP SCHOOLS ---\n\n';
-                data.backup.forEach((school, i) => {
-                    shortlistText += `${i + 1}. ${school.name}\n`;
-                    shortlistText += `   URL: ${school.url}\n`;
-                    shortlistText += `   Categories: ${school.badges.join(', ')}\n`;
-                    if (school.note) {
-                        shortlistText += `   Notes: ${school.note}\n`;
-                    }
-                    shortlistText += '\n';
-                });
-            }
-
-            // Prepare template parameters for EmailJS
-            const templateParams = {
-                to_email: userEmail,
-                subject: subject,
-                message: additionalMessage || 'Here is your saved school shortlist.',
-                shortlist_data: shortlistText
-            };
-
-            // Debug logging
-            console.log('Sending email with parameters:', {
-                service: 'service_av9onas',
-                template: 'template_idowadb',
-                to: userEmail,
-                subject: subject
-            });
-
-            // Show sending indicator
-            const submitBtn = form.querySelector('button[type="submit"]');
-            const originalBtnText = submitBtn.textContent;
-            submitBtn.textContent = 'Sending...';
-            submitBtn.disabled = true;
-
-            // Send email via EmailJS
-            emailjs.send('service_av9onas', 'template_idowadb', templateParams)
-                .then(function(response) {
-                    console.log('SUCCESS!', response.status, response.text);
-
-
-
-                    // Show success message
-                    document.getElementById('emailSuccess').classList.add('active');
-                    form.reset();
-                    submitBtn.textContent = originalBtnText;
-                    submitBtn.disabled = false;
-
-                    setTimeout(() => {
-                        closeEmailModal();
-                    }, 3000);
-                }, function(error) {
-                    console.error('EmailJS FAILED...', error);
-
-                    // Detailed error message
-                    let errorMsg = 'There was an error sending the email.\n\n';
-
-                    if (error.text) {
-                        errorMsg += 'Error details: ' + error.text + '\n\n';
-                    }
-
-                    if (error.status === 400) {
-                        errorMsg += 'This might be a template configuration issue.\nPlease check:\n';
-                        errorMsg += '1. Template ID is correct\n';
-                        errorMsg += '2. Template "To Email" field is set to: {{to_email}}\n';
-                        errorMsg += '3. All template variables match (subject, message, shortlist_data)';
-                    } else if (error.status === 401) {
-                        errorMsg += 'Authentication failed. Please check your EmailJS Public Key.';
-                    } else if (error.status === 404) {
-                        errorMsg += 'Service or Template not found. Please verify:\n';
-                        errorMsg += '- Service ID: service_av9onas\n';
-                        errorMsg += '- Template ID: template_idowadb';
-                    } else {
-                        errorMsg += 'Please try again or contact support.';
-                    }
-
-                    alert(errorMsg);
-                    submitBtn.textContent = originalBtnText;
-                    submitBtn.disabled = false;
-                });
+        function refresh() {
+            showAccount();
+            // Do not redraw while someone is typing a note.
+            const typing = Array.from(document.querySelectorAll('.notes-section')).some(n => n.style.display !== 'none');
+            if (!typing) loadShortlists();
         }
+        window.addEventListener('wfs:shortlist', refresh);
+        window.addEventListener('wfs:shortlist-synced', showAccount);
+        refresh();
+
     </script>
 </body>
 </html>

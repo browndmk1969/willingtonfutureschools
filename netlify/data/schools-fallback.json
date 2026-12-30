@@ -1,0 +1,1022 @@
+[
+ {
+  "name": "Alleyn's School",
+  "section": "coed-day",
+  "website": "https://www.alleyns.org.uk",
+  "badges": "Day,Ages 4-18",
+  "search_words": "alleyns alleyn day coed dulwich",
+  "scholarship_url": "https://www.alleyns.org.uk/admissions/senior-school-scholarships/11-scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.alleyns.org.uk/admissions"
+ },
+ {
+  "name": "ArtsEd",
+  "section": "coed-day",
+  "website": "https://artsed.co.uk",
+  "badges": "Day,Ages 11-18",
+  "search_words": "artsed arts educational day coed chiswick performing arts",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": null
+ },
+ {
+  "name": "Claremont Fan Court",
+  "section": "coed-day",
+  "website": "https://www.claremontfancourt.co.uk",
+  "badges": "Day",
+  "search_words": "claremont fan court day coed esher",
+  "scholarship_url": "https://www.claremontfancourt.co.uk/admissions/scholarships/",
+  "scholarship_badges": "Academic,Music,Art,Sport,Community",
+  "admissions_url": "https://www.claremontfancourt.co.uk/admissions/admissions-welcome/"
+ },
+ {
+  "name": "Emanuel School",
+  "section": "coed-day",
+  "website": "https://www.emanuel.org.uk",
+  "badges": "Day,Ages 10-18",
+  "search_words": "emanuel day coed wandsworth battersea",
+  "scholarship_url": "https://www.emanuel.org.uk/admissions/fee-assisted-places/",
+  "scholarship_badges": "Academic,Music,Sport,Drama,Art",
+  "admissions_url": "https://www.emanuel.org.uk/admissions"
+ },
+ {
+  "name": "Ewell Castle",
+  "section": "coed-day",
+  "website": "https://www.ewellcastle.co.uk",
+  "badges": "Day",
+  "search_words": "ewell castle day coed surrey epsom",
+  "scholarship_url": "https://www.ewellcastle.co.uk/admissions-and-finance/scholarships-and-bursaries/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.ewellcastle.co.uk/admissions-and-finance/admissions-process/"
+ },
+ {
+  "name": "Fidelis College",
+  "section": "coed-day",
+  "website": "https://fidelis.org.uk",
+  "badges": "Day",
+  "search_words": "fidelis college coed day reading",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://fidelis.org.uk/admissions"
+ },
+ {
+  "name": "Hall School, Wimbledon",
+  "section": "coed-day",
+  "website": "https://hsw.co.uk",
+  "badges": "Day",
+  "search_words": "hall school wimbledon day coed",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://hsw.co.uk/admissions"
+ },
+ {
+  "name": "Harrodian School",
+  "section": "coed-day",
+  "website": "https://www.harrodian.com",
+  "badges": "Day,ISEB",
+  "search_words": "harrodian day coed iseb barnes",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.harrodian.com/admissions"
+ },
+ {
+  "name": "Ibstock Place",
+  "section": "coed-day",
+  "website": "https://www.ibstockplaceschool.co.uk",
+  "badges": "Day,ISEB",
+  "search_words": "ibstock place day coed iseb roehampton",
+  "scholarship_url": "https://www.ibstockplaceschool.co.uk/scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport,Impact Award",
+  "admissions_url": "https://www.ibstockplaceschool.co.uk/admissions"
+ },
+ {
+  "name": "Latymer Upper",
+  "section": "coed-day",
+  "website": "https://www.latymer-upper.org",
+  "badges": "Day,Ages 11-18",
+  "search_words": "latymer upper day coed hammersmith",
+  "scholarship_url": "https://www.latymer-upper.org/admissions/scholarships/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.latymer-upper.org/admissions"
+ },
+ {
+  "name": "King Alfred School",
+  "section": "coed-day",
+  "website": "https://www.kingalfred.org.uk",
+  "badges": "Day,Ages 4-18",
+  "search_words": "king alfred school day coed hampstead golders green",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": null
+ },
+ {
+  "name": "King's College",
+  "section": "coed-day",
+  "website": "https://www.kcs.org.uk",
+  "badges": "Co-ed from 2027",
+  "search_words": "kings college kcs day coed wimbledon",
+  "scholarship_url": "https://www.kcs.org.uk/admissions/senior-school/11plus",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.kcs.org.uk/admissions"
+ },
+ {
+  "name": "Kingston Grammar School",
+  "section": "coed-day",
+  "website": "https://www.kgs.org.uk",
+  "badges": "Day",
+  "search_words": "kingston grammar kgs day coed",
+  "scholarship_url": "https://www.kgs.org.uk/admissions/fees-scholarships-fee-assistance/scholarships",
+  "scholarship_badges": "Art,Music,Sport,Drama,Design Tech",
+  "admissions_url": "https://www.kgs.org.uk/admissions"
+ },
+ {
+  "name": "Kingswood House",
+  "section": "coed-day",
+  "website": "https://www.kingswoodhouse.org",
+  "badges": "Day",
+  "search_words": "kingswood house day coed epsom",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.kingswoodhouse.org/admissions"
+ },
+ {
+  "name": "Kew House",
+  "section": "coed-day",
+  "website": "https://kewhouseschool.com",
+  "badges": "Day,ISEB",
+  "search_words": "kew house day coed iseb",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://kewhouseschool.com/admissions"
+ },
+ {
+  "name": "Kneller Hall (Radnor House)",
+  "section": "coed-day",
+  "website": "https://knellerhallschool.org",
+  "badges": "Day",
+  "search_words": "kneller hall radnor house day coed twickenham",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://knellerhallschool.org/"
+ },
+ {
+  "name": "Moon Hall Reigate",
+  "section": "coed-day",
+  "website": "https://www.moonhall.co.uk",
+  "badges": "Day,SEN Specialist",
+  "search_words": "moon hall reigate day coed sen specialist",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.moonhall.co.uk/admissions"
+ },
+ {
+  "name": "Royal Russell",
+  "section": "coed-day",
+  "website": "https://www.royalrussell.co.uk",
+  "badges": "Day & Boarding",
+  "search_words": "royal russell day boarding coed croydon",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.royalrussell.co.uk/admissions"
+ },
+ {
+  "name": "Sylvia Young Theatre School",
+  "section": "coed-day",
+  "website": "https://www.syts.co.uk",
+  "badges": "Day,Ages 10-16",
+  "search_words": "sylvia young theatre school day coed marylebone performing arts",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": null
+ },
+ {
+  "name": "Thomas's College",
+  "section": "coed-day",
+  "website": "https://www.thomas-s.co.uk/thomass-college",
+  "badges": "Day",
+  "search_words": "thomas college day coed battersea thomass",
+  "scholarship_url": "https://issuu.com/thomasscollege/docs/11_13_admissions_guide_2026_v1",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.thomas-s.co.uk/admissions"
+ },
+ {
+  "name": "Trinity School",
+  "section": "coed-day",
+  "website": "https://www.trinity-school.org",
+  "badges": "Day,Fully Co-Ed from Sept 2027",
+  "search_words": "trinity school day coed croydon",
+  "scholarship_url": "https://www.trinity-school.org/admissions/fees-bursaries-scholarships/",
+  "scholarship_badges": "Academic,Music,Art,Sport,Drama,Design Tech",
+  "admissions_url": "https://www.trinity-school.org/admissions"
+ },
+ {
+  "name": "UCS, Hampstead",
+  "section": "coed-day",
+  "website": "https://www.ucs.org.uk",
+  "badges": "Day",
+  "search_words": "ucs university college hampstead day coed",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.ucs.org.uk/admissions"
+ },
+ {
+  "name": "City of London School for Girls",
+  "section": "girls-day",
+  "website": "https://www.clsg.org.uk",
+  "badges": "Girls,Day",
+  "search_words": "city london girls clsg day barbican",
+  "scholarship_url": "https://www.clsg.org.uk/admissions/scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.clsg.org.uk/admissions"
+ },
+ {
+  "name": "Francis Holland School, Sloane Square",
+  "section": "girls-day",
+  "website": "https://www.fhs-sw1.org.uk",
+  "badges": "Girls,Day,Ages 11-18",
+  "search_words": "francis holland sloane square day girls chelsea westminster",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": null
+ },
+ {
+  "name": "Godolphin and Latymer",
+  "section": "girls-day",
+  "website": "https://www.godolphinandlatymer.com",
+  "badges": "Girls,Day",
+  "search_words": "godolphin latymer day girls hammersmith",
+  "scholarship_url": "https://www.godolphinandlatymer.com/admissions/scholarships/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.godolphinandlatymer.com/admissions"
+ },
+ {
+  "name": "Lady Eleanor Holles",
+  "section": "girls-day",
+  "website": "https://www.lehs.org.uk",
+  "badges": "Girls,Day,ISEB",
+  "search_words": "lady eleanor holles lehs day girls iseb hampton",
+  "scholarship_url": "https://www.lehs.org.uk/admissions/scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.lehs.org.uk/admissions"
+ },
+ {
+  "name": "James Allen's Girls School (JAGS)",
+  "section": "girls-day",
+  "website": "https://www.jags.org.uk",
+  "badges": "Girls,Day,ISEB",
+  "search_words": "james allen jags day girls iseb dulwich",
+  "scholarship_url": "https://www.jags.org.uk/admissions/scholarship/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.jags.org.uk/admissions"
+ },
+ {
+  "name": "Notre Dame",
+  "section": "girls-day",
+  "website": "https://www.notredame.co.uk",
+  "badges": "Girls,Day",
+  "search_words": "notre dame day girls cobham",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.notredame.co.uk/admissions"
+ },
+ {
+  "name": "Putney High GDST",
+  "section": "girls-day",
+  "website": "https://www.putneyhigh.gdst.net",
+  "badges": "Girls,Day",
+  "search_words": "putney high gdst day girls",
+  "scholarship_url": "https://www.putneyhigh.gdst.net/admissions/scholarships/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.putneyhigh.gdst.net/admissions"
+ },
+ {
+  "name": "Queen's College",
+  "section": "girls-day",
+  "website": "https://www.qcl.org.uk",
+  "badges": "Girls,Day",
+  "search_words": "queens college day girls harley street",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.qcl.org.uk/admissions"
+ },
+ {
+  "name": "St Paul's Girls' School",
+  "section": "girls-day",
+  "website": "https://www.spgs.org",
+  "badges": "Girls,Day",
+  "search_words": "st pauls girls spgs day hammersmith",
+  "scholarship_url": "https://spgs.org/admissions/fees-and-scholarships/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.spgs.org/admissions"
+ },
+ {
+  "name": "Surbiton High",
+  "section": "girls-day",
+  "website": "https://www.surbitonhigh.com",
+  "badges": "Girls,Day",
+  "search_words": "surbiton high day girls kingston",
+  "scholarship_url": "https://www.surbitonhigh.com/admissions/scholarships/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.surbitonhigh.com/admissions"
+ },
+ {
+  "name": "Sutton High GDST",
+  "section": "girls-day",
+  "website": "https://www.suttonhigh.gdst.net",
+  "badges": "Girls,Day",
+  "search_words": "sutton high gdst day girls",
+  "scholarship_url": "https://www.suttonhigh.gdst.net/admissions/scholarships/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.suttonhigh.gdst.net/admissions"
+ },
+ {
+  "name": "Wimbledon High GDST",
+  "section": "girls-day",
+  "website": "https://www.wimbledonhigh.gdst.net",
+  "badges": "Girls,Day",
+  "search_words": "wimbledon high gdst day girls",
+  "scholarship_url": "https://www.wimbledonhigh.gdst.net/admissions/scholarships/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.wimbledonhigh.gdst.net/admissions"
+ },
+ {
+  "name": "City of London School for Boys",
+  "section": "boys-day",
+  "website": "https://www.clsb.org.uk",
+  "badges": "Boys,Day",
+  "search_words": "city london boys clsb day",
+  "scholarship_url": "https://www.cityoflondonschool.org.uk/admissions/11-entry/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.cityoflondonschool.org.uk/admissions/11-entry/"
+ },
+ {
+  "name": "Halliford School",
+  "section": "boys-day",
+  "website": "https://www.hallifordschool.co.uk",
+  "badges": "Boys,Day",
+  "search_words": "halliford school day boys shepperton",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.hallifordschool.co.uk/admissions"
+ },
+ {
+  "name": "Hampton School",
+  "section": "boys-day",
+  "website": "https://www.hamptonschool.org.uk",
+  "badges": "Boys,Day",
+  "search_words": "hampton school day boys",
+  "scholarship_url": "https://www.hamptonschool.org.uk/admissions/scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.hamptonschool.org.uk/admissions"
+ },
+ {
+  "name": "Merchant Taylors'",
+  "section": "boys-day",
+  "website": "https://www.mtsn.org.uk",
+  "badges": "Boys,Day",
+  "search_words": "merchant taylors day boys northwood",
+  "scholarship_url": "https://www.mtsn.org.uk/admissions/scholarships/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.mtsn.org.uk/admissions"
+ },
+ {
+  "name": "RGS Guildford",
+  "section": "boys-day",
+  "website": "https://www.rgsg.co.uk",
+  "badges": "Boys,Day,ISEB",
+  "search_words": "rgs guildford royal grammar day boys iseb",
+  "scholarship_url": "https://www.rgsg.co.uk/admissions/senior-ages-11-18/#scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.rgsg.co.uk/admissions"
+ },
+ {
+  "name": "St Paul's School",
+  "section": "boys-day",
+  "website": "https://www.stpaulsschool.org.uk",
+  "badges": "Boys,Day,ISEB",
+  "search_words": "st pauls school boys day iseb hammersmith",
+  "scholarship_url": "https://www.stpaulsschool.org.uk/admissions/academic-scholarships/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.stpaulsschool.org.uk/admissions"
+ },
+ {
+  "name": "Wetherby Senior School",
+  "section": "boys-day",
+  "website": "https://www.wetherbysenior.co.uk",
+  "badges": "Boys,Day",
+  "search_words": "wetherby senior school day boys marylebone",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.wetherbysenior.co.uk/admissions"
+ },
+ {
+  "name": "Ardingly College",
+  "section": "coed-boarding",
+  "website": "https://www.ardingly.com",
+  "badges": "Day & Boarding,ISEB",
+  "search_words": "ardingly college boarding coed iseb haywards heath sussex",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": null
+ },
+ {
+  "name": "Caterham",
+  "section": "coed-boarding",
+  "website": "https://www.caterhamschool.co.uk",
+  "badges": "Day & Boarding,ISEB",
+  "search_words": "caterham boarding coed iseb surrey",
+  "scholarship_url": "https://www.caterhamschool.co.uk/admissions/scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport,Drama",
+  "admissions_url": "https://www.caterhamschool.co.uk/admissions"
+ },
+ {
+  "name": "Charterhouse",
+  "section": "coed-boarding",
+  "website": "https://www.charterhouse.org.uk",
+  "badges": "Day & Boarding,13+ only,ISEB",
+  "search_words": "charterhouse boarding coed 13+ iseb godalming",
+  "scholarship_url": "https://www.charterhouse.org.uk/scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport,Drama",
+  "admissions_url": "https://www.charterhouse.org.uk/admissions"
+ },
+ {
+  "name": "Cheltenham College",
+  "section": "coed-boarding",
+  "website": "https://www.cheltenhamcollege.org",
+  "badges": "Day & Boarding",
+  "search_words": "cheltenham college boarding coed gloucestershire",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.cheltenhamcollege.org/college/college-admissions/"
+ },
+ {
+  "name": "Christ's Hospital",
+  "section": "coed-boarding",
+  "website": "https://www.christs-hospital.org.uk",
+  "badges": "Day & Boarding",
+  "search_words": "christs hospital boarding coed horsham sussex",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.christs-hospital.org.uk/admissions"
+ },
+ {
+  "name": "City of London Freemens",
+  "section": "coed-boarding",
+  "website": "https://www.freemens.org",
+  "badges": "Day & Boarding,ISEB,From 2025",
+  "search_words": "city london freemens boarding coed ashtead iseb",
+  "scholarship_url": "https://www.freemens.org/admissions/scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport,Drama,Design Tech",
+  "admissions_url": "https://www.freemens.org/admissions"
+ },
+ {
+  "name": "Cranleigh",
+  "section": "coed-boarding",
+  "website": "https://www.cranleigh.org",
+  "badges": "Day & Boarding,13+ only,ISEB",
+  "search_words": "cranleigh boarding coed 13+ iseb surrey",
+  "scholarship_url": "https://www.cranleigh.org/admissions/scholarships/",
+  "scholarship_badges": "Academic,Music,Art,Sport,Drama",
+  "admissions_url": "https://www.cranleigh.org/admissions"
+ },
+ {
+  "name": "Eastbourne College",
+  "section": "coed-boarding",
+  "website": "https://www.eastbourne-college.co.uk",
+  "badges": "Day & Boarding",
+  "search_words": "eastbourne college boarding coed sussex",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.eastbourne-college.co.uk/admissions"
+ },
+ {
+  "name": "Epsom College",
+  "section": "coed-boarding",
+  "website": "https://www.epsomcollege.org.uk",
+  "badges": "Day & Boarding,ISEB",
+  "search_words": "epsom college boarding coed iseb surrey",
+  "scholarship_url": "https://www.epsomcollege.org.uk/admissions/scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.epsomcollege.org.uk/admissions"
+ },
+ {
+  "name": "King Edward's Witley",
+  "section": "coed-boarding",
+  "website": "https://www.kesw.org",
+  "badges": "Day & Boarding,ISEB",
+  "search_words": "king edwards witley kew boarding coed iseb surrey",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.kesw.org/admissions"
+ },
+ {
+  "name": "Lancing College",
+  "section": "coed-boarding",
+  "website": "https://www.lancingcollege.co.uk",
+  "badges": "Day & Boarding,13+ only,ISEB",
+  "search_words": "lancing college boarding coed 13+ iseb sussex",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.lancingcollege.co.uk/admissions"
+ },
+ {
+  "name": "Reed's School",
+  "section": "coed-boarding",
+  "website": "https://www.reeds.surrey.sch.uk",
+  "badges": "Day & Boarding,Fully Co-Ed from Sept 2027,ISEB",
+  "search_words": "reeds school boarding coed iseb cobham surrey",
+  "scholarship_url": "https://www.reeds.surrey.sch.uk/634/scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport,Drama",
+  "admissions_url": "https://www.reeds.surrey.sch.uk/admissions"
+ },
+ {
+  "name": "RGS Surrey Hills",
+  "section": "coed-boarding",
+  "website": "https://rgs-surreyhills.org",
+  "badges": "Day & Boarding,Formerly Box Hill",
+  "search_words": "rgs surrey hills boarding coed dorking box hill",
+  "scholarship_url": "https://rgs-surreyhills.org/admissions/scholarships-bursaries/",
+  "scholarship_badges": "Academic,Music,Art,Sport,Drama",
+  "admissions_url": "https://rgs-surreyhills.org/admissions"
+ },
+ {
+  "name": "Royal Hospital School, Ipswich",
+  "section": "coed-boarding",
+  "website": "https://www.royalhospitalschool.org",
+  "badges": "Day & Boarding,ISEB",
+  "search_words": "royal hospital school boarding coed iseb ipswich suffolk",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.royalhospitalschool.org/admissions"
+ },
+ {
+  "name": "Royal Russell",
+  "section": "coed-boarding",
+  "website": "https://www.royalrussell.co.uk",
+  "badges": "Day & Boarding",
+  "search_words": "royal russell boarding coed croydon",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": null
+ },
+ {
+  "name": "Sevenoaks",
+  "section": "coed-boarding",
+  "website": "https://www.sevenoaksschool.org",
+  "badges": "Day & Boarding",
+  "search_words": "sevenoaks boarding coed kent",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.sevenoaksschool.org/admissions"
+ },
+ {
+  "name": "St John's Leatherhead",
+  "section": "coed-boarding",
+  "website": "https://www.stjohnsleatherhead.co.uk",
+  "badges": "Day & Boarding,ISEB",
+  "search_words": "st johns leatherhead boarding coed iseb surrey",
+  "scholarship_url": "https://www.stjohnsleatherhead.co.uk/admissions/scholarships/",
+  "scholarship_badges": "Academic,Music,Art,Sport,Drama,Design Tech",
+  "admissions_url": "https://www.stjohnsleatherhead.co.uk/admissions"
+ },
+ {
+  "name": "Wellington College",
+  "section": "coed-boarding",
+  "website": "https://www.wellingtoncollege.org.uk",
+  "badges": "Day & Boarding,13+ only,ISEB",
+  "search_words": "wellington college boarding coed 13+ iseb berkshire crowthorne",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.wellingtoncollege.org.uk/admissions"
+ },
+ {
+  "name": "Westminster",
+  "section": "coed-boarding",
+  "website": "https://www.westminster.org.uk",
+  "badges": "Day & Boarding,ISEB",
+  "search_words": "westminster boarding coed iseb victoria london",
+  "scholarship_url": "https://www.westminster.org.uk/admissions/scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.westminster.org.uk/admissions"
+ },
+ {
+  "name": "Dulwich College",
+  "section": "boys-boarding",
+  "website": "https://www.dulwich.org.uk",
+  "badges": "Boys,Day & Boarding",
+  "search_words": "dulwich college boarding boys",
+  "scholarship_url": "https://www.dulwich.org.uk/admissions/scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.dulwich.org.uk/admissions"
+ },
+ {
+  "name": "Eton College",
+  "section": "boys-boarding",
+  "website": "https://www.etoncollege.com",
+  "badges": "Boys,Boarding,13+ only,ISEB",
+  "search_words": "eton college boarding boys 13+ iseb windsor berkshire",
+  "scholarship_url": "https://www.etoncollege.com/admissions/scholarships-and-awards/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.etoncollege.com/admissions"
+ },
+ {
+  "name": "Harrow School",
+  "section": "boys-boarding",
+  "website": "https://www.harrowschool.org.uk",
+  "badges": "Boys,Boarding,13+ only,ISEB",
+  "search_words": "harrow school boarding boys 13+ iseb",
+  "scholarship_url": "https://www.harrowschool.org.uk/admissions/scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.harrowschool.org.uk/admissions"
+ },
+ {
+  "name": "Radley College",
+  "section": "boys-boarding",
+  "website": "https://www.radley.org.uk",
+  "badges": "Boys,Boarding,13+ only,ISEB",
+  "search_words": "radley college boarding boys 13+ iseb oxfordshire",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.radley.org.uk/admissions"
+ },
+ {
+  "name": "Whitgift",
+  "section": "boys-boarding",
+  "website": "https://www.whitgift.co.uk",
+  "badges": "Boys,Day & Boarding",
+  "search_words": "whitgift boarding boys croydon",
+  "scholarship_url": "https://www.whitgift.co.uk/admissions/scholarships",
+  "scholarship_badges": "Academic,Music,Sport,Drama",
+  "admissions_url": "https://www.whitgift.co.uk/admissions"
+ },
+ {
+  "name": "Winchester",
+  "section": "boys-boarding",
+  "website": "https://www.winchestercollege.org",
+  "badges": "Boys,Boarding,Co-ed Day & Boarding in Sixth Form,13+ only,ISEB",
+  "search_words": "winchester college boarding boys 13+ iseb hampshire",
+  "scholarship_url": "https://www.winchestercollege.org/admissions/academic-scholarship/",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.winchestercollege.org/admissions"
+ },
+ {
+  "name": "Marymount",
+  "section": "girls-boarding",
+  "website": "https://www.marymountlondon.com",
+  "badges": "Girls,Day & Boarding",
+  "search_words": "marymount boarding girls kingston",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.marymountlondon.com/admissions"
+ },
+ {
+  "name": "St George's Ascot",
+  "section": "girls-boarding",
+  "website": "https://www.stgeorges-ascot.org.uk",
+  "badges": "Girls,Day & Boarding",
+  "search_words": "st georges ascot boarding girls berkshire",
+  "scholarship_url": "https://www.stgeorges-ascot.org.uk/admissions/scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.stgeorges-ascot.org.uk/admissions"
+ },
+ {
+  "name": "Woldingham",
+  "section": "girls-boarding",
+  "website": "https://www.woldinghamschool.co.uk",
+  "badges": "Girls,Day & Boarding",
+  "search_words": "woldingham boarding girls surrey",
+  "scholarship_url": "https://www.woldinghamschool.co.uk/admissions/bursaries-and-scholarships.html#scholarships",
+  "scholarship_badges": "Academic,Music,Art,Sport",
+  "admissions_url": "https://www.woldinghamschool.co.uk/admissions.html"
+ },
+ {
+  "name": "Aldro (Co-ed)",
+  "section": "prep-13",
+  "website": "https://www.aldro.org",
+  "badges": "Prep,Co-ed",
+  "search_words": "aldro prep coed godalming surrey",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.aldro.org/admissions"
+ },
+ {
+  "name": "Danes Hill (Co-ed)",
+  "section": "prep-13",
+  "website": "https://www.daneshillschool.co.uk",
+  "badges": "Prep,Co-ed",
+  "search_words": "danes hill prep coed oxshott surrey",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.daneshillschool.co.uk/admissions"
+ },
+ {
+  "name": "Edgeborough (Co-ed)",
+  "section": "prep-13",
+  "website": "https://www.edgeborough.co.uk",
+  "badges": "Prep,Co-ed",
+  "search_words": "edgeborough prep coed farnham surrey",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.edgeborough.co.uk/admissions"
+ },
+ {
+  "name": "Feltonfleet (Co-ed)",
+  "section": "prep-13",
+  "website": "https://www.feltonfleet.co.uk",
+  "badges": "Prep,Co-ed",
+  "search_words": "feltonfleet prep coed cobham surrey",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.feltonfleet.co.uk/admissions"
+ },
+ {
+  "name": "Rokeby (boys)",
+  "section": "prep-13",
+  "website": "https://www.rokebyschool.co.uk",
+  "badges": "Prep,Boys",
+  "search_words": "rokeby prep boys kingston",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.rokebyschool.co.uk/admissions"
+ },
+ {
+  "name": "Shrewsbury House (boys)",
+  "section": "prep-13",
+  "website": "https://www.shrewsburyhouse.net",
+  "badges": "Prep,Boys",
+  "search_words": "shrewsbury house prep boys surbiton",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.shrewsburyhouse.net/admissions"
+ },
+ {
+  "name": "Sutton Grammar School",
+  "section": "grammar-sutton-boys",
+  "website": "https://www.suttongrammar.sutton.sch.uk",
+  "badges": "Boys,Grammar",
+  "search_words": "sutton grammar boys state",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.suttongrammar.sutton.sch.uk/admissions"
+ },
+ {
+  "name": "Wallington County Grammar School",
+  "section": "grammar-sutton-boys",
+  "website": "https://www.wcgs-sutton.co.uk",
+  "badges": "Boys,Grammar",
+  "search_words": "wallington county grammar wcgs boys state",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.wcgs-sutton.co.uk/content/?pid=16&contentid=39"
+ },
+ {
+  "name": "Wilson's School",
+  "section": "grammar-sutton-boys",
+  "website": "https://www.wilsons.school",
+  "badges": "Boys,Grammar",
+  "search_words": "wilsons school boys grammar state sutton",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.wilsons.school/year-7-applying-for-a-place/"
+ },
+ {
+  "name": "Nonsuch High School for Girls",
+  "section": "grammar-sutton-girls",
+  "website": "https://www.nonsuchschool.org",
+  "badges": "Girls,Grammar",
+  "search_words": "nonsuch high girls grammar state sutton",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.nonsuchschool.org/page/?title=Admissions&pid=19"
+ },
+ {
+  "name": "Wallington High School for Girls",
+  "section": "grammar-sutton-girls",
+  "website": "https://www.wallingtongirls.org.uk",
+  "badges": "Girls,Grammar",
+  "search_words": "wallington high girls grammar state",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.wallingtongirls.org.uk/page/?title=Admissions&pid=14"
+ },
+ {
+  "name": "Tiffin School",
+  "section": "grammar-kingston-boys",
+  "website": "https://www.tiffinschool.co.uk",
+  "badges": "Boys,Grammar",
+  "search_words": "tiffin school boys grammar state kingston",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.tiffinschool.co.uk/admissions"
+ },
+ {
+  "name": "The Tiffin Girls' School",
+  "section": "grammar-kingston-girls",
+  "website": "https://www.tiffingirls.org",
+  "badges": "Girls,Grammar",
+  "search_words": "tiffin girls school grammar state kingston",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.tiffingirls.org/admissions"
+ },
+ {
+  "name": "Harris Academy Merton",
+  "section": "state-merton",
+  "website": "https://www.harrismerton.org.uk",
+  "badges": "State",
+  "search_words": "harris academy merton state",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": null
+ },
+ {
+  "name": "Harris Academy Morden",
+  "section": "state-merton",
+  "website": "https://www.harrismorden.org.uk",
+  "badges": "State",
+  "search_words": "harris academy morden state",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": null
+ },
+ {
+  "name": "Harris Academy Wimbledon",
+  "section": "state-merton",
+  "website": "https://www.harriswimbledon.org.uk",
+  "badges": "State",
+  "search_words": "harris academy wimbledon state",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": null
+ },
+ {
+  "name": "Raynes Park High School",
+  "section": "state-merton",
+  "website": "https://www.rphs.org.uk/",
+  "badges": "State",
+  "search_words": "raynes park high school state merton",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.rphs.org.uk/page/?title=Admissions&pid=65"
+ },
+ {
+  "name": "Ricards Lodge High School",
+  "section": "state-merton",
+  "website": "https://www.ricardslodge.merton.sch.uk",
+  "badges": "State",
+  "search_words": "ricards lodge high school state merton",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.ricardslodge.merton.sch.uk/admissions"
+ },
+ {
+  "name": "Rutlish School",
+  "section": "state-merton",
+  "website": "https://www.rutlish.merton.sch.uk",
+  "badges": "State",
+  "search_words": "rutlish school state merton boys",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.rutlish.merton.sch.uk/admissions"
+ },
+ {
+  "name": "St Mark's Church of England Academy",
+  "section": "state-merton",
+  "website": "https://www.stmarks.anthemtrust.uk/",
+  "badges": "State",
+  "search_words": "st marks church england academy state merton",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.stmarks.anthemtrust.uk/admissions"
+ },
+ {
+  "name": "Ursuline High School",
+  "section": "state-merton",
+  "website": "https://www.ursulinehigh.merton.sch.uk",
+  "badges": "State,Girls",
+  "search_words": "ursuline high school state merton girls",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.ursulinehigh.merton.sch.uk/admissions"
+ },
+ {
+  "name": "Wimbledon College",
+  "section": "state-merton",
+  "website": "https://www.wimbledoncollege.org.uk",
+  "badges": "State,Boys",
+  "search_words": "wimbledon college state boys",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.wimbledoncollege.org.uk/parents/admissions"
+ },
+ {
+  "name": "Ark Putney Academy",
+  "section": "state-wandsworth",
+  "website": "https://www.arkputney.org",
+  "badges": "State",
+  "search_words": "ark putney academy state wandsworth",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://arkputney.org/admissions"
+ },
+ {
+  "name": "Ashcroft Technology Academy",
+  "section": "state-wandsworth",
+  "website": "https://www.atacademy.org.uk/",
+  "badges": "State",
+  "search_words": "ashcroft technology academy state wandsworth",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.atacademy.org.uk/page/?title=Admissions&pid=51"
+ },
+ {
+  "name": "Bolingbroke Academy",
+  "section": "state-wandsworth",
+  "website": "https://arkbolingbrokeacademy.org/",
+  "badges": "State",
+  "search_words": "bolingbroke academy state wandsworth",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://arkbolingbrokeacademy.org/admissions"
+ },
+ {
+  "name": "Burntwood School",
+  "section": "state-wandsworth",
+  "website": "https://www.burntwoodschool.com/",
+  "badges": "State,Girls",
+  "search_words": "burntwood school state wandsworth girls",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.burntwoodschool.com/Lower-School-Admissions/"
+ },
+ {
+  "name": "Chestnut Grove Academy",
+  "section": "state-wandsworth",
+  "website": "https://www.chestnutgrove.org.uk/",
+  "badges": "State",
+  "search_words": "chestnut grove academy state wandsworth",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.chestnutgrove.org.uk/index.php?page=year-7-admissions"
+ },
+ {
+  "name": "Ernest Bevin Academy",
+  "section": "state-wandsworth",
+  "website": "https://www.ernestbevinacademy.org.uk/",
+  "badges": "State",
+  "search_words": "ernest bevin academy state wandsworth",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.ernestbevinacademy.org.uk/admissions"
+ },
+ {
+  "name": "Graveney School",
+  "section": "state-wandsworth",
+  "website": "https://www.graveney.org/",
+  "badges": "State,OFSTED Outstanding",
+  "search_words": "graveney school state wandsworth outstanding",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.graveney.org/Admission/Admissions/"
+ },
+ {
+  "name": "Harris Academy Battersea",
+  "section": "state-wandsworth",
+  "website": "https://www.harrisbattersea.org.uk",
+  "badges": "State",
+  "search_words": "harris academy battersea state wandsworth",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": null
+ },
+ {
+  "name": "Saint Cecilia's Church of England School",
+  "section": "state-wandsworth",
+  "website": "https://www.saintcecilias.london",
+  "badges": "State",
+  "search_words": "saint cecilias church england school state wandsworth",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.saintcecilias.london/admissions"
+ },
+ {
+  "name": "Southfields Academy",
+  "section": "state-wandsworth",
+  "website": "https://www.southfieldsacademy.com",
+  "badges": "State",
+  "search_words": "southfields academy state wandsworth",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.southfieldsacademy.com/page/?title=Admission+%26amp%3B+Open+Events&pid=14"
+ },
+ {
+  "name": "St John Bosco College",
+  "section": "state-wandsworth",
+  "website": "https://www.sjbc.org.uk",
+  "badges": "State,Boys",
+  "search_words": "st john bosco college state wandsworth boys",
+  "scholarship_url": null,
+  "scholarship_badges": "",
+  "admissions_url": "https://www.sjbc.wandsworth.sch.uk/page/?title=Admissions&pid=12"
+ }
+]
